@@ -41,7 +41,8 @@ export default function Home() {
 
     useEffect(() => {
         document.title = t.pageTitle;
-    }, [t.pageTitle]);
+        requestAnimationFrame(() => window.LiquidGlassRefraction?.refresh());
+    }, [t.pageTitle, resolvedAppearance]);
 
     useScrollReveal([activeFilter]);
 
@@ -104,10 +105,10 @@ export default function Home() {
     };
 
     return (
-        <div className="font-apple min-h-screen bg-white text-[#1d1d1f] selection:bg-[#0071e3]/20 dark:bg-[#000000] dark:text-[#f5f5f7]">
+        <div className="font-apple min-h-screen text-[#1d1d1f] selection:bg-[#0071e3]/20 dark:text-[#f5f5f7]">
             {/* Floating 52px Apple Liquid Glass Topbar */}
             <div className="no-print sticky top-3 z-40 mx-auto max-w-[1040px] px-4 sm:px-6">
-                <header className="liquid-glass rounded-2xl">
+                <header data-refract="" className="glass glass-text rounded-2xl">
                     <div className="flex h-[52px] items-center justify-between gap-4 px-4 sm:px-5">
                         <div className="flex shrink-0 items-center gap-3">
                             <button
@@ -216,6 +217,7 @@ export default function Home() {
                     )}
                 </header>
             </div>
+            <div className="no-print scroll-edge" aria-hidden="true" />
 
             <main className="mx-auto max-w-[1040px] px-5 pt-10 pb-24 sm:px-8">
                 <div className="space-y-24">
@@ -262,7 +264,7 @@ export default function Home() {
                             </div>
 
                             <div data-reveal className="reveal-pop reveal-delay-1 mx-auto w-full max-w-[320px]">
-                                <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-[#f5f5f7] dark:border-white/[0.1] dark:bg-[#1c1c1e]">
+                                <div className="lg-card overflow-hidden rounded-xl">
                                     <div className="aspect-[4/5] w-full overflow-hidden">
                                         <img
                                             key={heroPhotoSrc}
@@ -341,7 +343,7 @@ export default function Home() {
                                 <article
                                     key={comp.id}
                                     data-reveal
-                                    className={`reveal-pop reveal-delay-${idx + 1} rounded-xl border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.1] dark:bg-[#1c1c1e]`}
+                                    className={`reveal-pop reveal-delay-${idx + 1} lg-card rounded-xl p-6`}
                                 >
                                     <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
                                         {comp.tag}
@@ -404,7 +406,10 @@ export default function Home() {
                                 </p>
                             </div>
 
-                            <div className="no-print liquid-glass-pill inline-flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-full p-1">
+                            <div
+                                data-refract=""
+                                className="no-print glass inline-flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-full p-1"
+                            >
                                 {(Object.entries(t.experienceSection.filters) as [
                                     'all' | ExperienceCategory,
                                     string,
@@ -470,7 +475,7 @@ export default function Home() {
                     <section id="research" className="scroll-mt-20">
                         <div
                             data-reveal
-                            className="reveal-pop rounded-xl border border-black/[0.08] bg-[#f5f5f7] p-7 sm:p-9 dark:border-white/[0.1] dark:bg-[#1c1c1e]"
+                            className="reveal-pop lg-card rounded-xl p-7 sm:p-9"
                         >
                             <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.9fr]">
                                 <div>
