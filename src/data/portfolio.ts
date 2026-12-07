@@ -449,8 +449,9 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     issuer: 'Kolegium Kesehatan Lingkungan & Poltekkes Kemenkes Surabaya',
                     date: '07 Sep 2026',
                     detail: 'Lulus Uji Kompetensi · No. 002265/K065/B05/07/09/2026',
-                    pdfUrl: '/docs/serkom-tsl-level6.pdf',
-                    actionLabel: 'Buka Sertifikat PDF',
+                    pdfUrl: undefined,
+                    imageSrc: '/images/certs/serkom-tsl-level6.jpg',
+                    actionLabel: 'Lihat Sertifikat',
                 },
                 {
                     id: 'ept',
@@ -815,8 +816,9 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     issuer: 'Indonesian College of Environmental Health & Poltekkes Kemenkes Surabaya',
                     date: '07 Sep 2026',
                     detail: 'Competency Exam Passed · No. 002265/K065/B05/07/09/2026',
-                    pdfUrl: '/docs/serkom-tsl-level6.pdf',
-                    actionLabel: 'Open PDF Certificate',
+                    pdfUrl: undefined,
+                    imageSrc: '/images/certs/serkom-tsl-level6.jpg',
+                    actionLabel: 'View Certificate',
                 },
                 {
                     id: 'ept',
