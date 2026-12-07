@@ -1,8 +1,12 @@
 import {
     ArrowLeft,
+    BarChart3,
     Check,
     ChevronLeft,
     ChevronRight,
+    FileText,
+    Map,
+    Microscope,
     Moon,
     Printer,
     Sun,
@@ -145,7 +149,7 @@ export default function Thesis() {
             </div>
             <div className="no-print scroll-edge" aria-hidden="true" />
 
-            <main className="mx-auto max-w-[980px] space-y-20 px-5 py-12 sm:px-8 sm:py-16">
+            <main className="mx-auto max-w-[980px] space-y-20 px-5 pt-12 pb-28 sm:px-8 sm:py-16">
                 {/* 1. HERO & EXECUTIVE OUTLINE */}
                 <section id="overview" className="scroll-mt-24">
                     <div data-reveal className="reveal">
@@ -583,10 +587,44 @@ export default function Thesis() {
                 </section>
             </main>
 
-            {/* Quick Look Lightbox */}
+            {/* Floating iOS 26 Liquid Glass Bottom Tab Bar (Mobile Fitts's Law) */}
+            <div className="no-print pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] md:hidden">
+                <nav
+                    data-refract=""
+                    aria-label="Mobile thesis navigation"
+                    className="glass glass-text pointer-events-auto flex items-center gap-0.5 rounded-full p-1.5"
+                >
+                    <Link
+                        to="/"
+                        className="flex min-h-[48px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
+                    >
+                        <ArrowLeft className="h-4 w-4" />
+                        <span>{t.backLabel}</span>
+                    </Link>
+                    {(
+                        [
+                            { id: 'overview', label: t.nav.overview, Icon: FileText },
+                            { id: 'results', label: t.nav.results, Icon: BarChart3 },
+                            { id: 'maps', label: t.nav.maps, Icon: Map },
+                            { id: 'lab', label: t.nav.lab, Icon: Microscope },
+                        ] as const
+                    ).map(({ id, label, Icon }) => (
+                        <a
+                            key={id}
+                            href={`#${id}`}
+                            className="flex min-h-[48px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#6e6e73] transition active:scale-95 dark:text-[#a1a1a6]"
+                        >
+                            <Icon className="h-4 w-4" />
+                            <span className="truncate">{label}</span>
+                        </a>
+                    ))}
+                </nav>
+            </div>
+
+            {/* Quick Look Lightbox (Bottom Sheet on Mobile) */}
             {activeFigure && (
                 <div
-                    className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/85 p-0 backdrop-blur-md sm:items-center sm:p-4"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) closeLightbox();
                     }}
@@ -594,14 +632,14 @@ export default function Thesis() {
                     <div className="relative w-full max-w-4xl">
                         <button
                             type="button"
-                            className="absolute -top-11 right-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+                            className="absolute -top-11 right-3 hidden h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:inline-flex"
                             aria-label="Close"
                             onClick={closeLightbox}
                         >
                             <X className="h-4 w-4" />
                         </button>
 
-                        <div className="overflow-hidden rounded-xl bg-white dark:bg-[#1c1c1e]">
+                        <div className="overflow-hidden rounded-t-3xl bg-white sm:rounded-xl dark:bg-[#1c1c1e]">
                             <img
                                 src={activeFigure.src}
                                 alt={activeFigure.title}
@@ -620,17 +658,25 @@ export default function Thesis() {
                                     <div className="flex shrink-0 items-center gap-1.5">
                                         <button
                                             type="button"
-                                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] dark:bg-[#2c2c2e] dark:text-white"
+                                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg dark:bg-[#2c2c2e] dark:text-white"
                                             onClick={prevFigure}
                                         >
                                             <ChevronLeft className="h-4 w-4" />
                                         </button>
                                         <button
                                             type="button"
-                                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] dark:bg-[#2c2c2e] dark:text-white"
+                                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg dark:bg-[#2c2c2e] dark:text-white"
                                             onClick={nextFigure}
                                         >
                                             <ChevronRight className="h-4 w-4" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/10 text-[#1d1d1f] active:scale-95 sm:hidden dark:bg-white/15 dark:text-white"
+                                            aria-label="Close"
+                                            onClick={closeLightbox}
+                                        >
+                                            <X className="h-4 w-4" />
                                         </button>
                                     </div>
                                 )}

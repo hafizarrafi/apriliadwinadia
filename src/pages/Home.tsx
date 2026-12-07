@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+    Briefcase,
     Check,
     ChevronRight,
     Copy,
     ExternalLink,
+    FlaskConical,
     Mail,
     MapPin,
-    Menu,
     MessageCircle,
     Moon,
     Printer,
+    ShieldCheck,
     Sun,
+    User,
     X,
 } from 'lucide-react';
 import {
@@ -31,7 +34,6 @@ export default function Home() {
 
     const [photoMode, setPhotoMode] = useState<'grad' | 'formal'>('grad');
     const [activeFilter, setActiveFilter] = useState<'all' | ExperienceCategory>('all');
-    const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('overview');
     const [selectedExperience, setSelectedExperience] = useState<ExperienceItem | null>(null);
     const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
@@ -50,6 +52,19 @@ export default function Home() {
 
     const primaryCompetencies = useMemo(() => t.competencies.slice(0, 2), [t]);
     const secondaryCompetencies = useMemo(() => t.competencies.slice(2), [t]);
+
+    const filterEntries = useMemo(
+        () =>
+            Object.entries(t.experienceSection.filters) as [
+                'all' | ExperienceCategory,
+                string,
+            ][],
+        [t.experienceSection.filters],
+    );
+    const activeFilterIndex = Math.max(
+        0,
+        filterEntries.findIndex(([key]) => key === activeFilter),
+    );
 
     const filteredExperiences = useMemo(
         () =>
@@ -82,7 +97,6 @@ export default function Home() {
             if (e.key === 'Escape') {
                 setSelectedExperience(null);
                 setSelectedPhoto(null);
-                setMobileNavOpen(false);
             }
         };
         window.addEventListener('keydown', onKeyDown);
@@ -90,7 +104,6 @@ export default function Home() {
     }, []);
 
     const navigateTo = (id: string) => {
-        setMobileNavOpen(false);
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
@@ -111,14 +124,6 @@ export default function Home() {
                 <header data-refract="" className="glass glass-text rounded-2xl">
                     <div className="flex h-[52px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
                         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                            <button
-                                type="button"
-                                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#1d1d1f]/75 transition hover:bg-black/[0.05] lg:hidden dark:text-white/80 dark:hover:bg-white/[0.08]"
-                                aria-label="Toggle navigation"
-                                onClick={() => setMobileNavOpen((v) => !v)}
-                            >
-                                <Menu className="h-4 w-4" />
-                            </button>
                             <a href="#overview" className="flex min-w-0 items-center gap-2">
                                 <img
                                     src={PORTFOLIO_META.photos.formal}
@@ -194,32 +199,11 @@ export default function Home() {
                             </button>
                         </div>
                     </div>
-
-                    {mobileNavOpen && (
-                        <div className="border-t border-black/[0.08] px-4 py-3 lg:hidden dark:border-white/[0.1]">
-                            <div className="flex flex-wrap gap-2">
-                                {navItems.map((item) => (
-                                    <button
-                                        key={item.id}
-                                        type="button"
-                                        className={`rounded-md px-3 py-1.5 text-[12px] font-medium whitespace-nowrap transition ${
-                                            activeSection === item.id
-                                                ? 'bg-[#0071e3] text-white'
-                                                : 'bg-[#f5f5f7] text-[#1d1d1f] dark:bg-[#2c2c2e] dark:text-[#f5f5f7]'
-                                        }`}
-                                        onClick={() => navigateTo(item.id)}
-                                    >
-                                        {item.label}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </header>
             </div>
             <div className="no-print scroll-edge" aria-hidden="true" />
 
-            <main className="mx-auto max-w-[1040px] px-5 pt-10 pb-24 sm:px-8">
+            <main className="mx-auto max-w-[1040px] px-5 pt-10 pb-28 sm:px-8 lg:pb-24">
                 <div className="space-y-24">
                     {/* 1. OVERVIEW / HERO */}
                     <section id="overview" className="scroll-mt-20">
@@ -240,7 +224,7 @@ export default function Home() {
                                 <div className="no-print mt-7 flex flex-wrap items-center gap-4">
                                     <a
                                         href="#contact"
-                                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#0077ed] dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#0077ed] sm:min-h-0 sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
                                     >
                                         <span>{t.hero.ctaPrimary}</span>
                                         <ChevronRight className="h-4 w-4" />
@@ -408,18 +392,23 @@ export default function Home() {
 
                             <div
                                 data-refract=""
-                                className="no-print glass inline-flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-full p-1"
+                                className="no-print glass relative grid w-full grid-cols-4 rounded-full p-1 sm:w-auto sm:min-w-[360px]"
                             >
-                                {(Object.entries(t.experienceSection.filters) as [
-                                    'all' | ExperienceCategory,
-                                    string,
-                                ][]).map(([key, label]) => (
+                                <span
+                                    aria-hidden="true"
+                                    className="liquid-glass-active pointer-events-none absolute inset-y-1 left-1 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+                                    style={{
+                                        width: `calc((100% - 8px) / ${filterEntries.length})`,
+                                        transform: `translateX(${activeFilterIndex * 100}%)`,
+                                    }}
+                                />
+                                {filterEntries.map(([key, label]) => (
                                     <button
                                         key={key}
                                         type="button"
-                                        className={`rounded-full px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition ${
+                                        className={`relative z-10 min-h-[38px] rounded-full px-2 text-center text-[12px] font-semibold whitespace-nowrap transition-colors active:scale-[0.97] sm:min-h-[32px] ${
                                             activeFilter === key
-                                                ? 'liquid-glass-active'
+                                                ? 'text-[#1d1d1f] dark:text-white'
                                                 : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#98989d] dark:hover:text-white'
                                         }`}
                                         onClick={() => setActiveFilter(key)}
@@ -517,7 +506,7 @@ export default function Home() {
                                     <div className="no-print mt-6">
                                         <Link
                                             to="/research"
-                                            className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] sm:min-h-0 sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
                                         >
                                             <span>
                                                 {lang === 'id'
@@ -790,17 +779,54 @@ export default function Home() {
                 </div>
             </main>
 
-            {/* Experience Detail Modal */}
+            {/* Floating iOS 26 Liquid Glass Bottom Tab Bar (Mobile Fitts's Law) */}
+            <div className="no-print pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] lg:hidden">
+                <nav
+                    data-refract=""
+                    aria-label="Mobile navigation"
+                    className="glass glass-text pointer-events-auto flex items-center gap-0.5 rounded-full p-1.5"
+                >
+                    {(
+                        [
+                            { id: 'overview', label: lang === 'id' ? 'Profil' : 'Profile', Icon: User },
+                            { id: 'competencies', label: lang === 'id' ? 'Keahlian' : 'Skills', Icon: ShieldCheck },
+                            { id: 'experience', label: lang === 'id' ? 'Karir' : 'Career', Icon: Briefcase },
+                            { id: 'research', label: lang === 'id' ? 'Skripsi' : 'Thesis', Icon: FlaskConical },
+                            { id: 'contact', label: lang === 'id' ? 'Kontak' : 'Contact', Icon: Mail },
+                        ] as const
+                    ).map(({ id, label, Icon }) => {
+                        const isActive = activeSection === id;
+                        return (
+                            <button
+                                key={id}
+                                type="button"
+                                onClick={() => navigateTo(id)}
+                                className={`flex min-h-[48px] min-w-[58px] flex-col items-center justify-center gap-0.5 rounded-full px-2.5 text-[10px] font-semibold transition-all duration-200 active:scale-95 ${
+                                    isActive
+                                        ? 'bg-black/[0.08] text-[#0071e3] dark:bg-white/[0.14] dark:text-[#4da3ff]'
+                                        : 'text-[#6e6e73] dark:text-[#a1a1a6]'
+                                }`}
+                            >
+                                <Icon className="h-4 w-4" />
+                                <span className="truncate">{label}</span>
+                            </button>
+                        );
+                    })}
+                </nav>
+            </div>
+
+            {/* Experience Detail Modal (Bottom Sheet on Mobile) */}
             {selectedExperience && (
                 <div
-                    className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
                     role="dialog"
                     aria-modal="true"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) setSelectedExperience(null);
                     }}
                 >
-                    <div className="relative max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-black/[0.1] bg-white p-6 shadow-2xl sm:p-8 dark:border-white/[0.14] dark:bg-[#1c1c1e]">
+                    <div className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-black/[0.1] bg-white p-6 shadow-2xl sm:rounded-2xl sm:p-8 dark:border-white/[0.14] dark:bg-[#1c1c1e]">
+                        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15 sm:hidden dark:bg-white/20" />
                         <button
                             type="button"
                             aria-label="Close modal"
@@ -860,22 +886,30 @@ export default function Home() {
                                 </span>
                                 {selectedExperience.skills.join(' · ')}
                             </div>
+
+                            <button
+                                type="button"
+                                className="mt-4 min-h-[46px] w-full rounded-full bg-[#0071e3] text-[14px] font-semibold text-white active:scale-[0.98] sm:hidden"
+                                onClick={() => setSelectedExperience(null)}
+                            >
+                                {lang === 'id' ? 'Tutup' : 'Close'}
+                            </button>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Quick Look Lightbox for Graduation Photos */}
+            {/* Quick Look Lightbox for Graduation Photos (Bottom Sheet on Mobile) */}
             {selectedPhoto && (
                 <div
-                    className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
                     role="dialog"
                     aria-modal="true"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) setSelectedPhoto(null);
                     }}
                 >
-                    <div className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#1c1c1e] text-white shadow-2xl">
+                    <div className="relative w-full max-w-3xl overflow-hidden rounded-t-3xl border border-white/15 bg-[#1c1c1e] text-white shadow-2xl sm:rounded-xl">
                         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                             <span className="text-[13px] font-semibold">{selectedPhoto.title}</span>
                             <button
