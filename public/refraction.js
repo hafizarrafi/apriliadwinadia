@@ -52,6 +52,10 @@
 
 (function () {
   'use strict';
+  if (typeof window === 'undefined') return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    return;
+  }
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var count = 0;
