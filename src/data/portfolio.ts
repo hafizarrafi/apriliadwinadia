@@ -1,0 +1,809 @@
+export type Lang = 'id' | 'en';
+export type ExperienceCategory = 'hse-qa' | 'clinical' | 'community';
+
+export interface ExperienceItem {
+    id: string;
+    category: ExperienceCategory;
+    badge: string;
+    role: string;
+    org: string;
+    period: string;
+    location: string;
+    summary: string;
+    context: string;
+    responsibilities: string[];
+    complianceFocus: string;
+    skills: string[];
+}
+
+export interface CompetencyItem {
+    id: 'hse' | 'qa' | 'eh' | 'gis';
+    tag: string;
+    title: string;
+    desc: string;
+    items: string[];
+}
+
+export interface GalleryItem {
+    src: string;
+    title: string;
+    caption: string;
+}
+
+export interface PortfolioLocale {
+    pageTitle: string;
+    topbar: {
+        breadcrumb: string;
+        print: string;
+        lightMode: string;
+        darkMode: string;
+    };
+    sidebar: {
+        searchPlaceholder: string;
+        groups: {
+            title: string;
+            items: { id: string; label: string }[];
+        }[];
+    };
+    hero: {
+        eyebrow: string;
+        statusBadge: string;
+        headline: string;
+        subheadline: string;
+        ctaPrimary: string;
+        ctaSecondary: string;
+        photoModeGrad: string;
+        photoModeFormal: string;
+        floatBadge1: string;
+        floatBadge2: string;
+    };
+    kpis: { value: string; label: string; sub: string }[];
+    competenciesSection: {
+        eyebrow: string;
+        title: string;
+        desc: string;
+    };
+    competencies: CompetencyItem[];
+    experienceSection: {
+        eyebrow: string;
+        title: string;
+        desc: string;
+        filters: Record<'all' | ExperienceCategory, string>;
+        viewDetail: string;
+        modalLabels: {
+            context: string;
+            responsibilities: string;
+            compliance: string;
+            skills: string;
+        };
+    };
+    experiences: ExperienceItem[];
+    researchSection: {
+        eyebrow: string;
+        title: string;
+        subtitle: string;
+        steps: { num: string; title: string; desc: string }[];
+        tools: string[];
+    };
+    educationSection: {
+        eyebrow: string;
+        title: string;
+        degree: string;
+        school: string;
+        period: string;
+        gpa: string;
+        coursesTitle: string;
+        courses: string[];
+        langTitle: string;
+        languages: { name: string; level: string }[];
+        softSkills: string[];
+        galleryTitle: string;
+        gallerySubtitle: string;
+        gallery: GalleryItem[];
+    };
+    leadershipSection: {
+        eyebrow: string;
+        title: string;
+        items: { year: string; title: string; org: string; desc: string; highlight?: boolean }[];
+    };
+    contactSection: {
+        eyebrow: string;
+        title: string;
+        desc: string;
+        emailLabel: string;
+        copyBtn: string;
+        copied: string;
+        waLabel: string;
+        waBtn: string;
+        liLabel: string;
+        liBtn: string;
+        locLabel: string;
+        footerNote: string;
+    };
+}
+
+export const PORTFOLIO_META = {
+    name: 'Aprilia Dwi Nadiana',
+    degree: 'S.Tr.Kes',
+    fullName: 'Aprilia Dwi Nadiana, S.Tr.Kes',
+    location: 'Surabaya, Jawa Timur, Indonesia',
+    email: 'nadia.aprilia2004@gmail.com',
+    phoneDisplay: '+62 821-4449-3056',
+    phoneWa: '6282144493056',
+    linkedin: 'https://www.linkedin.com/in/aprilia-dwi-nadiana/',
+    photos: {
+        formal: '/images/profile-aprilia.jpg',
+        gradPortrait: '/images/grad-portrait.jpg',
+        gradBanner: '/images/grad-banner.jpg',
+        gradToga: '/images/grad-toga.jpg',
+        gradCandid: '/images/grad-candid.jpg',
+    },
+};
+
+export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
+    id: {
+        pageTitle: 'Aprilia Dwi Nadiana, S.Tr.Kes — Portofolio K3 (HSE) & Quality Assurance',
+        topbar: {
+            breadcrumb: 'Portofolio Aprilia',
+            print: 'PDF',
+            lightMode: 'Mode Terang',
+            darkMode: 'Mode Gelap',
+        },
+        sidebar: {
+            searchPlaceholder: 'Cari topik...',
+            groups: [
+                {
+                    title: 'Ringkasan',
+                    items: [
+                        { id: 'overview', label: 'Profil' },
+                        { id: 'competencies', label: 'Keahlian' },
+                    ],
+                },
+                {
+                    title: 'Pengalaman',
+                    items: [
+                        { id: 'experience', label: 'Pengalaman' },
+                    ],
+                },
+                {
+                    title: 'Riset & Akademik',
+                    items: [
+                        { id: 'research', label: 'Riset' },
+                        { id: 'education', label: 'Pendidikan' },
+                        { id: 'graduation', label: 'Wisuda' },
+                    ],
+                },
+                {
+                    title: 'Kepemimpinan & Kontak',
+                    items: [
+                        { id: 'leadership', label: 'Organisasi' },
+                        { id: 'contact', label: 'Kontak' },
+                    ],
+                },
+            ],
+        },
+        hero: {
+            eyebrow: 'KESEHATAN LINGKUNGAN · K3 (HSE) · QUALITY ASSURANCE',
+            statusBadge: 'Terbuka untuk Peluang K3 (HSE) & Quality Assurance',
+            headline: 'Quality Assurance & Industrial HSE Specialist',
+            subheadline:
+                'Sarjana Terapan Kesehatan Lingkungan (Cum Laude, IPK 3,59) dengan pengalaman langsung di Quality Assurance industri fumigasi, implementasi SMK3 & audit internal manufaktur, serta manajemen risiko lingkungan.',
+            ctaPrimary: 'Lihat Pengalaman HSE & QA',
+            ctaSecondary: 'Hubungi Saya',
+            photoModeGrad: 'Wisuda',
+            photoModeFormal: 'Formal',
+            floatBadge1: 'S.Tr.Kes · Cum Laude 3,59',
+            floatBadge2: 'QA & SMK3 Compliance',
+        },
+        kpis: [
+            { value: '3.59 / 4.00', label: 'IPK Cum Laude', sub: 'Poltekkes Kemenkes Surabaya' },
+            { value: '5 Sektor', label: 'Pengalaman Lapangan', sub: 'QA, Manufaktur, Karantina, RS, Komunitas' },
+            { value: 'SMK3 & QA', label: 'Kepatuhan & Audit', sub: 'SOP, HIRA, Limbah B3 & Karantina' },
+            { value: 'QGIS · R · FTIR', label: 'Riset & Analitik', sub: 'Pemetaan Spasial & Karakterisasi' },
+        ],
+        competenciesSection: {
+            eyebrow: 'PILAR KOMPETENSI',
+            title: 'Keahlian Inti K3, QA & Kesehatan Lingkungan',
+            desc: 'Kombinasi kepatuhan regulasi industri, pengawasan mutu operasional, sanitasi klinis, dan analisis data lingkungan berbasis GIS.',
+        },
+        competencies: [
+            {
+                id: 'hse',
+                tag: 'Prioritas Industri',
+                title: 'K3 (HSE) & SMK3 Industri',
+                desc: 'Pengawasan keselamatan kerja, administrasi SMK3, identifikasi bahaya & penilaian risiko (HIRA), serta inspeksi limbah industri.',
+                items: [
+                    'Administrasi & Dokumentasi SMK3',
+                    'Audit Internal K3',
+                    'Identifikasi Bahaya & Penilaian Risiko',
+                    'Inspeksi Keselamatan & Limbah Industri',
+                ],
+            },
+            {
+                id: 'qa',
+                tag: 'Operasional & Mutu',
+                title: 'Quality Assurance & Kepatuhan Regulasi',
+                desc: 'Memastikan layanan fumigasi dan pengendalian hama berjalan sesuai SOP, standar Badan Karantina Indonesia, dan kepuasan pelanggan.',
+                items: [
+                    'QA Layanan Fumigasi & Pengendalian Hama',
+                    'Standar Badan Karantina Indonesia',
+                    'Verifikasi SOP & Pengendalian Dokumen',
+                    'Evaluasi Mutu & Kepatuhan Lapangan',
+                ],
+            },
+            {
+                id: 'eh',
+                tag: 'Sanitasi & Klinis',
+                title: 'Kesehatan Lingkungan, Limbah B3 & RS',
+                desc: 'Pengelolaan limbah B3 dan air limbah, pemantauan kualitas udara dalam ruangan, PPI rumah sakit, serta surveilans karantina.',
+                items: [
+                    'Pengelolaan Limbah B3 & Air Limbah',
+                    'Sanitasi Rumah Sakit & Kualitas Udara',
+                    'Pencegahan & Pengendalian Infeksi (PPI)',
+                    'Surveilans Kesehatan Karantina',
+                ],
+            },
+            {
+                id: 'gis',
+                tag: 'Riset & Analitik',
+                title: 'Riset Lingkungan, GIS & Data Analitik',
+                desc: 'Pemetaan spasial pencemaran lingkungan, karakterisasi polimer menggunakan FTIR, dan analisis statistik data penelitian.',
+                items: [
+                    'QGIS & ArcGIS Pro (Pemetaan Spasial)',
+                    'RStudio & Analisis Data Statistik',
+                    'Spektroskopi FTIR & Analisis Mikroplastik',
+                    'Microsoft Office (Excel Lanjutan) & Pelaporan',
+                ],
+            },
+        ],
+        experienceSection: {
+            eyebrow: 'REKAM JEJAK PROFESIONAL',
+            title: 'Pengalaman Kerja & Magang Lintas Sektor',
+            desc: 'Klik setiap kartu untuk melihat konteks operasional, tanggung jawab utama, dan fokus kepatuhan regulasinya.',
+            filters: {
+                all: 'Semua',
+                'hse-qa': 'Industri',
+                clinical: 'Klinis',
+                community: 'Komunitas',
+            },
+            viewDetail: 'Lihat Studi Kasus',
+            modalLabels: {
+                context: 'Konteks Operasional',
+                responsibilities: 'Tanggung Jawab Utama',
+                compliance: 'Fokus Kepatuhan & Standar',
+                skills: 'Kompetensi Terkait',
+            },
+        },
+        experiences: [
+            {
+                id: 'fumindo',
+                category: 'hse-qa',
+                badge: 'Purnawaktu · QA Industri',
+                role: 'Quality Assurance (QA)',
+                org: 'PT Fumindo Mandiri Sejahtera',
+                period: 'Maret 2026 – Sekarang',
+                location: 'Surabaya, Jawa Timur',
+                summary:
+                    'Mengawasi mutu operasional layanan fumigasi dan pengendalian hama agar selaras dengan standar Badan Karantina Indonesia dan regulasi keselamatan.',
+                context:
+                    'Berperan sebagai garda pengendalian mutu pada perusahaan jasa fumigasi dan pengendalian hama industri/ekspor-impor yang menuntut kepatuhan ketat terhadap regulasi karantina nasional.',
+                responsibilities: [
+                    'Memastikan operasional fumigasi dan pengendalian hama sesuai standar Badan Karantina Indonesia serta peraturan yang berlaku.',
+                    'Melakukan inspeksi quality assurance secara berkala terhadap aktivitas operasional di lapangan.',
+                    'Memverifikasi prosedur kerja (SOP), kelengkapan dokumentasi teknis, dan mutu layanan.',
+                    'Mengevaluasi pelaksanaan di lapangan untuk menjamin kepuasan pelanggan dan kepatuhan regulasi.',
+                ],
+                complianceFocus: 'Standar Badan Karantina Indonesia, Verifikasi SOP, Audit Mutu Internal, Pengendalian Dokumen.',
+                skills: ['Quality Assurance (QA)', 'Fumigasi', 'Pengendalian Hama', 'Audit Internal', 'Kepatuhan Regulasi'],
+            },
+            {
+                id: 'japfa',
+                category: 'hse-qa',
+                badge: 'Magang · K3 / HSE Manufaktur',
+                role: 'Magang K3 (HSE)',
+                org: 'PT Japfa Comfeed Indonesia Tbk.',
+                period: 'Oktober – Desember 2025',
+                location: 'Gedangan, Sidoarjo',
+                summary:
+                    'Mendukung administrasi SMK3, dokumentasi audit internal K3, serta inspeksi keselamatan kerja dan limbah industri di lingkungan manufaktur.',
+                context:
+                    'Terlibat langsung dalam sistem manajemen keselamatan dan kesehatan kerja (SMK3) di fasilitas manufaktur pakan ternak berskala besar.',
+                responsibilities: [
+                    'Mendukung administrasi Sistem Manajemen K3 (SMK3) dan penyiapan dokumentasi audit internal.',
+                    'Melakukan inspeksi keselamatan kerja dan inspeksi pengelolaan limbah industri.',
+                    'Melaksanakan program keselamatan dan kesehatan kerja (K3) harian bersama tim HSE.',
+                    'Mendukung pelaksanaan audit internal K3 dan pemantauan kepatuhan prosedur keselamatan.',
+                ],
+                complianceFocus: 'SMK3 (PP No. 50 Tahun 2012), Audit Internal K3, Identifikasi Bahaya & Risiko, Pengawasan Limbah Industri.',
+                skills: ['K3 (HSE)', 'Dokumentasi SMK3', 'Audit Internal', 'Inspeksi Limbah Industri', 'Penilaian Risiko'],
+            },
+            {
+                id: 'bkk',
+                category: 'clinical',
+                badge: 'Magang · Kesehatan Karantina',
+                role: 'Magang Kesehatan Karantina',
+                org: 'Balai Kekarantinaan Kesehatan Kelas I Probolinggo',
+                period: 'Februari – Maret 2026',
+                location: 'Probolinggo, Jawa Timur',
+                summary:
+                    'Melaksanakan surveilans, inspeksi kesehatan lingkungan, dan dukungan pencegahan penyakit di pos pemeriksaan kesehatan perbatasan.',
+                context:
+                    'Mendukung fungsi kekarantinaan kesehatan di pintu masuk wilayah/pelabuhan untuk mencegah keluar-masuknya penyakit menular dan faktor risiko lingkungan.',
+                responsibilities: [
+                    'Mendukung kegiatan pencegahan dan pengendalian penyakit di pos pemeriksaan kesehatan perbatasan.',
+                    'Melaksanakan kegiatan surveilans dan inspeksi kesehatan lingkungan.',
+                    'Berpartisipasi dalam pelayanan kesehatan karantina sesuai peraturan nasional yang berlaku.',
+                ],
+                complianceFocus: 'Regulasi Kekarantinaan Kesehatan Nasional, Surveilans Epidemiologi & Faktor Risiko Lingkungan.',
+                skills: ['Kesehatan Karantina', 'Surveilans Kesehatan', 'Inspeksi Lingkungan', 'Kepatuhan Regulasi'],
+            },
+            {
+                id: 'rsbdh',
+                category: 'clinical',
+                badge: 'Magang · Sanitasi Rumah Sakit',
+                role: 'Magang Sanitarian',
+                org: 'RSUD Bhakti Dharma Husada Surabaya',
+                period: 'Juni – Juli 2025',
+                location: 'Surabaya, Jawa Timur',
+                summary:
+                    'Inspeksi sanitasi rumah sakit, pemantauan kualitas udara dalam ruangan, pengelolaan limbah B3 & air limbah, serta program PPI.',
+                context:
+                    'Menjalankan peran sanitarian klinis untuk menjaga baku mutu lingkungan rumah sakit dan mencegah infeksi nosokomial.',
+                responsibilities: [
+                    'Melakukan inspeksi sanitasi rumah sakit dan pemantauan kualitas udara dalam ruangan.',
+                    'Mendukung pengelolaan limbah B3 medis dan pengelolaan air limbah (IPAL).',
+                    'Melaksanakan kegiatan pengendalian vektor di area rumah sakit.',
+                    'Berpartisipasi dalam program Pencegahan dan Pengendalian Infeksi (PPI) serta manajemen risiko lingkungan.',
+                ],
+                complianceFocus: 'Baku Mutu Kesehatan Lingkungan RS, Pengelolaan Limbah B3 & IPAL, PPI Nosokomial.',
+                skills: ['Sanitasi Rumah Sakit', 'Pengelolaan Limbah B3', 'Pengelolaan Air Limbah', 'PPI', 'Manajemen Risiko'],
+            },
+            {
+                id: 'benowo',
+                category: 'community',
+                badge: 'Magang · Kesling Masyarakat',
+                role: 'Magang Sanitarian',
+                org: 'Puskesmas Benowo',
+                period: 'Mei – Juli 2025',
+                location: 'Surabaya, Jawa Timur',
+                summary:
+                    'Penilaian sanitasi lingkungan permukiman, pengendalian vektor berbasis masyarakat, epidemiologi lingkungan, dan edukasi publik.',
+                context:
+                    'Mengimplementasikan program kesehatan lingkungan promotif dan preventif di tingkat layanan kesehatan primer.',
+                responsibilities: [
+                    'Melakukan penilaian sanitasi lingkungan permukiman warga.',
+                    'Mendukung program pengendalian vektor penyakit berbasis masyarakat.',
+                    'Melaksanakan kegiatan epidemiologi lingkungan.',
+                    'Memberikan edukasi kesehatan lingkungan kepada masyarakat.',
+                ],
+                complianceFocus: 'Sanitasi Total Berbasis Masyarakat (STBM), Pengendalian Vektor, Promosi Kesehatan Lingkungan.',
+                skills: ['Sanitasi Lingkungan', 'Epidemiologi Lingkungan', 'Pengendalian Vektor', 'Edukasi Masyarakat'],
+            },
+        ],
+        researchSection: {
+            eyebrow: 'PROYEK RISET UNGGULAN · SKRIPSI NILAI A',
+            title: 'Spatial Mapping and Characterization of Soil Microplastics Based on Land Use Types in Pakal District',
+            subtitle:
+                'Penelitian kuantitatif & spasial untuk memetakan sebaran, kelimpahan, dan karakteristik polimer mikroplastik tanah berdasarkan tipe penggunaan lahan di Kecamatan Pakal, Surabaya.',
+            steps: [
+                { num: '01', title: 'Pengambilan Sampel Berbasis Lahan', desc: 'Penentuan titik sampling representatif berdasarkan variasi tata guna lahan di Kecamatan Pakal.' },
+                { num: '02', title: 'Ekstraksi & Analisis Mikroplastik', desc: 'Preparasi sampel tanah, pemisahan densitas, dan identifikasi morfologi partikel mikroplastik.' },
+                { num: '03', title: 'Karakterisasi Polimer (FTIR)', desc: 'Identifikasi jenis polimer plastik menggunakan spektroskopi Fourier-Transform Infrared (FTIR).' },
+                { num: '04', title: 'Pemetaan GIS & Uji Statistik', desc: 'Visualisasi spasial menggunakan QGIS & ArcGIS Pro serta analisis statistik di RStudio.' },
+            ],
+            tools: ['QGIS', 'ArcGIS Pro', 'RStudio', 'FTIR Spectroscopy', 'Microplastic Analysis', 'Statistical Data Analysis'],
+        },
+        educationSection: {
+            eyebrow: 'LATAR BELAKANG AKADEMIK',
+            title: 'Pendidikan & Mata Kuliah Unggulan',
+            degree: 'Sarjana Terapan Kesehatan (S.Tr.Kes) — Sanitasi Lingkungan',
+            school: 'Politeknik Kesehatan Kementerian Kesehatan Surabaya',
+            period: '2022 – 2026 · Lulus 14 September 2026',
+            gpa: 'IPK 3,59 / 4,00 · Predikat: Dengan Pujian (Cum Laude) · 144 SKS',
+            coursesTitle: 'Mata Kuliah Relevan K3, Mutu & Lingkungan (Nilai A)',
+            courses: [
+                'Sanitasi Industri & SMK3',
+                'Keselamatan dan Kesehatan Kerja (K3)',
+                'Manajemen Pengendalian Mutu',
+                'Manajemen Risiko Lingkungan',
+                'Penyidikan Lingkungan',
+                'Sanitasi Rumah Sakit',
+                'Penyehatan Udara (A & B)',
+                'Praktek Kerja Lapangan (PKL)',
+                'Skripsi (Riset Mikroplastik & GIS)',
+            ],
+            langTitle: 'Bahasa & Keterampilan Interpersonal',
+            languages: [
+                { name: 'Bahasa Indonesia', level: 'Bahasa Ibu (Native)' },
+                { name: 'Bahasa Inggris', level: 'Menengah (Intermediate)' },
+            ],
+            softSkills: ['Kepemimpinan', 'Komunikasi', 'Public Speaking', 'Pemecahan Masalah', 'Berpikir Kritis', 'Kerja Sama Tim', 'Manajemen Waktu', 'Adaptabilitas', 'Ketelitian'],
+            galleryTitle: 'Momen Wisuda — Class of 2026',
+            gallerySubtitle: 'Klik foto untuk membuka tampilan Quick Look.',
+            gallery: [
+                { src: '/images/grad-portrait.jpg', title: 'Aprilia Dwi Nadiana, S.Tr.Kes', caption: 'Wisuda Sarjana Terapan Kesehatan Lingkungan · Poltekkes Kemenkes Surabaya 2026' },
+                { src: '/images/grad-banner.jpg', title: 'Bachelor of Environmental Health', caption: 'Selempang kelulusan resmi · Predikat Dengan Pujian (IPK 3,59)' },
+                { src: '/images/grad-toga.jpg', title: 'Potret Toga Wisuda', caption: 'Dokumentasi resmi kelulusan Class of 2026' },
+                { src: '/images/grad-candid.jpg', title: 'Momen Selebrasi Kelulusan', caption: 'Politeknik Kesehatan Kemenkes Surabaya' },
+            ],
+        },
+        leadershipSection: {
+            eyebrow: 'KEPEMIMPINAN & PENGHARGAAN',
+            title: 'Organisasi, Prestasi & Kontribusi Kampus',
+            items: [
+                {
+                    year: '2023 – 2025',
+                    title: 'Juara 1 & Ketua Duta Kesehatan Lingkungan',
+                    org: 'Poltekkes Kemenkes Surabaya',
+                    desc: 'Memimpin perencanaan organisasi, promosi kesadaran kesehatan lingkungan, serta menjalin kerja sama dengan dosen dan mitra eksternal.',
+                    highlight: true,
+                },
+                {
+                    year: '2023 – 2024',
+                    title: 'Pemenang Favorit & Bendahara Ikatan Putra Putri Poltekkes',
+                    org: 'Poltekkes Kemenkes Surabaya',
+                    desc: 'Mewakili institusi dalam kegiatan publik serta mengelola anggaran dan laporan keuangan organisasi secara akuntabel.',
+                },
+                {
+                    year: '2022 – 2023',
+                    title: 'Ketua Organisasi Bola Voli Putri',
+                    org: 'Unit Kegiatan Mahasiswa',
+                    desc: 'Memimpin anggota organisasi, mengoordinasikan kegiatan tahunan, dan menyusun program pengembangan tim.',
+                },
+                {
+                    year: '2023 – 2024',
+                    title: 'Bendahara Panitia Class Meeting Kampus',
+                    org: 'Kemahasiswaan Poltekkes',
+                    desc: 'Mengelola anggaran kepanitiaan dan menyusun laporan pertanggungjawaban keuangan kegiatan.',
+                },
+            ],
+        },
+        contactSection: {
+            eyebrow: 'MARI TERHUBUNG',
+            title: 'Siap Berkontribusi di Tim HSE / K3 & Quality Assurance Anda',
+            desc: 'Terbuka untuk diskusi peluang kerja purnawaktu, proyek kepatuhan K3/SMK3, maupun kolaborasi di bidang Quality Assurance dan Kesehatan Lingkungan.',
+            emailLabel: 'Email Profesional',
+            copyBtn: 'Salin Email',
+            copied: 'Email disalin!',
+            waLabel: 'WhatsApp',
+            waBtn: 'Chat via WhatsApp',
+            liLabel: 'LinkedIn',
+            liBtn: 'Kunjungi Profil LinkedIn',
+            locLabel: 'Domisili',
+            footerNote: 'Portofolio Profesional K3 (HSE) & Quality Assurance.',
+        },
+    },
+
+    en: {
+        pageTitle: 'Aprilia Dwi Nadiana, S.Tr.Kes — HSE & Quality Assurance Portfolio',
+        topbar: {
+            breadcrumb: 'Aprilia Portfolio',
+            print: 'PDF',
+            lightMode: 'Light Mode',
+            darkMode: 'Dark Mode',
+        },
+        sidebar: {
+            searchPlaceholder: 'Filter topics...',
+            groups: [
+                {
+                    title: 'Overview',
+                    items: [
+                        { id: 'overview', label: 'Profile' },
+                        { id: 'competencies', label: 'Skills' },
+                    ],
+                },
+                {
+                    title: 'Experience',
+                    items: [
+                        { id: 'experience', label: 'Experience' },
+                    ],
+                },
+                {
+                    title: 'Research & Academics',
+                    items: [
+                        { id: 'research', label: 'Research' },
+                        { id: 'education', label: 'Education' },
+                        { id: 'graduation', label: 'Graduation' },
+                    ],
+                },
+                {
+                    title: 'Leadership & Contact',
+                    items: [
+                        { id: 'leadership', label: 'Leadership' },
+                        { id: 'contact', label: 'Contact' },
+                    ],
+                },
+            ],
+        },
+        hero: {
+            eyebrow: 'ENVIRONMENTAL HEALTH · HSE (K3) · QUALITY ASSURANCE',
+            statusBadge: 'Open to HSE (K3) & Quality Assurance Roles',
+            headline: 'Quality Assurance & Industrial HSE Specialist',
+            subheadline:
+                'Bachelor of Applied Science in Environmental Health (Cum Laude, GPA 3.59) with hands-on experience in fumigation Quality Assurance, manufacturing SMK3 & internal safety audits, and environmental risk management.',
+            ctaPrimary: 'Explore HSE & QA Experience',
+            ctaSecondary: 'Contact Me',
+            photoModeGrad: 'Graduation',
+            photoModeFormal: 'Formal',
+            floatBadge1: 'S.Tr.Kes · Cum Laude 3.59',
+            floatBadge2: 'QA & SMK3 Compliance',
+        },
+        kpis: [
+            { value: '3.59 / 4.00', label: 'Cum Laude GPA', sub: 'Poltekkes Kemenkes Surabaya' },
+            { value: '5 Sectors', label: 'Field Experience', sub: 'QA, Manufacturing, Quarantine, Hospital, Community' },
+            { value: 'SMK3 & QA', label: 'Compliance & Audit', sub: 'SOP, HIRA, B3 Waste & Quarantine' },
+            { value: 'QGIS · R · FTIR', label: 'Research & Analytics', sub: 'Spatial Mapping & Polymer Analysis' },
+        ],
+        competenciesSection: {
+            eyebrow: 'CORE PILLARS',
+            title: 'HSE, Quality Assurance & Environmental Health Expertise',
+            desc: 'Combining industrial regulatory compliance, operational quality assurance, clinical sanitation, and GIS-based environmental data analytics.',
+        },
+        competencies: [
+            {
+                id: 'hse',
+                tag: 'Industrial Priority',
+                title: 'Industrial HSE (K3) & SMK3',
+                desc: 'Workplace safety supervision, SMK3 administration, hazard identification & risk assessment (HIRA), and industrial waste inspection.',
+                items: [
+                    'SMK3 Administration & Documentation',
+                    'Internal HSE Audit',
+                    'Hazard Identification & Risk Assessment',
+                    'Workplace Safety & Industrial Waste Inspection',
+                ],
+            },
+            {
+                id: 'qa',
+                tag: 'Operations & Quality',
+                title: 'Quality Assurance & Regulatory Compliance',
+                desc: 'Ensuring fumigation and pest control operations comply with SOPs, Indonesian Quarantine Agency standards, and customer satisfaction.',
+                items: [
+                    'Fumigation & Pest Control QA',
+                    'Indonesian Quarantine Agency Standards',
+                    'SOP Verification & Document Control',
+                    'Field Quality & Compliance Evaluation',
+                ],
+            },
+            {
+                id: 'eh',
+                tag: 'Sanitation & Clinical',
+                title: 'Environmental Health, B3 Waste & Hospital',
+                desc: 'Hazardous (B3) & wastewater management, indoor air quality monitoring, hospital infection prevention & control (IPC), and quarantine surveillance.',
+                items: [
+                    'Hazardous (B3) & Wastewater Management',
+                    'Hospital Sanitation & Indoor Air Quality',
+                    'Infection Prevention & Control (IPC)',
+                    'Border Health Quarantine Surveillance',
+                ],
+            },
+            {
+                id: 'gis',
+                tag: 'Research & Analytics',
+                title: 'Environmental Research, GIS & Data Analytics',
+                desc: 'Spatial mapping of environmental contamination, polymer characterization via FTIR spectroscopy, and statistical data analysis.',
+                items: [
+                    'QGIS & ArcGIS Pro (Spatial Mapping)',
+                    'RStudio & Statistical Data Analysis',
+                    'FTIR Spectroscopy & Microplastic Analysis',
+                    'Microsoft Office (Advanced Excel) & Reporting',
+                ],
+            },
+        ],
+        experienceSection: {
+            eyebrow: 'PROFESSIONAL TRACK RECORD',
+            title: 'Cross-Sector Work & Internship Experience',
+            desc: 'Click any card to inspect the operational context, key responsibilities, and regulatory compliance focus.',
+            filters: {
+                all: 'All',
+                'hse-qa': 'Industrial',
+                clinical: 'Clinical',
+                community: 'Community',
+            },
+            viewDetail: 'View Case Study',
+            modalLabels: {
+                context: 'Operational Context',
+                responsibilities: 'Key Responsibilities',
+                compliance: 'Compliance & Standards Focus',
+                skills: 'Related Competencies',
+            },
+        },
+        experiences: [
+            {
+                id: 'fumindo',
+                category: 'hse-qa',
+                badge: 'Full-time · Industrial QA',
+                role: 'Quality Assurance (QA)',
+                org: 'PT Fumindo Mandiri Sejahtera',
+                period: 'March 2026 – Present',
+                location: 'Surabaya, East Java',
+                summary:
+                    'Overseeing operational quality assurance in fumigation and pest control services to ensure compliance with Indonesian Quarantine Agency standards.',
+                context:
+                    'Serving as the quality assurance lead for an industrial fumigation and pest control provider where strict adherence to national quarantine regulations and service SOPs is critical.',
+                responsibilities: [
+                    'Ensure fumigation and pest control operations comply with Indonesian Quarantine Agency standards and applicable regulations.',
+                    'Conduct periodic quality assurance inspections across field operational activities.',
+                    'Verify work procedures (SOP), technical documentation completeness, and service quality.',
+                    'Evaluate field execution to guarantee customer satisfaction and regulatory compliance.',
+                ],
+                complianceFocus: 'Indonesian Quarantine Agency Standards, SOP Verification, Internal Quality Audit, Document Control.',
+                skills: ['Quality Assurance (QA)', 'Fumigation', 'Pest Control', 'Internal Audits', 'Regulatory Compliance'],
+            },
+            {
+                id: 'japfa',
+                category: 'hse-qa',
+                badge: 'Internship · Manufacturing HSE',
+                role: 'HSE (K3) Intern',
+                org: 'PT Japfa Comfeed Indonesia Tbk.',
+                period: 'October – December 2025',
+                location: 'Gedangan, Sidoarjo',
+                summary:
+                    'Supported SMK3 administration, internal HSE audit documentation, workplace safety inspections, and industrial waste monitoring.',
+                context:
+                    'Embedded within the Health, Safety, and Environment (HSE) team at a large-scale industrial feed manufacturing facility.',
+                responsibilities: [
+                    'Supported SMK3 (Occupational Safety & Health Management System) administration and internal audit documentation.',
+                    'Conducted workplace safety inspections and industrial waste management inspections.',
+                    'Executed daily occupational safety and health (K3) programs alongside the HSE team.',
+                    'Assisted in internal K3 audits and safety compliance verification.',
+                ],
+                complianceFocus: 'SMK3 (PP No. 50/2012), Internal K3 Audit, Hazard & Risk Identification, Industrial Waste Inspection.',
+                skills: ['HSE (K3)', 'SMK3 Documentation', 'Internal Audit', 'Industrial Waste Inspection', 'Risk Assessment'],
+            },
+            {
+                id: 'bkk',
+                category: 'clinical',
+                badge: 'Internship · Health Quarantine',
+                role: 'Health Quarantine Intern',
+                org: 'Balai Kekarantinaan Kesehatan Kelas I Probolinggo',
+                period: 'February – March 2026',
+                location: 'Probolinggo, East Java',
+                summary:
+                    'Executed environmental health surveillance, inspections, and disease prevention support at border health checkpoints.',
+                context:
+                    'Supported port and border health quarantine operations to prevent communicable disease transmission and environmental health risks.',
+                responsibilities: [
+                    'Supported disease prevention and control activities at border health checkpoints.',
+                    'Conducted environmental health surveillance and sanitation inspections.',
+                    'Participated in health quarantine services in accordance with national regulations.',
+                ],
+                complianceFocus: 'National Health Quarantine Regulations, Epidemiological & Environmental Risk Surveillance.',
+                skills: ['Health Quarantine', 'Public Health Surveillance', 'Environmental Inspection', 'Regulatory Compliance'],
+            },
+            {
+                id: 'rsbdh',
+                category: 'clinical',
+                badge: 'Internship · Hospital Sanitation',
+                role: 'Sanitarian Intern',
+                org: 'RSUD Bhakti Dharma Husada Surabaya',
+                period: 'June – July 2025',
+                location: 'Surabaya, East Java',
+                summary:
+                    'Hospital sanitation inspections, indoor air quality monitoring, B3 & wastewater management, and Infection Prevention & Control (IPC).',
+                context:
+                    'Performed clinical sanitarian duties to maintain hospital environmental quality standards and prevent healthcare-associated infections.',
+                responsibilities: [
+                    'Conducted hospital sanitation inspections and indoor air quality monitoring.',
+                    'Supported medical hazardous waste (B3) management and wastewater treatment (WWTP) operations.',
+                    'Executed vector control programs across hospital zones.',
+                    'Participated in Infection Prevention and Control (IPC/PPI) and environmental risk management.',
+                ],
+                complianceFocus: 'Hospital Environmental Health Standards, B3 Waste & WWTP Management, Nosocomial IPC.',
+                skills: ['Hospital Sanitation', 'B3 Waste Management', 'Wastewater Management', 'IPC / PPI', 'Risk Management'],
+            },
+            {
+                id: 'benowo',
+                category: 'community',
+                badge: 'Internship · Community Health',
+                role: 'Sanitarian Intern',
+                org: 'Puskesmas Benowo',
+                period: 'May – July 2025',
+                location: 'Surabaya, East Java',
+                summary:
+                    'Residential sanitation assessments, community-based vector control, environmental epidemiology, and public health education.',
+                context:
+                    'Delivered promotive and preventive environmental health programs at the primary healthcare level.',
+                responsibilities: [
+                    'Conducted residential environmental sanitation assessments.',
+                    'Supported community-based disease vector control initiatives.',
+                    'Executed environmental epidemiology field activities.',
+                    'Delivered environmental health education to local communities.',
+                ],
+                complianceFocus: 'Community-Led Total Sanitation (STBM), Vector Control, Environmental Health Promotion.',
+                skills: ['Environmental Sanitation', 'Environmental Epidemiology', 'Vector Control', 'Public Education'],
+            },
+        ],
+        researchSection: {
+            eyebrow: 'FEATURED RESEARCH PROJECT · THESIS GRADE A',
+            title: 'Spatial Mapping and Characterization of Soil Microplastics Based on Land Use Types in Pakal District',
+            subtitle:
+                'Quantitative and spatial environmental research mapping the distribution, abundance, and polymer characteristics of soil microplastics across land-use types in Pakal District, Surabaya.',
+            steps: [
+                { num: '01', title: 'Land-Use Based Sampling', desc: 'Stratified soil sampling across distinct land-use zones in Pakal District.' },
+                { num: '02', title: 'Microplastic Extraction', desc: 'Laboratory soil preparation, density separation, and morphological particle identification.' },
+                { num: '03', title: 'FTIR Polymer Characterization', desc: 'Polymer type identification using Fourier-Transform Infrared (FTIR) spectroscopy.' },
+                { num: '04', title: 'GIS Mapping & Statistics', desc: 'Spatial visualization in QGIS & ArcGIS Pro paired with statistical analysis in RStudio.' },
+            ],
+            tools: ['QGIS', 'ArcGIS Pro', 'RStudio', 'FTIR Spectroscopy', 'Microplastic Analysis', 'Statistical Data Analysis'],
+        },
+        educationSection: {
+            eyebrow: 'ACADEMIC BACKGROUND',
+            title: 'Education & Key Coursework',
+            degree: 'Bachelor of Applied Science (S.Tr.Kes) — Environmental Sanitation',
+            school: 'Politeknik Kesehatan Kementerian Kesehatan Surabaya',
+            period: '2022 – 2026 · Graduated September 14, 2026',
+            gpa: 'GPA 3.59 / 4.00 · Cum Laude (Dengan Pujian) · 144 Credits',
+            coursesTitle: 'Relevant HSE, Quality & Environmental Courses (Grade A)',
+            courses: [
+                'Industrial Sanitation & SMK3',
+                'Occupational Safety & Health (K3)',
+                'Quality Control Management',
+                'Environmental Risk Management',
+                'Environmental Investigation',
+                'Hospital Sanitation',
+                'Air Sanitation (A & B)',
+                'Field Work Practice (PKL)',
+                'Undergraduate Thesis (Microplastics & GIS)',
+            ],
+            langTitle: 'Languages & Interpersonal Skills',
+            languages: [
+                { name: 'Indonesian', level: 'Native' },
+                { name: 'English', level: 'Intermediate' },
+            ],
+            softSkills: ['Leadership', 'Communication', 'Public Speaking', 'Problem Solving', 'Critical Thinking', 'Teamwork', 'Time Management', 'Adaptability', 'Attention to Detail'],
+            galleryTitle: 'Graduation Moments — Class of 2026',
+            gallerySubtitle: 'Click any photo to open Quick Look.',
+            gallery: [
+                { src: '/images/grad-portrait.jpg', title: 'Aprilia Dwi Nadiana, S.Tr.Kes', caption: 'Bachelor of Environmental Health Graduation · Poltekkes Kemenkes Surabaya 2026' },
+                { src: '/images/grad-banner.jpg', title: 'Bachelor of Environmental Health', caption: 'Official graduation sash · Cum Laude (GPA 3.59 / 4.00)' },
+                { src: '/images/grad-toga.jpg', title: 'Graduation Gown Portrait', caption: 'Official Class of 2026 graduation portrait' },
+                { src: '/images/grad-candid.jpg', title: 'Graduation Celebration', caption: 'Poltekkes Kemenkes Surabaya' },
+            ],
+        },
+        leadershipSection: {
+            eyebrow: 'LEADERSHIP & AWARDS',
+            title: 'Organizations, Honors & Campus Impact',
+            items: [
+                {
+                    year: '2023 – 2025',
+                    title: '1st Place & Chair — Environmental Health Ambassador',
+                    org: 'Poltekkes Kemenkes Surabaya',
+                    desc: 'Led organizational planning, environmental health promotion campaigns, and external partnerships with faculty and stakeholders.',
+                    highlight: true,
+                },
+                {
+                    year: '2023 – 2024',
+                    title: 'Favorite Winner & Treasurer — Putra Putri Poltekkes',
+                    org: 'Poltekkes Kemenkes Surabaya',
+                    desc: 'Represented the institution in public engagements and managed organizational budgets and financial accountability reports.',
+                },
+                {
+                    year: '2022 – 2023',
+                    title: 'Chair — Women’s Volleyball Organization',
+                    org: 'Student Activity Unit',
+                    desc: 'Led team members, coordinated annual sports events, and structured team development programs.',
+                },
+                {
+                    year: '2023 – 2024',
+                    title: 'Treasurer — Campus Class Meeting Committee',
+                    org: 'Poltekkes Student Affairs',
+                    desc: 'Managed committee budgets and prepared transparent financial accountability reports.',
+                },
+            ],
+        },
+        contactSection: {
+            eyebrow: 'LET’S CONNECT',
+            title: 'Ready to Contribute to Your HSE & Quality Assurance Team',
+            desc: 'Open to full-time opportunities, HSE/SMK3 compliance projects, and collaborations in Quality Assurance and Environmental Health.',
+            emailLabel: 'Professional Email',
+            copyBtn: 'Copy Email',
+            copied: 'Email copied!',
+            waLabel: 'WhatsApp',
+            waBtn: 'Chat on WhatsApp',
+            liLabel: 'LinkedIn',
+            liBtn: 'Visit LinkedIn Profile',
+            locLabel: 'Location',
+            footerNote: 'Professional HSE (K3) & Quality Assurance Portfolio.',
+        },
+    },
+};
