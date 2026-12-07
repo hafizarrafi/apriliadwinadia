@@ -30,6 +30,18 @@ export interface GalleryItem {
     caption: string;
 }
 
+export interface CredentialItem {
+    id: string;
+    badge: string;
+    title: string;
+    issuer: string;
+    date: string;
+    detail: string;
+    imageSrc?: string;
+    pdfUrl?: string;
+    actionLabel: string;
+}
+
 export interface PortfolioLocale {
     pageTitle: string;
     topbar: {
@@ -100,6 +112,8 @@ export interface PortfolioLocale {
         galleryTitle: string;
         gallerySubtitle: string;
         gallery: GalleryItem[];
+        credentialsTitle: string;
+        credentials: CredentialItem[];
     };
     leadershipSection: {
         eyebrow: string;
@@ -415,7 +429,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
             langTitle: 'Bahasa & Keterampilan Interpersonal',
             languages: [
                 { name: 'Bahasa Indonesia', level: 'Bahasa Ibu (Native)' },
-                { name: 'Bahasa Inggris', level: 'Menengah (Intermediate)' },
+                { name: 'Bahasa Inggris', level: 'EPT / TOEFL Prediction 540' },
             ],
             softSkills: ['Kepemimpinan', 'Komunikasi', 'Public Speaking', 'Pemecahan Masalah', 'Berpikir Kritis', 'Kerja Sama Tim', 'Manajemen Waktu', 'Adaptabilitas', 'Ketelitian'],
             galleryTitle: 'Momen Wisuda — Class of 2026',
@@ -425,6 +439,39 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 { src: '/images/grad-banner.jpg', title: 'Bachelor of Environmental Health', caption: 'Selempang kelulusan resmi · Predikat Dengan Pujian (IPK 3,59)' },
                 { src: '/images/grad-toga.jpg', title: 'Potret Toga Wisuda', caption: 'Dokumentasi resmi kelulusan Class of 2026' },
                 { src: '/images/grad-candid.jpg', title: 'Momen Selebrasi Kelulusan', caption: 'Politeknik Kesehatan Kemenkes Surabaya' },
+            ],
+            credentialsTitle: 'Sertifikasi & Kredensial Resmi',
+            credentials: [
+                {
+                    id: 'serkom',
+                    badge: 'KKNI Level 6 · BSrE-BSSN',
+                    title: 'Sertifikat Kompetensi Tenaga Sanitasi Lingkungan',
+                    issuer: 'Kolegium Kesehatan Lingkungan & Poltekkes Kemenkes Surabaya',
+                    date: '07 Sep 2026',
+                    detail: 'Lulus Uji Kompetensi · No. 002265/K065/B05/07/09/2026',
+                    pdfUrl: '/docs/serkom-tsl-level6.pdf',
+                    actionLabel: 'Buka Sertifikat PDF',
+                },
+                {
+                    id: 'ept',
+                    badge: 'Skor 540',
+                    title: 'English Proficiency Test (TOEFL ITP Prediction)',
+                    issuer: 'Poltekkes Kemenkes Surabaya',
+                    date: '22 Apr 2026',
+                    detail: 'Listening 49 · Structure 59 · Reading 54 (Berlaku 2 tahun)',
+                    imageSrc: '/images/certs/ept-toefl-540.jpg',
+                    actionLabel: 'Lihat Sertifikat',
+                },
+                {
+                    id: 'ijazah',
+                    badge: 'Sarjana Terapan',
+                    title: 'Ijazah Sarjana Terapan Kesehatan (S.Tr.Kes)',
+                    issuer: 'Poltekkes Kemenkes Surabaya',
+                    date: '24 Sep 2026',
+                    detail: 'Program Studi Sanitasi Lingkungan · Lulus 14 Sep 2026',
+                    imageSrc: '/images/certs/ijazah-strkes.jpg',
+                    actionLabel: 'Lihat Ijazah',
+                },
             ],
         },
         leadershipSection: {
@@ -748,7 +795,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
             langTitle: 'Languages & Interpersonal Skills',
             languages: [
                 { name: 'Indonesian', level: 'Native' },
-                { name: 'English', level: 'Intermediate' },
+                { name: 'English', level: 'EPT / TOEFL Prediction 540' },
             ],
             softSkills: ['Leadership', 'Communication', 'Public Speaking', 'Problem Solving', 'Critical Thinking', 'Teamwork', 'Time Management', 'Adaptability', 'Attention to Detail'],
             galleryTitle: 'Graduation Moments — Class of 2026',
@@ -758,6 +805,39 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 { src: '/images/grad-banner.jpg', title: 'Bachelor of Environmental Health', caption: 'Official graduation sash · Cum Laude (GPA 3.59 / 4.00)' },
                 { src: '/images/grad-toga.jpg', title: 'Graduation Gown Portrait', caption: 'Official Class of 2026 graduation portrait' },
                 { src: '/images/grad-candid.jpg', title: 'Graduation Celebration', caption: 'Poltekkes Kemenkes Surabaya' },
+            ],
+            credentialsTitle: 'Certifications & Official Credentials',
+            credentials: [
+                {
+                    id: 'serkom',
+                    badge: 'KKNI Level 6 · BSrE-BSSN',
+                    title: 'Competency Certificate — Environmental Sanitation (Level 6)',
+                    issuer: 'Indonesian College of Environmental Health & Poltekkes Kemenkes Surabaya',
+                    date: '07 Sep 2026',
+                    detail: 'Competency Exam Passed · No. 002265/K065/B05/07/09/2026',
+                    pdfUrl: '/docs/serkom-tsl-level6.pdf',
+                    actionLabel: 'Open PDF Certificate',
+                },
+                {
+                    id: 'ept',
+                    badge: 'Score 540',
+                    title: 'English Proficiency Test (TOEFL ITP Prediction)',
+                    issuer: 'Poltekkes Kemenkes Surabaya',
+                    date: '22 Apr 2026',
+                    detail: 'Listening 49 · Structure 59 · Reading 54 (Valid 2 years)',
+                    imageSrc: '/images/certs/ept-toefl-540.jpg',
+                    actionLabel: 'View Certificate',
+                },
+                {
+                    id: 'ijazah',
+                    badge: 'Applied Bachelor',
+                    title: 'Degree Certificate — Applied Bachelor of Health (S.Tr.Kes)',
+                    issuer: 'Poltekkes Kemenkes Surabaya',
+                    date: '24 Sep 2026',
+                    detail: 'Environmental Sanitation Program · Graduated 14 Sep 2026',
+                    imageSrc: '/images/certs/ijazah-strkes.jpg',
+                    actionLabel: 'View Degree',
+                },
             ],
         },
         leadershipSection: {

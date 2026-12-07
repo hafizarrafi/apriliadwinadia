@@ -648,6 +648,106 @@ export default function Home() {
                                 </p>
                             </div>
                         </div>
+
+                        {/* Official Credentials & Certifications */}
+                        <div className="mt-12 border-t border-black/[0.08] pt-8 dark:border-white/[0.1]">
+                            <h3 data-reveal className="reveal mb-5 text-[16px] font-semibold tracking-tight">
+                                {t.educationSection.credentialsTitle}
+                            </h3>
+                            <div className="grid gap-5 sm:grid-cols-3">
+                                {t.educationSection.credentials.map((cred, idx) => (
+                                    <article
+                                        key={cred.id}
+                                        data-reveal
+                                        className={`reveal-pop reveal-delay-${idx + 1} lg-card flex flex-col justify-between overflow-hidden rounded-xl`}
+                                    >
+                                        <div>
+                                            {cred.imageSrc ? (
+                                                <button
+                                                    type="button"
+                                                    className="group block w-full overflow-hidden border-b border-black/[0.08] bg-white text-left dark:border-white/[0.1]"
+                                                    onClick={() =>
+                                                        setSelectedPhoto({
+                                                            src: cred.imageSrc!,
+                                                            title: cred.title,
+                                                            caption: `${cred.issuer} · ${cred.date} — ${cred.detail}`,
+                                                        })
+                                                    }
+                                                >
+                                                    <img
+                                                        src={cred.imageSrc}
+                                                        alt={cred.title}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                                                    />
+                                                </button>
+                                            ) : (
+                                                <a
+                                                    href={cred.pdfUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex aspect-[16/10] w-full flex-col items-center justify-center border-b border-black/[0.08] bg-[#f5f5f7] px-4 text-center transition hover:bg-[#ebebf0] dark:border-white/[0.1] dark:bg-[#26262a] dark:hover:bg-[#2f2f35]"
+                                                >
+                                                    <span className="text-[11px] font-bold tracking-wider text-[#0071e3] uppercase dark:text-[#4da3ff]">
+                                                        KKNI LEVEL 6
+                                                    </span>
+                                                    <span className="mt-1 text-[13px] font-semibold">
+                                                        Tenaga Sanitasi Lingkungan
+                                                    </span>
+                                                    <span className="mt-0.5 text-[11px] text-[#6e6e73] dark:text-[#98989d]">
+                                                        BSrE-BSSN Verified PDF
+                                                    </span>
+                                                </a>
+                                            )}
+                                            <div className="p-4">
+                                                <div className="text-[11.5px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
+                                                    {cred.badge}
+                                                </div>
+                                                <h4 className="mt-1 text-[14.5px] font-semibold leading-snug">
+                                                    {cred.title}
+                                                </h4>
+                                                <p className="mt-1 text-[12px] text-[#6e6e73] dark:text-[#98989d]">
+                                                    {cred.issuer} · {cred.date}
+                                                </p>
+                                                <p className="mt-1.5 text-[12px] text-[#86868b]">
+                                                    {cred.detail}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="no-print border-t border-black/[0.06] px-4 py-2.5 dark:border-white/[0.08]">
+                                            {cred.pdfUrl ? (
+                                                <a
+                                                    href={cred.pdfUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#0071e3] hover:underline dark:text-[#0a84ff]"
+                                                >
+                                                    <span>{cred.actionLabel}</span>
+                                                    <ExternalLink className="h-3 w-3" />
+                                                </a>
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#0071e3] hover:underline dark:text-[#0a84ff]"
+                                                    onClick={() =>
+                                                        setSelectedPhoto({
+                                                            src: cred.imageSrc!,
+                                                            title: cred.title,
+                                                            caption: `${cred.issuer} · ${cred.date} — ${cred.detail}`,
+                                                        })
+                                                    }
+                                                >
+                                                    <span>{cred.actionLabel}</span>
+                                                    <ChevronRight className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        </div>
                     </section>
 
                     {/* 6. LEADERSHIP & AWARDS */}
