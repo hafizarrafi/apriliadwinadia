@@ -5,13 +5,13 @@ import {
     Check,
     ChevronRight,
     Copy,
+    Download,
     ExternalLink,
     FlaskConical,
     Mail,
     MapPin,
     MessageCircle,
     Moon,
-    Printer,
     ShieldCheck,
     Sun,
     User,
@@ -189,14 +189,15 @@ export default function Home() {
                                 )}
                             </button>
 
-                            <button
-                                type="button"
-                                className="hidden items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium whitespace-nowrap text-[#1d1d1f] transition hover:bg-[#f5f5f7] sm:inline-flex dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
-                                onClick={() => window.print()}
+                            <a
+                                href="/docs/CV_Aprilia_Dwi_Nadiana.pdf"
+                                download="CV_Aprilia_Dwi_Nadiana.pdf"
+                                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-[12px] font-semibold whitespace-nowrap text-[#1d1d1f] transition hover:bg-[#f5f5f7] active:scale-95 dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
+                                title="Download CV (PDF)"
                             >
-                                <Printer className="h-3.5 w-3.5 shrink-0" />
-                                <span>{t.topbar.print}</span>
-                            </button>
+                                <Download className="h-3.5 w-3.5 shrink-0" />
+                                <span>CV</span>
+                            </a>
                         </div>
                     </div>
                 </header>

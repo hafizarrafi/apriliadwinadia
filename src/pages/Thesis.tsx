@@ -4,11 +4,11 @@ import {
     Check,
     ChevronLeft,
     ChevronRight,
+    Download,
     FileText,
     Map,
     Microscope,
     Moon,
-    Printer,
     Sun,
     X,
 } from 'lucide-react';
@@ -135,14 +135,15 @@ export default function Thesis() {
                                 )}
                             </button>
 
-                            <button
-                                type="button"
-                                className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#1d1d1f] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#333336] dark:bg-[#f5f5f7] dark:text-[#1d1d1f] dark:hover:bg-white"
-                                onClick={() => window.print()}
+                            <a
+                                href="/docs/CV_Aprilia_Dwi_Nadiana.pdf"
+                                download="CV_Aprilia_Dwi_Nadiana.pdf"
+                                className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#1d1d1f] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#333336] active:scale-95 dark:bg-[#f5f5f7] dark:text-[#1d1d1f] dark:hover:bg-white"
+                                title="Download CV (PDF)"
                             >
-                                <Printer className="h-3 w-3" />
-                                <span className="hidden sm:inline">PDF</span>
-                            </button>
+                                <Download className="h-3 w-3" />
+                                <span>CV</span>
+                            </a>
                         </div>
                     </div>
                 </header>
