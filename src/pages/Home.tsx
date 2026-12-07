@@ -105,28 +105,28 @@ export default function Home() {
     };
 
     return (
-        <div className="font-apple min-h-screen text-[#1d1d1f] selection:bg-[#0071e3]/20 dark:text-[#f5f5f7]">
+        <div className="font-apple min-h-screen overflow-x-clip text-[#1d1d1f] selection:bg-[#0071e3]/20 dark:text-[#f5f5f7]">
             {/* Floating 52px Apple Liquid Glass Topbar */}
             <div className="no-print sticky top-3 z-40 mx-auto max-w-[1040px] px-4 sm:px-6">
                 <header data-refract="" className="glass glass-text rounded-2xl">
-                    <div className="flex h-[52px] items-center justify-between gap-4 px-4 sm:px-5">
-                        <div className="flex shrink-0 items-center gap-3">
+                    <div className="flex h-[52px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
+                        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                             <button
                                 type="button"
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#1d1d1f]/75 transition hover:bg-black/[0.05] lg:hidden dark:text-white/80 dark:hover:bg-white/[0.08]"
+                                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#1d1d1f]/75 transition hover:bg-black/[0.05] lg:hidden dark:text-white/80 dark:hover:bg-white/[0.08]"
                                 aria-label="Toggle navigation"
                                 onClick={() => setMobileNavOpen((v) => !v)}
                             >
                                 <Menu className="h-4 w-4" />
                             </button>
-                            <a href="#overview" className="flex items-center gap-2.5 whitespace-nowrap">
+                            <a href="#overview" className="flex min-w-0 items-center gap-2">
                                 <img
                                     src={PORTFOLIO_META.photos.formal}
                                     alt={PORTFOLIO_META.fullName}
                                     decoding="async"
                                     className="h-7 w-7 shrink-0 rounded-full border border-black/10 object-cover object-top dark:border-white/15"
                                 />
-                                <span className="text-[13px] font-semibold tracking-tight whitespace-nowrap">
+                                <span className="truncate text-[13px] font-semibold tracking-tight">
                                     {PORTFOLIO_META.name}
                                 </span>
                             </a>
@@ -149,7 +149,7 @@ export default function Home() {
                             ))}
                         </nav>
 
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                             <div
                                 className="liquid-glass-pill inline-flex rounded-full p-0.5"
                                 role="group"
@@ -186,11 +186,11 @@ export default function Home() {
 
                             <button
                                 type="button"
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium whitespace-nowrap text-[#1d1d1f] transition hover:bg-[#f5f5f7] dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
+                                className="hidden items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium whitespace-nowrap text-[#1d1d1f] transition hover:bg-[#f5f5f7] sm:inline-flex dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
                                 onClick={() => window.print()}
                             >
                                 <Printer className="h-3.5 w-3.5 shrink-0" />
-                                <span className="hidden sm:inline">{t.topbar.print}</span>
+                                <span>{t.topbar.print}</span>
                             </button>
                         </div>
                     </div>
@@ -224,12 +224,12 @@ export default function Home() {
                     {/* 1. OVERVIEW / HERO */}
                     <section id="overview" className="scroll-mt-20">
                         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-                            <div data-reveal className="reveal">
+                            <div data-reveal className="reveal min-w-0">
                                 <p className="text-[13px] font-semibold tracking-tight text-[#0071e3] dark:text-[#0a84ff]">
                                     {t.hero.eyebrow}
                                 </p>
 
-                                <h1 className="mt-3 text-4xl font-bold tracking-[-0.025em] text-[#1d1d1f] sm:text-[48px] sm:leading-[1.08] dark:text-white">
+                                <h1 className="mt-3 text-[28px] leading-[1.15] font-bold tracking-[-0.025em] break-words text-[#1d1d1f] sm:text-[48px] sm:leading-[1.08] dark:text-white">
                                     {t.hero.headline}
                                 </h1>
 
@@ -489,9 +489,9 @@ export default function Home() {
                                         {t.researchSection.subtitle}
                                     </p>
 
-                                    <div className="mt-5 grid grid-cols-3 gap-4 border-y border-black/[0.08] py-4 dark:border-white/[0.1]">
+                                    <div className="mt-5 grid grid-cols-3 gap-2 border-y border-black/[0.08] py-4 sm:gap-4 dark:border-white/[0.1]">
                                         <div>
-                                            <div className="tabular-nums text-[18px] font-bold">135,0</div>
+                                            <div className="tabular-nums text-[15px] font-bold sm:text-[18px]">135,0</div>
                                             <div className="text-[11.5px] text-[#6e6e73] dark:text-[#98989d]">
                                                 {lang === 'id'
                                                     ? 'partikel/kg (Tepi Jalan)'

@@ -67,11 +67,11 @@ export default function Thesis() {
     }, [closeLightbox, lightboxIndex, nextFigure, prevFigure]);
 
     return (
-        <div className="font-apple min-h-screen text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:text-[#f5f5f7] dark:selection:bg-[#0a84ff]/25">
+        <div className="font-apple min-h-screen overflow-x-clip text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:text-[#f5f5f7] dark:selection:bg-[#0a84ff]/25">
             {/* Floating 52px Apple Liquid Glass Topbar */}
             <div className="no-print sticky top-3 z-40 mx-auto max-w-[980px] px-4 sm:px-6">
                 <header data-refract="" className="glass glass-text rounded-2xl">
-                    <div className="flex h-[52px] items-center justify-between gap-4 px-4 sm:px-5">
+                    <div className="flex h-[52px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
                         <Link
                             to="/"
                             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-[#0071e3] transition hover:opacity-80 dark:text-[#0a84ff]"
@@ -137,7 +137,7 @@ export default function Thesis() {
                                 onClick={() => window.print()}
                             >
                                 <Printer className="h-3 w-3" />
-                                <span>PDF</span>
+                                <span className="hidden sm:inline">PDF</span>
                             </button>
                         </div>
                     </div>
@@ -152,7 +152,7 @@ export default function Thesis() {
                         <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
                             {t.eyebrow}
                         </div>
-                        <h1 className="mt-2.5 max-w-4xl text-3xl font-bold tracking-[-0.025em] sm:text-[40px] sm:leading-[1.12]">
+                        <h1 className="mt-2.5 max-w-4xl text-[24px] leading-[1.2] font-bold tracking-[-0.025em] break-words sm:text-[40px] sm:leading-[1.12]">
                             {t.title}
                         </h1>
                         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-[#6e6e73] dark:text-[#a1a1a6]">
@@ -233,7 +233,7 @@ export default function Thesis() {
                     <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
                         <div
                             data-reveal
-                            className="reveal-pop lg-card rounded-xl p-6"
+                            className="reveal-pop lg-card min-w-0 rounded-xl p-6"
                         >
                             <div className="flex items-baseline justify-between gap-2">
                                 <h3 className="text-[16px] font-semibold">{t.abundanceTitle}</h3>

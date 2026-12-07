@@ -11,12 +11,12 @@
         <script>
             (function () {
                 const appearance = localStorage.getItem('appearance') || 'system';
-                if (
+                const isDark =
                     appearance === 'dark' ||
-                    (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-                ) {
-                    document.documentElement.classList.add('dark');
-                }
+                    (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.classList.toggle('light', !isDark);
+                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
             })();
         </script>
     </head>

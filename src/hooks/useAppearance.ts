@@ -9,6 +9,8 @@ function applyTheme(value: Appearance) {
         value === 'dark' ||
         (value === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.classList.toggle('light', !isDark);
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 }
 
 export function useAppearance() {
