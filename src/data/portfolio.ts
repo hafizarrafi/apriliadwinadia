@@ -349,10 +349,18 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 responsibilities: [
                     'Mendukung kegiatan pencegahan dan pengendalian penyakit di pos pemeriksaan kesehatan perbatasan.',
                     'Melaksanakan kegiatan surveilans dan inspeksi kesehatan lingkungan.',
+                    'Berpartisipasi dalam surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) untuk memantau faktor risiko penularan penyakit.',
                     'Berpartisipasi dalam pelayanan kesehatan karantina sesuai peraturan nasional yang berlaku.',
                 ],
                 complianceFocus: 'Regulasi Kekarantinaan Kesehatan Nasional, Surveilans Epidemiologi & Faktor Risiko Lingkungan.',
-                skills: ['Kesehatan Karantina', 'Surveilans Kesehatan', 'Inspeksi Lingkungan', 'Kepatuhan Regulasi'],
+                skills: ['Kesehatan Karantina', 'Surveilans Kesehatan', 'Surveilans Rodent & Vektor', 'Inspeksi Lingkungan', 'Kepatuhan Regulasi'],
+                photos: [
+                    {
+                        src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
+                        title: 'Surveilans Rodent (Live Trap) — BKK Kelas I Probolinggo',
+                        caption: 'Pelaksanaan surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) bersama tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo.',
+                    },
+                ],
             },
             {
                 id: 'rsbdh',
@@ -775,10 +783,18 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 responsibilities: [
                     'Supported disease prevention and control activities at border health checkpoints.',
                     'Conducted environmental health surveillance and sanitation inspections.',
+                    'Participated in rodent surveillance and disease-vector control using live traps to monitor environmental disease transmission risks.',
                     'Participated in health quarantine services in accordance with national regulations.',
                 ],
                 complianceFocus: 'National Health Quarantine Regulations, Epidemiological & Environmental Risk Surveillance.',
-                skills: ['Health Quarantine', 'Public Health Surveillance', 'Environmental Inspection', 'Regulatory Compliance'],
+                skills: ['Health Quarantine', 'Public Health Surveillance', 'Rodent & Vector Surveillance', 'Environmental Inspection', 'Regulatory Compliance'],
+                photos: [
+                    {
+                        src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
+                        title: 'Rodent Surveillance (Live Trap) — BKK Class I Probolinggo',
+                        caption: 'Field rodent surveillance and disease-carrying vector control using live traps with the Health Quarantine Office (BKK) Class I Probolinggo team.',
+                    },
+                ],
             },
             {
                 id: 'rsbdh',
