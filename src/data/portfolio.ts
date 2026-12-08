@@ -358,20 +358,108 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Mendukung fungsi kekarantinaan kesehatan di pintu masuk wilayah/pelabuhan untuk mencegah keluar-masuknya penyakit menular dan faktor risiko lingkungan.',
                 responsibilities: [
                     'Mendukung kegiatan pencegahan dan pengendalian penyakit di pos pemeriksaan kesehatan perbatasan.',
-                    'Melaksanakan kegiatan surveilans dan inspeksi kesehatan lingkungan.',
+                    'Melaksanakan pemeriksaan sanitasi kapal dan pengawasan kekarantinaan di wilayah kerja Pelabuhan Khusus PLTU Paiton (PLN Nusantara Power) dengan kepatuhan APD lengkap.',
+                    'Melakukan inspeksi higiene sanitasi Tempat Pengelolaan Pangan (TPP) dan surveilans vektor kecoa di lingkungan pelabuhan.',
                     'Berpartisipasi dalam surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) untuk memantau faktor risiko penularan penyakit.',
                     'Berpartisipasi dalam pelayanan kesehatan karantina sesuai peraturan nasional yang berlaku.',
                 ],
                 complianceFocus: 'Regulasi Kekarantinaan Kesehatan Nasional, Surveilans Epidemiologi & Faktor Risiko Lingkungan.',
-                skills: ['Kesehatan Karantina', 'Surveilans Kesehatan', 'Surveilans Rodent & Vektor', 'Inspeksi Lingkungan', 'Kepatuhan Regulasi'],
+                skills: ['Kesehatan Karantina', 'Sanitasi Kapal & Pelabuhan', 'Inspeksi TPP & Vektor', 'Surveilans Rodent & Vektor', 'Kepatuhan Regulasi'],
                 photos: [
+                    {
+                        src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
+                        title: 'Boarding & Pemeriksaan Sanitasi Kapal — Wilker PLTU Paiton',
+                        caption: 'Proses naik tangga kapal (boarding) dengan APD lengkap (helm keselamatan & life jacket) untuk melaksanakan pemeriksaan sanitasi kapal bersama tim BKK Kelas I Probolinggo.',
+                    },
+                    {
+                        src: '/images/experience/bkk-dermaga-pltu-paiton.jpg',
+                        title: 'Pengawasan Kekarantinaan di Dermaga Khusus PLTU Paiton',
+                        caption: 'Tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo di area dermaga bongkar muat Pelabuhan Khusus PLTU Paiton.',
+                    },
                     {
                         src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
                         title: 'Surveilans Rodent (Live Trap) — BKK Kelas I Probolinggo',
                         caption: 'Pelaksanaan surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) bersama tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo.',
                     },
+                    {
+                        src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
+                        title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP) — Pelabuhan Probolinggo',
+                        caption: 'Wawancara dan pemeriksaan higiene sanitasi penjamah makanan serta peralatan di Tempat Pengelolaan Pangan (TPP) wilayah kerja pelabuhan.',
+                    },
+                    {
+                        src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
+                        title: 'Pemasangan Perangkap Kecoa (Cockroach Trap) — Area Penyimpanan TPP',
+                        caption: 'Pemasangan perangkap vektor kecoa pada titik celah lemari pendingin dan area penyimpanan bahan pangan di sekitar pelabuhan.',
+                    },
+                    {
+                        src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
+                        title: 'Surveilans Vektor Kecoa — Area Dapur & Meja Persiapan TPP',
+                        caption: 'Pemantauan keberadaan vektor kecoa di area meja persiapan dapur TPP guna mencegah kontaminasi silang pangan.',
+                    },
+                    {
+                        src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
+                        title: 'Koordinasi Kekarantinaan — PLN Nusantara Power UP Paiton',
+                        caption: 'Foto bersama tim BKK Kelas I Probolinggo di depan gedung PLN Nusantara Power Unit Pembangkitan Paiton usai kegiatan pengawasan wilayah kerja.',
+                    },
                 ],
                 stories: [
+                    {
+                        id: 'bkk-kapal-paiton',
+                        tag: 'Kekarantinaan Pelabuhan & Kapal',
+                        title: 'Pemeriksaan Sanitasi Kapal & Pengawasan Wilayah Kerja Pelabuhan Khusus PLTU Paiton',
+                        summary: 'Pelaksanaan boarding kapal, pemeriksaan sanitasi, dan pengawasan kekarantinaan di Pelabuhan Khusus PLTU Paiton (PLN Nusantara Power) dengan standar APD pelabuhan.',
+                        paragraphs: [
+                            'Selama magang di Balai Kekarantinaan Kesehatan Kelas I Probolinggo, saya berkesempatan terjun langsung ke wilayah kerja Pelabuhan Khusus PLTU Paiton (PLN Nusantara Power) untuk mendampingi kegiatan pengawasan kekarantinaan kesehatan pelabuhan.',
+                            'Kegiatan meliputi proses boarding naik tangga kapal dengan penerapan Alat Pelindung Diri (APD) lengkap seperti helm keselamatan dan life jacket, diikuti pemeriksaan sanitasi kapal serta faktor risiko kesehatan lingkungan di area dermaga.',
+                            'Pengalaman ini memperluas wawasan saya mengenai penerapan K3 maritim sekaligus peran krusial kekarantinaan kesehatan di pintu masuk pelabuhan industri berskala besar.',
+                        ],
+                        takeaway: 'Kepatuhan APD dan inspeksi sanitasi kapal yang cermat menjadi kunci keselamatan petugas serta pencegahan risiko kesehatan di pelabuhan.',
+                        photos: [
+                            {
+                                src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
+                                title: 'Boarding & Pemeriksaan Sanitasi Kapal — Wilker PLTU Paiton',
+                                caption: 'Proses naik tangga kapal (boarding) dengan APD lengkap (helm keselamatan & life jacket) untuk melaksanakan pemeriksaan sanitasi kapal.',
+                            },
+                            {
+                                src: '/images/experience/bkk-dermaga-pltu-paiton.jpg',
+                                title: 'Pengawasan Kekarantinaan di Dermaga Khusus PLTU Paiton',
+                                caption: 'Tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo di area dermaga bongkar muat Pelabuhan Khusus PLTU Paiton.',
+                            },
+                            {
+                                src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
+                                title: 'Koordinasi Kekarantinaan — PLN Nusantara Power UP Paiton',
+                                caption: 'Tim BKK Kelas I Probolinggo di gedung PLN Nusantara Power Unit Pembangkitan Paiton usai kegiatan pengawasan wilayah kerja.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'bkk-tpp',
+                        tag: 'Higiene Sanitasi Pangan',
+                        title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP) & Surveilans Kecoa',
+                        summary: 'Pemeriksaan kelayakan higiene sanitasi penjamah dan fasilitas pangan serta pemasangan perangkap vektor kecoa di area pelabuhan.',
+                        paragraphs: [
+                            'Di wilayah kerja pelabuhan Probolinggo, saya turut melaksanakan inspeksi higiene sanitasi Tempat Pengelolaan Pangan (TPP) melalui wawancara langsung dengan pengelola/penjamah pangan serta pengisian formulir penilaian sanitasi.',
+                            'Selain pemeriksaan kondisi dapur, air bersih, dan peralatan makan, dilakukan pula surveilans vektor kecoa menggunakan perangkap khusus (cockroach trap) pada titik-titik rawan seperti celah lemari pendingin dan area penyimpanan bahan makanan.',
+                        ],
+                        takeaway: 'Pengawasan TPP dan pengendalian vektor kecoa secara berkala melindungi keamanan pangan pekerja serta masyarakat di sekitar pelabuhan.',
+                        photos: [
+                            {
+                                src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
+                                title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP) — Pelabuhan Probolinggo',
+                                caption: 'Wawancara dan pemeriksaan higiene sanitasi penjamah makanan serta peralatan di TPP wilayah kerja pelabuhan.',
+                            },
+                            {
+                                src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
+                                title: 'Pemasangan Perangkap Kecoa — Area Penyimpanan TPP',
+                                caption: 'Pemasangan perangkap vektor kecoa pada titik celah lemari pendingin dan area penyimpanan bahan pangan.',
+                            },
+                            {
+                                src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
+                                title: 'Surveilans Vektor Kecoa — Area Dapur & Meja Persiapan TPP',
+                                caption: 'Pemantauan keberadaan vektor kecoa di area meja persiapan dapur TPP guna mencegah kontaminasi silang pangan.',
+                            },
+                        ],
+                    },
                     {
                         id: 'bkk-rodent',
                         tag: 'Surveilans Vektor & Karantina',
@@ -924,20 +1012,108 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Supported port and border health quarantine operations to prevent communicable disease transmission and environmental health risks.',
                 responsibilities: [
                     'Supported disease prevention and control activities at border health checkpoints.',
-                    'Conducted environmental health surveillance and sanitation inspections.',
+                    'Conducted ship sanitation boarding inspections and port quarantine oversight at the PLTU Paiton Special Port (PLN Nusantara Power) under full PPE compliance.',
+                    'Performed food hygiene & sanitation inspections at Food Establishments (TPP) and cockroach vector surveillance across port zones.',
                     'Participated in rodent surveillance and disease-vector control using live traps to monitor environmental disease transmission risks.',
                     'Participated in health quarantine services in accordance with national regulations.',
                 ],
                 complianceFocus: 'National Health Quarantine Regulations, Epidemiological & Environmental Risk Surveillance.',
-                skills: ['Health Quarantine', 'Public Health Surveillance', 'Rodent & Vector Surveillance', 'Environmental Inspection', 'Regulatory Compliance'],
+                skills: ['Health Quarantine', 'Ship & Port Sanitation', 'Food Establishment & Vector Inspection', 'Rodent & Vector Surveillance', 'Regulatory Compliance'],
                 photos: [
+                    {
+                        src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
+                        title: 'Ship Boarding & Sanitation Inspection — PLTU Paiton Port',
+                        caption: 'Boarding a vessel via gangway ladder with full PPE (safety helmet & life jacket) to conduct ship sanitation inspection with BKK Class I Probolinggo.',
+                    },
+                    {
+                        src: '/images/experience/bkk-dermaga-pltu-paiton.jpg',
+                        title: 'Port Quarantine Oversight at PLTU Paiton Special Jetty',
+                        caption: 'BKK Class I Probolinggo field team at the PLTU Paiton coal-handling jetty.',
+                    },
                     {
                         src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
                         title: 'Rodent Surveillance (Live Trap) — BKK Class I Probolinggo',
                         caption: 'Field rodent surveillance and disease-carrying vector control using live traps with the Health Quarantine Office (BKK) Class I Probolinggo team.',
                     },
+                    {
+                        src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
+                        title: 'Food Establishment (TPP) Sanitation Inspection — Probolinggo Port',
+                        caption: 'Interviewing food handlers and inspecting food hygiene, utensils, and sanitation compliance at a port-area Food Establishment (TPP).',
+                    },
+                    {
+                        src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
+                        title: 'Cockroach Trap Placement — TPP Cold Storage Area',
+                        caption: 'Setting cockroach vector traps near refrigerator gaps and food storage zones at a port food establishment.',
+                    },
+                    {
+                        src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
+                        title: 'Cockroach Vector Surveillance — Kitchen & Prep Counter',
+                        caption: 'Monitoring cockroach vector activity around kitchen preparation counters to prevent food cross-contamination.',
+                    },
+                    {
+                        src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
+                        title: 'Port Quarantine Coordination — PLN Nusantara Power UP Paiton',
+                        caption: 'Group photo with the BKK Class I Probolinggo team in front of PLN Nusantara Power Paiton Power Generation Unit after port inspection duties.',
+                    },
                 ],
                 stories: [
+                    {
+                        id: 'bkk-kapal-paiton',
+                        tag: 'Port & Vessel Quarantine',
+                        title: 'Ship Sanitation Inspection & PLTU Paiton Special Port Oversight',
+                        summary: 'Vessel gangway boarding, ship sanitation checks, and port health quarantine supervision at PLTU Paiton Special Port (PLN Nusantara Power) with full PPE.',
+                        paragraphs: [
+                            'During my internship at BKK Class I Probolinggo, I joined field operations at the PLTU Paiton Special Port (PLN Nusantara Power) to support port health quarantine oversight.',
+                            'Activities included boarding vessels via gangway ladders wearing full marine PPE (safety helmet and life jacket), followed by ship sanitation inspections and environmental health risk checks along the jetty.',
+                            'This experience broadened my understanding of maritime occupational safety (HSE) and the vital role of health quarantine at major industrial port entry points.',
+                        ],
+                        takeaway: 'Strict PPE compliance and thorough ship sanitation inspections safeguard both inspectors and port public health.',
+                        photos: [
+                            {
+                                src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
+                                title: 'Ship Boarding & Sanitation Inspection — PLTU Paiton Port',
+                                caption: 'Boarding a vessel via gangway ladder with full PPE (safety helmet & life jacket) to conduct ship sanitation inspection.',
+                            },
+                            {
+                                src: '/images/experience/bkk-dermaga-pltu-paiton.jpg',
+                                title: 'Port Quarantine Oversight at PLTU Paiton Special Jetty',
+                                caption: 'BKK Class I Probolinggo field team at the PLTU Paiton coal-handling jetty.',
+                            },
+                            {
+                                src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
+                                title: 'Port Quarantine Coordination — PLN Nusantara Power UP Paiton',
+                                caption: 'BKK Class I Probolinggo team at PLN Nusantara Power Paiton Power Generation Unit after port inspection duties.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'bkk-tpp',
+                        tag: 'Food Hygiene & Sanitation',
+                        title: 'Food Establishment (TPP) Sanitation Inspection & Cockroach Surveillance',
+                        summary: 'Evaluating food handler hygiene and kitchen sanitation compliance alongside cockroach vector trapping at port food establishments.',
+                        paragraphs: [
+                            'Within the Probolinggo port jurisdiction, I conducted Food Establishment (TPP) sanitation inspections by interviewing food handlers and completing standardized hygiene assessment checklists.',
+                            'Alongside evaluating kitchen conditions, clean water, and utensils, we carried out cockroach vector surveillance by placing traps at high-risk crevices around refrigerators and food prep counters.',
+                        ],
+                        takeaway: 'Routine TPP inspections and vector surveillance protect food safety for port workers and local communities.',
+                        photos: [
+                            {
+                                src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
+                                title: 'Food Establishment (TPP) Sanitation Inspection — Probolinggo Port',
+                                caption: 'Interviewing food handlers and inspecting food hygiene and sanitation compliance at a port-area TPP.',
+                            },
+                            {
+                                src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
+                                title: 'Cockroach Trap Placement — TPP Cold Storage Area',
+                                caption: 'Setting cockroach vector traps near refrigerator gaps and food storage zones.',
+                            },
+                            {
+                                src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
+                                title: 'Cockroach Vector Surveillance — Kitchen & Prep Counter',
+                                caption: 'Monitoring cockroach vector activity around kitchen preparation counters to prevent food cross-contamination.',
+                            },
+                        ],
+                    },
                     {
                         id: 'bkk-rodent',
                         tag: 'Vector & Quarantine Surveillance',
