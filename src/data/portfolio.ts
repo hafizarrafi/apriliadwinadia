@@ -369,11 +369,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 responsibilities: [
                     'Melakukan inspeksi sanitasi rumah sakit, pengukuran intensitas pencahayaan (lux meter), serta pemantauan partikulat dan kualitas udara dalam ruangan.',
                     'Mendukung pengelolaan limbah B3 medis dan pengelolaan air limbah (IPAL).',
+                    'Berpartisipasi dalam pengelolaan dan pemanfaatan limbah organik rumah sakit melalui proses pengomposan menjadi pupuk kompos untuk mendukung keberlanjutan lingkungan.',
                     'Melaksanakan kegiatan pengendalian vektor di area rumah sakit.',
                     'Berpartisipasi dalam program Pencegahan dan Pengendalian Infeksi (PPI) serta manajemen risiko lingkungan.',
                 ],
                 complianceFocus: 'Baku Mutu Kesehatan Lingkungan RS, Pengelolaan Limbah B3 & IPAL, PPI Nosokomial.',
-                skills: ['Sanitasi Rumah Sakit', 'Pengelolaan Limbah B3', 'Pengelolaan Air Limbah', 'Pengukuran Pencahayaan & Partikulat', 'PPI', 'Manajemen Risiko'],
+                skills: ['Sanitasi Rumah Sakit', 'Pengelolaan Limbah B3', 'Pengelolaan Air Limbah', 'Pengomposan Limbah Organik', 'Pengukuran Pencahayaan & Partikulat', 'PPI', 'Manajemen Risiko'],
                 photos: [
                     {
                         src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
@@ -389,6 +390,21 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
                         title: 'Pemantauan Partikulat & Kualitas Udara — Area Dapur RSUD Bhakti Dharma Husada',
                         caption: 'Pengukuran partikulat dan pemantauan kualitas udara ruangan di area dapur/instalasi gizi RSUD Bhakti Dharma Husada Surabaya sebagai bagian dari inspeksi kesehatan lingkungan rumah sakit.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
+                        title: 'Pencacahan Limbah Organik — Pembuatan Kompos RSUD BDH',
+                        caption: 'Penanganan dan pencacahan sisa sayuran serta bahan organik rumah sakit sebagai bahan baku pembuatan pupuk kompos di RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
+                        title: 'Pengolahan Kompos pada Drum Komposter — RSUD BDH',
+                        caption: 'Pemantauan dan pengoperasian drum komposter dalam proses pengomposan sampah organik untuk mengurangi timbulan limbah rumah sakit secara berkelanjutan.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
+                        title: 'Fermentasi Limbah Organik — Pengomposan Berkelanjutan RSUD BDH',
+                        caption: 'Pemantauan proses fermentasi bahan organik menjadi pupuk/kompos sebagai penerapan prinsip pengurangan dan pemanfaatan kembali limbah di RSUD Bhakti Dharma Husada Surabaya.',
                     },
                 ],
             },
@@ -764,11 +780,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 responsibilities: [
                     'Conducted hospital sanitation inspections, lighting intensity measurements (lux meter), and indoor particulate & air quality monitoring.',
                     'Supported medical hazardous waste (B3) management and wastewater treatment (WWTP) operations.',
+                    'Participated in hospital organic waste management and composting into organic fertilizer to advance sustainable waste-to-resource practices.',
                     'Executed vector control programs across hospital zones.',
                     'Participated in Infection Prevention and Control (IPC/PPI) and environmental risk management.',
                 ],
                 complianceFocus: 'Hospital Environmental Health Standards, B3 Waste & WWTP Management, Nosocomial IPC.',
-                skills: ['Hospital Sanitation', 'B3 Waste Management', 'Wastewater Management', 'Lighting & Particulate Monitoring', 'IPC / PPI', 'Risk Management'],
+                skills: ['Hospital Sanitation', 'B3 Waste Management', 'Wastewater Management', 'Organic Waste Composting', 'Lighting & Particulate Monitoring', 'IPC / PPI', 'Risk Management'],
                 photos: [
                     {
                         src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
@@ -784,6 +801,21 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
                         title: 'Particulate & Indoor Air Quality Monitoring — Hospital Kitchen',
                         caption: 'Measuring particulates and monitoring indoor air quality in the nutrition/kitchen area of RSUD Bhakti Dharma Husada Surabaya as part of hospital environmental health inspections.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
+                        title: 'Organic Waste Shredding — Hospital Composting Program',
+                        caption: 'Sorting and shredding vegetable and organic hospital waste as raw material for organic fertilizer composting at RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
+                        title: 'Composter Drum Operation — RSUD Bhakti Dharma Husada',
+                        caption: 'Operating and monitoring composter drums to convert organic waste into compost and reduce hospital waste volume sustainably.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
+                        title: 'Organic Waste Fermentation — Sustainable Composting',
+                        caption: 'Monitoring organic matter fermentation into fertilizer/compost, applying waste reduction and reuse principles at RSUD Bhakti Dharma Husada Surabaya.',
                     },
                 ],
             },
