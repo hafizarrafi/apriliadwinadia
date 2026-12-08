@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     Award,
@@ -40,6 +40,21 @@ export default function Home() {
     const [selectedExperience, setSelectedExperience] = useState<ExperienceItem | null>(null);
     const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
     const [emailCopied, setEmailCopied] = useState(false);
+
+    const mobileNavRef = useRef<HTMLDivElement | null>(null);
+    const mobileTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+    const centerMobileTab = (id: string) => {
+        const container = mobileNavRef.current;
+        const btn = mobileTabRefs.current[id];
+        if (!container || !btn) return;
+        const targetLeft = btn.offsetLeft - (container.clientWidth - btn.offsetWidth) / 2;
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    };
+
+    useEffect(() => {
+        centerMobileTab(activeSection);
+    }, [activeSection]);
 
     const t = useMemo(() => PORTFOLIO_CONTENT[lang], [lang]);
 
@@ -109,6 +124,8 @@ export default function Home() {
     }, [selectedPhoto]);
 
     const navigateTo = (id: string) => {
+        setActiveSection(id);
+        centerMobileTab(id);
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
@@ -910,37 +927,45 @@ export default function Home() {
                 <nav
                     data-refract=""
                     aria-label="Mobile navigation"
-                    className="glass glass-text pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    className="glass glass-text pointer-events-auto max-w-[calc(100vw-24px)] overflow-hidden rounded-full"
                 >
-                    {(
-                        [
-                            { id: 'overview', label: lang === 'id' ? 'Profil' : 'Profile', Icon: User },
-                            { id: 'competencies', label: lang === 'id' ? 'Keahlian' : 'Skills', Icon: ShieldCheck },
-                            { id: 'experience', label: lang === 'id' ? 'Pengalaman' : 'Experience', Icon: Briefcase },
-                            { id: 'research', label: lang === 'id' ? 'Skripsi' : 'Thesis', Icon: FlaskConical },
-                            { id: 'education', label: lang === 'id' ? 'Pendidikan' : 'Education', Icon: GraduationCap },
-                            { id: 'certifications', label: lang === 'id' ? 'Sertifikasi' : 'Certs', Icon: Award },
-                            { id: 'leadership', label: lang === 'id' ? 'Organisasi' : 'Leadership', Icon: Users },
-                            { id: 'contact', label: lang === 'id' ? 'Kontak' : 'Contact', Icon: Mail },
-                        ] as const
-                    ).map(({ id, label, Icon }) => {
-                        const isActive = activeSection === id;
-                        return (
-                            <button
-                                key={id}
-                                type="button"
-                                onClick={() => navigateTo(id)}
-                                className={`flex min-h-[48px] min-w-[58px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 text-[10px] font-semibold transition-all duration-200 active:scale-95 ${
-                                    isActive
-                                        ? 'bg-black/[0.08] text-[#0071e3] dark:bg-white/[0.14] dark:text-[#4da3ff]'
-                                        : 'text-[#6e6e73] dark:text-[#a1a1a6]'
-                                }`}
-                            >
-                                <Icon className="h-4 w-4" />
-                                <span className="truncate">{label}</span>
-                            </button>
-                        );
-                    })}
+                    <div
+                        ref={mobileNavRef}
+                        className="relative flex items-center gap-0.5 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    >
+                        {(
+                            [
+                                { id: 'overview', label: lang === 'id' ? 'Profil' : 'Profile', Icon: User },
+                                { id: 'competencies', label: lang === 'id' ? 'Keahlian' : 'Skills', Icon: ShieldCheck },
+                                { id: 'experience', label: lang === 'id' ? 'Pengalaman' : 'Experience', Icon: Briefcase },
+                                { id: 'research', label: lang === 'id' ? 'Skripsi' : 'Thesis', Icon: FlaskConical },
+                                { id: 'education', label: lang === 'id' ? 'Pendidikan' : 'Education', Icon: GraduationCap },
+                                { id: 'certifications', label: lang === 'id' ? 'Sertifikasi' : 'Certs', Icon: Award },
+                                { id: 'leadership', label: lang === 'id' ? 'Organisasi' : 'Leadership', Icon: Users },
+                                { id: 'contact', label: lang === 'id' ? 'Kontak' : 'Contact', Icon: Mail },
+                            ] as const
+                        ).map(({ id, label, Icon }) => {
+                            const isActive = activeSection === id;
+                            return (
+                                <button
+                                    key={id}
+                                    ref={(el) => {
+                                        mobileTabRefs.current[id] = el;
+                                    }}
+                                    type="button"
+                                    onClick={() => navigateTo(id)}
+                                    className={`flex min-h-[48px] min-w-[58px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 text-[10px] font-semibold transition-all duration-200 active:scale-95 ${
+                                        isActive
+                                            ? 'bg-black/[0.08] text-[#0071e3] dark:bg-white/[0.14] dark:text-[#4da3ff]'
+                                            : 'text-[#6e6e73] dark:text-[#a1a1a6]'
+                                    }`}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    <span className="truncate">{label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </nav>
             </div>
 

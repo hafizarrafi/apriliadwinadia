@@ -12,7 +12,7 @@ import {
     Sun,
     X,
 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { thesisData, type ThesisFigure } from '@/data/thesis';
 import { useAppearance } from '@/hooks/useAppearance';
@@ -25,6 +25,37 @@ export default function Thesis() {
 
     const [lightboxItems, setLightboxItems] = useState<ThesisFigure[]>([]);
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const [activeSection, setActiveSection] = useState('overview');
+
+    const mobileNavRef = useRef<HTMLDivElement | null>(null);
+    const mobileTabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+    const centerMobileTab = useCallback((id: string) => {
+        const container = mobileNavRef.current;
+        const link = mobileTabRefs.current[id];
+        if (!container || !link) return;
+        const targetLeft = link.offsetLeft - (container.clientWidth - link.offsetWidth) / 2;
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }, []);
+
+    useEffect(() => {
+        centerMobileTab(activeSection);
+    }, [activeSection, centerMobileTab]);
+
+    useEffect(() => {
+        const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+        if (!sections.length) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) setActiveSection(entry.target.id);
+                }
+            },
+            { rootMargin: '-28% 0px -60% 0px', threshold: 0.01 },
+        );
+        sections.forEach((s) => observer.observe(s));
+        return () => observer.disconnect();
+    }, []);
 
     const t = thesisData[lang];
     const activeFigure =
@@ -554,33 +585,52 @@ export default function Thesis() {
                 <nav
                     data-refract=""
                     aria-label="Mobile thesis navigation"
-                    className="glass glass-text pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    className="glass glass-text pointer-events-auto max-w-[calc(100vw-24px)] overflow-hidden rounded-full"
                 >
-                    <Link
-                        to="/"
-                        className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
+                    <div
+                        ref={mobileNavRef}
+                        className="relative flex items-center gap-0.5 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     >
-                        <ArrowLeft className="h-4 w-4" />
-                        <span>{t.backLabel}</span>
-                    </Link>
-                    {(
-                        [
-                            { id: 'overview', label: t.nav.overview, Icon: FileText },
-                            { id: 'results', label: t.nav.results, Icon: BarChart3 },
-                            { id: 'maps', label: t.nav.maps, Icon: Map },
-                            { id: 'lab', label: t.nav.lab, Icon: Microscope },
-                            { id: 'summary', label: t.nav.summary, Icon: ClipboardCheck },
-                        ] as const
-                    ).map(({ id, label, Icon }) => (
-                        <a
-                            key={id}
-                            href={`#${id}`}
-                            className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#6e6e73] transition active:scale-95 dark:text-[#a1a1a6]"
+                        <Link
+                            to="/"
+                            className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
                         >
-                            <Icon className="h-4 w-4" />
-                            <span className="truncate">{label}</span>
-                        </a>
-                    ))}
+                            <ArrowLeft className="h-4 w-4" />
+                            <span>{t.backLabel}</span>
+                        </Link>
+                        {(
+                            [
+                                { id: 'overview', label: t.nav.overview, Icon: FileText },
+                                { id: 'results', label: t.nav.results, Icon: BarChart3 },
+                                { id: 'maps', label: t.nav.maps, Icon: Map },
+                                { id: 'lab', label: t.nav.lab, Icon: Microscope },
+                                { id: 'summary', label: t.nav.summary, Icon: ClipboardCheck },
+                            ] as const
+                        ).map(({ id, label, Icon }) => {
+                            const isActive = activeSection === id;
+                            return (
+                                <a
+                                    key={id}
+                                    ref={(el) => {
+                                        mobileTabRefs.current[id] = el;
+                                    }}
+                                    href={`#${id}`}
+                                    onClick={() => {
+                                        setActiveSection(id);
+                                        centerMobileTab(id);
+                                    }}
+                                    className={`flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold transition active:scale-95 ${
+                                        isActive
+                                            ? 'bg-black/[0.08] text-[#0071e3] dark:bg-white/[0.14] dark:text-[#4da3ff]'
+                                            : 'text-[#6e6e73] dark:text-[#a1a1a6]'
+                                    }`}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    <span className="truncate">{label}</span>
+                                </a>
+                            );
+                        })}
+                    </div>
                 </nav>
             </div>
 

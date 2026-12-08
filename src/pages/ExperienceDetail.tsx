@@ -11,7 +11,7 @@ import {
     Sun,
     X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { PORTFOLIO_CONTENT, type GalleryItem } from '@/data/portfolio';
 import { useAppearance } from '@/hooks/useAppearance';
@@ -25,6 +25,38 @@ export default function ExperienceDetail() {
 
     const [lightboxItems, setLightboxItems] = useState<GalleryItem[]>([]);
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const [activeSection, setActiveSection] = useState('overview');
+
+    const mobileNavRef = useRef<HTMLDivElement | null>(null);
+    const mobileTabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+    const centerMobileTab = useCallback((sectionId: string) => {
+        const container = mobileNavRef.current;
+        const link = mobileTabRefs.current[sectionId];
+        if (!container || !link) return;
+        const targetLeft = link.offsetLeft - (container.clientWidth - link.offsetWidth) / 2;
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }, []);
+
+    useEffect(() => {
+        centerMobileTab(activeSection);
+    }, [activeSection, centerMobileTab]);
+
+    useEffect(() => {
+        setActiveSection('overview');
+        const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+        if (!sections.length) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) setActiveSection(entry.target.id);
+                }
+            },
+            { rootMargin: '-28% 0px -60% 0px', threshold: 0.01 },
+        );
+        sections.forEach((s) => observer.observe(s));
+        return () => observer.disconnect();
+    }, [id]);
 
     const locale = PORTFOLIO_CONTENT[lang];
     const experiences = locale.experiences;
@@ -525,25 +557,44 @@ export default function ExperienceDetail() {
                 <nav
                     data-refract=""
                     aria-label="Mobile experience navigation"
-                    className="glass glass-text pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    className="glass glass-text pointer-events-auto max-w-[calc(100vw-24px)] overflow-hidden rounded-full"
                 >
-                    <Link
-                        to="/"
-                        className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
+                    <div
+                        ref={mobileNavRef}
+                        className="relative flex items-center gap-0.5 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     >
-                        <ArrowLeft className="h-4 w-4" />
-                        <span>{labels.backLabel}</span>
-                    </Link>
-                    {labels.nav.map(({ id: sectionId, label, Icon }) => (
-                        <a
-                            key={sectionId}
-                            href={`#${sectionId}`}
-                            className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#6e6e73] transition active:scale-95 dark:text-[#a1a1a6]"
+                        <Link
+                            to="/"
+                            className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
                         >
-                            <Icon className="h-4 w-4" />
-                            <span className="truncate">{label}</span>
-                        </a>
-                    ))}
+                            <ArrowLeft className="h-4 w-4" />
+                            <span>{labels.backLabel}</span>
+                        </Link>
+                        {labels.nav.map(({ id: sectionId, label, Icon }) => {
+                            const isActive = activeSection === sectionId;
+                            return (
+                                <a
+                                    key={sectionId}
+                                    ref={(el) => {
+                                        mobileTabRefs.current[sectionId] = el;
+                                    }}
+                                    href={`#${sectionId}`}
+                                    onClick={() => {
+                                        setActiveSection(sectionId);
+                                        centerMobileTab(sectionId);
+                                    }}
+                                    className={`flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold transition active:scale-95 ${
+                                        isActive
+                                            ? 'bg-black/[0.08] text-[#0071e3] dark:bg-white/[0.14] dark:text-[#4da3ff]'
+                                            : 'text-[#6e6e73] dark:text-[#a1a1a6]'
+                                    }`}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    <span className="truncate">{label}</span>
+                                </a>
+                            );
+                        })}
+                    </div>
                 </nav>
             </div>
 
