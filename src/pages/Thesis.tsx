@@ -3,6 +3,7 @@ import {
     BarChart3,
     ChevronLeft,
     ChevronRight,
+    ClipboardCheck,
     Download,
     FileText,
     Map,
@@ -553,11 +554,11 @@ export default function Thesis() {
                 <nav
                     data-refract=""
                     aria-label="Mobile thesis navigation"
-                    className="glass glass-text pointer-events-auto flex items-center gap-0.5 rounded-full p-1.5"
+                    className="glass glass-text pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     <Link
                         to="/"
-                        className="flex min-h-[48px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
+                        className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#0071e3] transition active:scale-95 dark:text-[#4da3ff]"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         <span>{t.backLabel}</span>
@@ -568,12 +569,13 @@ export default function Thesis() {
                             { id: 'results', label: t.nav.results, Icon: BarChart3 },
                             { id: 'maps', label: t.nav.maps, Icon: Map },
                             { id: 'lab', label: t.nav.lab, Icon: Microscope },
+                            { id: 'summary', label: t.nav.summary, Icon: ClipboardCheck },
                         ] as const
                     ).map(({ id, label, Icon }) => (
                         <a
                             key={id}
                             href={`#${id}`}
-                            className="flex min-h-[48px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#6e6e73] transition active:scale-95 dark:text-[#a1a1a6]"
+                            className="flex min-h-[48px] min-w-[56px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold text-[#6e6e73] transition active:scale-95 dark:text-[#a1a1a6]"
                         >
                             <Icon className="h-4 w-4" />
                             <span className="truncate">{label}</span>

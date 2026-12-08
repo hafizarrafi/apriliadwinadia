@@ -8,12 +8,15 @@ import {
     Download,
     ExternalLink,
     FlaskConical,
+    GraduationCap,
     Mail,
     MapPin,
     MessageCircle,
     Moon,
+    ShieldCheck,
     Sun,
     User,
+    Users,
     X,
 } from 'lucide-react';
 import {
@@ -907,14 +910,17 @@ export default function Home() {
                 <nav
                     data-refract=""
                     aria-label="Mobile navigation"
-                    className="glass glass-text pointer-events-auto flex items-center gap-0.5 rounded-full p-1.5"
+                    className="glass glass-text pointer-events-auto flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {(
                         [
                             { id: 'overview', label: lang === 'id' ? 'Profil' : 'Profile', Icon: User },
+                            { id: 'competencies', label: lang === 'id' ? 'Keahlian' : 'Skills', Icon: ShieldCheck },
                             { id: 'experience', label: lang === 'id' ? 'Pengalaman' : 'Experience', Icon: Briefcase },
                             { id: 'research', label: lang === 'id' ? 'Skripsi' : 'Thesis', Icon: FlaskConical },
+                            { id: 'education', label: lang === 'id' ? 'Pendidikan' : 'Education', Icon: GraduationCap },
                             { id: 'certifications', label: lang === 'id' ? 'Sertifikasi' : 'Certs', Icon: Award },
+                            { id: 'leadership', label: lang === 'id' ? 'Organisasi' : 'Leadership', Icon: Users },
                             { id: 'contact', label: lang === 'id' ? 'Kontak' : 'Contact', Icon: Mail },
                         ] as const
                     ).map(({ id, label, Icon }) => {
@@ -924,7 +930,7 @@ export default function Home() {
                                 key={id}
                                 type="button"
                                 onClick={() => navigateTo(id)}
-                                className={`flex min-h-[48px] min-w-[58px] flex-col items-center justify-center gap-0.5 rounded-full px-2.5 text-[10px] font-semibold transition-all duration-200 active:scale-95 ${
+                                className={`flex min-h-[48px] min-w-[58px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 text-[10px] font-semibold transition-all duration-200 active:scale-95 ${
                                     isActive
                                         ? 'bg-black/[0.08] text-[#0071e3] dark:bg-white/[0.14] dark:text-[#4da3ff]'
                                         : 'text-[#6e6e73] dark:text-[#a1a1a6]'
