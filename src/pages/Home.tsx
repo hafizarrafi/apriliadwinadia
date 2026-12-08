@@ -19,6 +19,7 @@ import {
     Users,
     X,
 } from 'lucide-react';
+import PhotoLightbox from '@/components/PhotoLightbox';
 import {
     PORTFOLIO_CONTENT,
     PORTFOLIO_META,
@@ -138,12 +139,8 @@ export default function Home() {
 
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                if (selectedPhoto) {
-                    setSelectedPhoto(null);
-                } else {
-                    setSelectedExperience(null);
-                }
+            if (e.key === 'Escape' && !selectedPhoto) {
+                setSelectedExperience(null);
             }
         };
         window.addEventListener('keydown', onKeyDown);
@@ -1000,19 +997,19 @@ export default function Home() {
             {/* Experience Detail Modal (Bottom Sheet on Mobile) */}
             {selectedExperience && (
                 <div
-                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+                    className="modal-backdrop no-print fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-md sm:items-center sm:p-4"
                     role="dialog"
                     aria-modal="true"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) setSelectedExperience(null);
                     }}
                 >
-                    <div className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-black/[0.1] bg-white p-6 shadow-2xl sm:rounded-2xl sm:p-8 dark:border-white/[0.14] dark:bg-[#1c1c1e]">
+                    <div className="modal-panel relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-black/[0.08] bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-8 dark:border-white/[0.14] dark:bg-[#1c1c1e]/95">
                         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15 sm:hidden dark:bg-white/20" />
                         <button
                             type="button"
                             aria-label="Close modal"
-                            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/[0.06] text-[#1d1d1f] transition hover:bg-black/[0.12] dark:bg-white/[0.1] dark:text-white"
+                            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] text-[#1d1d1f] transition hover:bg-black/[0.12] active:scale-95 dark:bg-white/[0.1] dark:text-white dark:hover:bg-white/[0.18]"
                             onClick={() => setSelectedExperience(null)}
                         >
                             <X className="h-4 w-4" />
@@ -1145,39 +1142,11 @@ export default function Home() {
                 </div>
             )}
 
-            {/* Quick Look Lightbox for Photos (Bottom Sheet on Mobile) */}
-            {selectedPhoto && (
-                <div
-                    className="no-print fixed inset-0 z-[60] flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-                    role="dialog"
-                    aria-modal="true"
-                    onClick={(e) => {
-                        if (e.target === e.currentTarget) setSelectedPhoto(null);
-                    }}
-                >
-                    <div className="relative w-full max-w-3xl overflow-hidden rounded-t-3xl border border-white/15 bg-[#1c1c1e] text-white shadow-2xl sm:rounded-xl">
-                        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                            <span className="text-[13px] font-semibold">{selectedPhoto.title}</span>
-                            <button
-                                type="button"
-                                aria-label="Close Quick Look"
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20"
-                                onClick={() => setSelectedPhoto(null)}
-                            >
-                                <X className="h-4 w-4" />
-                            </button>
-                        </div>
-                        <div className="flex max-h-[75vh] items-center justify-center bg-black">
-                            <img
-                                src={selectedPhoto.src}
-                                alt={selectedPhoto.title}
-                                className="max-h-[75vh] w-auto object-contain"
-                            />
-                        </div>
-                        <div className="px-4 py-3 text-[13px] text-white/75">{selectedPhoto.caption}</div>
-                    </div>
-                </div>
-            )}
+            <PhotoLightbox
+                items={selectedPhoto ? [selectedPhoto] : []}
+                activeIndex={selectedPhoto ? 0 : null}
+                onClose={() => setSelectedPhoto(null)}
+            />
         </div>
     );
 }

@@ -2,17 +2,15 @@ import {
     ArrowLeft,
     Briefcase,
     Camera,
-    ChevronLeft,
-    ChevronRight,
     ClipboardCheck,
     Download,
     FileText,
     Moon,
     Sun,
-    X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import PhotoLightbox from '@/components/PhotoLightbox';
 import { PORTFOLIO_CONTENT, type GalleryItem } from '@/data/portfolio';
 import { useAppearance } from '@/hooks/useAppearance';
 import { useLang } from '@/hooks/useLang';
@@ -111,8 +109,12 @@ export default function ExperienceDetail() {
         return merged;
     }, [exp]);
 
-    const activePhoto =
-        lightboxIndex !== null ? (lightboxItems[lightboxIndex] ?? null) : null;
+    const openLightbox = (items: GalleryItem[], index: number) => {
+        setLightboxItems(items);
+        setLightboxIndex(index);
+    };
+
+    const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
     useEffect(() => {
         if (!exp) return;
@@ -121,39 +123,6 @@ export default function ExperienceDetail() {
     }, [exp, resolvedAppearance]);
 
     useScrollReveal([lang, id]);
-
-    const openLightbox = (items: GalleryItem[], index: number) => {
-        setLightboxItems(items);
-        setLightboxIndex(index);
-    };
-
-    const closeLightbox = useCallback(() => setLightboxIndex(null), []);
-
-    const prevPhoto = useCallback(() => {
-        setLightboxIndex((prev) =>
-            prev === null || lightboxItems.length === 0
-                ? null
-                : (prev - 1 + lightboxItems.length) % lightboxItems.length,
-        );
-    }, [lightboxItems.length]);
-
-    const nextPhoto = useCallback(() => {
-        setLightboxIndex((prev) =>
-            prev === null || lightboxItems.length === 0
-                ? null
-                : (prev + 1) % lightboxItems.length,
-        );
-    }, [lightboxItems.length]);
-
-    useEffect(() => {
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') closeLightbox();
-            if (lightboxIndex !== null && e.key === 'ArrowLeft') prevPhoto();
-            if (lightboxIndex !== null && e.key === 'ArrowRight') nextPhoto();
-        };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [closeLightbox, lightboxIndex, nextPhoto, prevPhoto]);
 
     if (!exp) {
         return <Navigate to="/" replace />;
@@ -631,79 +600,12 @@ export default function ExperienceDetail() {
                 </nav>
             </div>
 
-            {/* Quick Look Lightbox */}
-            {activePhoto && (
-                <div
-                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/85 p-0 backdrop-blur-md sm:items-center sm:p-4"
-                    onClick={(e) => {
-                        if (e.target === e.currentTarget) closeLightbox();
-                    }}
-                >
-                    <div className="relative w-full max-w-4xl">
-                        <button
-                            type="button"
-                            className="absolute -top-11 right-3 hidden h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:inline-flex"
-                            aria-label="Close"
-                            onClick={closeLightbox}
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
-
-                        <div className="overflow-hidden rounded-t-3xl bg-white sm:rounded-xl dark:bg-[#1c1c1e]">
-                            <img
-                                src={activePhoto.src}
-                                alt={activePhoto.title}
-                                className="max-h-[72vh] w-full bg-black object-contain"
-                            />
-                            <div className="flex items-center justify-between gap-4 border-t border-black/[0.08] p-4 dark:border-white/[0.1]">
-                                <div>
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-[14px] font-semibold text-[#1d1d1f] dark:text-white">
-                                            {activePhoto.title}
-                                        </span>
-                                        {lightboxItems.length > 1 && lightboxIndex !== null && (
-                                            <span className="tabular-nums text-[11.5px] font-semibold text-[#86868b]">
-                                                {lightboxIndex + 1} / {lightboxItems.length}
-                                            </span>
-                                        )}
-                                    </div>
-                                    <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                                        {activePhoto.caption}
-                                    </p>
-                                </div>
-                                <div className="flex shrink-0 items-center gap-1.5">
-                                    {lightboxItems.length > 1 && (
-                                        <>
-                                            <button
-                                                type="button"
-                                                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg dark:bg-[#2c2c2e] dark:text-white"
-                                                onClick={prevPhoto}
-                                            >
-                                                <ChevronLeft className="h-4 w-4" />
-                                            </button>
-                                            <button
-                                                type="button"
-                                                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg dark:bg-[#2c2c2e] dark:text-white"
-                                                onClick={nextPhoto}
-                                            >
-                                                <ChevronRight className="h-4 w-4" />
-                                            </button>
-                                        </>
-                                    )}
-                                    <button
-                                        type="button"
-                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/10 text-[#1d1d1f] active:scale-95 sm:hidden dark:bg-white/15 dark:text-white"
-                                        aria-label="Close"
-                                        onClick={closeLightbox}
-                                    >
-                                        <X className="h-4 w-4" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <PhotoLightbox
+                items={lightboxItems}
+                activeIndex={lightboxIndex}
+                onClose={closeLightbox}
+                onChangeIndex={setLightboxIndex}
+            />
         </div>
     );
 }

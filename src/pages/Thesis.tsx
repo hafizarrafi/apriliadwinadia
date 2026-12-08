@@ -1,8 +1,6 @@
 import {
     ArrowLeft,
     BarChart3,
-    ChevronLeft,
-    ChevronRight,
     ClipboardCheck,
     Download,
     FileText,
@@ -10,10 +8,10 @@ import {
     Microscope,
     Moon,
     Sun,
-    X,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import PhotoLightbox from '@/components/PhotoLightbox';
 import { thesisData, type ThesisFigure } from '@/data/thesis';
 import { useAppearance } from '@/hooks/useAppearance';
 import { useLang } from '@/hooks/useLang';
@@ -85,16 +83,6 @@ export default function Thesis() {
     }, []);
 
     const t = thesisData[lang];
-    const activeFigure =
-        lightboxIndex !== null ? (lightboxItems[lightboxIndex] ?? null) : null;
-
-    useEffect(() => {
-        document.title = `${t.nav.overview} | Aprilia Dwi Nadiana, S.Tr.Kes`;
-        requestAnimationFrame(() => window.LiquidGlassRefraction?.refresh());
-    }, [t.nav.overview, resolvedAppearance]);
-
-    useScrollReveal([lang]);
-
     const openLightbox = (items: ThesisFigure[], index: number) => {
         setLightboxItems(items);
         setLightboxIndex(index);
@@ -102,31 +90,12 @@ export default function Thesis() {
 
     const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
-    const prevFigure = useCallback(() => {
-        setLightboxIndex((prev) =>
-            prev === null || lightboxItems.length === 0
-                ? null
-                : (prev - 1 + lightboxItems.length) % lightboxItems.length,
-        );
-    }, [lightboxItems.length]);
-
-    const nextFigure = useCallback(() => {
-        setLightboxIndex((prev) =>
-            prev === null || lightboxItems.length === 0
-                ? null
-                : (prev + 1) % lightboxItems.length,
-        );
-    }, [lightboxItems.length]);
-
     useEffect(() => {
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') closeLightbox();
-            if (lightboxIndex !== null && e.key === 'ArrowLeft') prevFigure();
-            if (lightboxIndex !== null && e.key === 'ArrowRight') nextFigure();
-        };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [closeLightbox, lightboxIndex, nextFigure, prevFigure]);
+        document.title = `${t.nav.overview} | Aprilia Dwi Nadiana, S.Tr.Kes`;
+        requestAnimationFrame(() => window.LiquidGlassRefraction?.refresh());
+    }, [t.nav.overview, resolvedAppearance]);
+
+    useScrollReveal([lang]);
 
     return (
         <div className="font-apple min-h-screen overflow-x-clip text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:text-[#f5f5f7] dark:selection:bg-[#0a84ff]/25">
@@ -667,70 +636,12 @@ export default function Thesis() {
                 </nav>
             </div>
 
-            {/* Quick Look Lightbox (Bottom Sheet on Mobile) */}
-            {activeFigure && (
-                <div
-                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/85 p-0 backdrop-blur-md sm:items-center sm:p-4"
-                    onClick={(e) => {
-                        if (e.target === e.currentTarget) closeLightbox();
-                    }}
-                >
-                    <div className="relative w-full max-w-4xl">
-                        <button
-                            type="button"
-                            className="absolute -top-11 right-3 hidden h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:inline-flex"
-                            aria-label="Close"
-                            onClick={closeLightbox}
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
-
-                        <div className="overflow-hidden rounded-t-3xl bg-white sm:rounded-xl dark:bg-[#1c1c1e]">
-                            <img
-                                src={activeFigure.src}
-                                alt={activeFigure.title}
-                                className="max-h-[72vh] w-full bg-white object-contain"
-                            />
-                            <div className="flex items-center justify-between gap-4 border-t border-black/[0.08] p-4 dark:border-white/[0.1]">
-                                <div>
-                                    <div className="text-[14px] font-semibold text-[#1d1d1f] dark:text-white">
-                                        {activeFigure.title}
-                                    </div>
-                                    <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                                        {activeFigure.caption}
-                                    </p>
-                                </div>
-                                {lightboxItems.length > 1 && (
-                                    <div className="flex shrink-0 items-center gap-1.5">
-                                        <button
-                                            type="button"
-                                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg dark:bg-[#2c2c2e] dark:text-white"
-                                            onClick={prevFigure}
-                                        >
-                                            <ChevronLeft className="h-4 w-4" />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e5e5ea] active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg dark:bg-[#2c2c2e] dark:text-white"
-                                            onClick={nextFigure}
-                                        >
-                                            <ChevronRight className="h-4 w-4" />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/10 text-[#1d1d1f] active:scale-95 sm:hidden dark:bg-white/15 dark:text-white"
-                                            aria-label="Close"
-                                            onClick={closeLightbox}
-                                        >
-                                            <X className="h-4 w-4" />
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <PhotoLightbox
+                items={lightboxItems}
+                activeIndex={lightboxIndex}
+                onClose={closeLightbox}
+                onChangeIndex={setLightboxIndex}
+            />
         </div>
     );
 }
