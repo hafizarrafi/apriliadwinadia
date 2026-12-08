@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Thesis from './pages/Thesis';
+import ExperienceDetail from './pages/ExperienceDetail';
 
 function ScrollToTop() {
     const { pathname } = useLocation();
@@ -21,6 +22,7 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/research" element={<Thesis />} />
+                <Route path="/experience/:id" element={<ExperienceDetail />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </BrowserRouter>

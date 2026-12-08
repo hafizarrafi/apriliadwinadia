@@ -492,9 +492,19 @@ export default function Home() {
                                         )}
                                     </div>
 
-                                    <div className="flex items-center gap-1 text-[13px] font-semibold text-[#0071e3] md:pt-1 dark:text-[#0a84ff]">
-                                        <span>{t.experienceSection.viewDetail}</span>
-                                        <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                                    <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-end md:gap-1.5 md:pt-1">
+                                        <div className="flex items-center gap-1 text-[13px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
+                                            <span>{t.experienceSection.viewDetail}</span>
+                                            <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                                        </div>
+                                        <Link
+                                            to={`/experience/${exp.id}`}
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="no-print inline-flex items-center gap-1 text-[12px] font-medium text-[#6e6e73] underline-offset-4 hover:text-[#0071e3] hover:underline dark:text-[#98989d] dark:hover:text-[#0a84ff]"
+                                        >
+                                            <span>{lang === 'id' ? 'Halaman Penuh' : 'Full Page'}</span>
+                                            <ExternalLink className="h-3 w-3" />
+                                        </Link>
                                     </div>
                                 </article>
                             ))}
@@ -1028,6 +1038,32 @@ export default function Home() {
                                 {selectedExperience.skills.join(' · ')}
                             </div>
 
+                            {selectedExperience.stories && selectedExperience.stories.length > 0 && (
+                                <div>
+                                    <h4 className="text-[12px] font-semibold text-[#86868b]">
+                                        {lang === 'id' ? 'Cerita & Kegiatan Lapangan' : 'Field Stories & Activities'}
+                                    </h4>
+                                    <div className="mt-2 space-y-1.5">
+                                        {selectedExperience.stories.map((story, sIdx) => (
+                                            <Link
+                                                key={story.id}
+                                                to={`/experience/${selectedExperience.id}#${story.id}`}
+                                                onClick={() => setSelectedExperience(null)}
+                                                className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] bg-[#f5f5f7]/70 px-3 py-2 text-[13px] font-medium text-[#1d1d1f] transition hover:border-[#0071e3]/50 hover:text-[#0071e3] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#f5f5f7] dark:hover:border-[#0a84ff]/50 dark:hover:text-[#0a84ff]"
+                                            >
+                                                <span className="truncate">
+                                                    <span className="mr-2 tabular-nums text-[11.5px] font-bold text-[#0071e3] dark:text-[#0a84ff]">
+                                                        {String(sIdx + 1).padStart(2, '0')}
+                                                    </span>
+                                                    {story.title}
+                                                </span>
+                                                <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
                             {selectedExperience.photos && selectedExperience.photos.length > 0 && (
                                 <div>
                                     <h4 className="text-[12px] font-semibold text-[#86868b]">
@@ -1066,13 +1102,28 @@ export default function Home() {
                                 </div>
                             )}
 
-                            <button
-                                type="button"
-                                className="mt-4 min-h-[46px] w-full rounded-full bg-[#0071e3] text-[14px] font-semibold text-white active:scale-[0.98] sm:hidden"
-                                onClick={() => setSelectedExperience(null)}
-                            >
-                                {lang === 'id' ? 'Tutup' : 'Close'}
-                            </button>
+                            <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                                <Link
+                                    to={`/experience/${selectedExperience.id}`}
+                                    onClick={() => setSelectedExperience(null)}
+                                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98] sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                >
+                                    <span>
+                                        {lang === 'id'
+                                            ? 'Baca Cerita & Detail Lengkap'
+                                            : 'Read Full Story & Documentation'}
+                                    </span>
+                                    <ChevronRight className="h-4 w-4" />
+                                </Link>
+
+                                <button
+                                    type="button"
+                                    className="min-h-[44px] w-full rounded-full bg-black/[0.06] text-[14px] font-semibold text-[#1d1d1f] active:scale-[0.98] sm:hidden dark:bg-white/[0.1] dark:text-white"
+                                    onClick={() => setSelectedExperience(null)}
+                                >
+                                    {lang === 'id' ? 'Tutup' : 'Close'}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

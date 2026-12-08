@@ -1,6 +1,16 @@
 export type Lang = 'id' | 'en';
 export type ExperienceCategory = 'hse-qa' | 'clinical' | 'community';
 
+export interface ExperienceStory {
+    id: string;
+    tag: string;
+    title: string;
+    summary: string;
+    paragraphs: string[];
+    takeaway?: string;
+    photos: GalleryItem[];
+}
+
 export interface ExperienceItem {
     id: string;
     category: ExperienceCategory;
@@ -15,6 +25,7 @@ export interface ExperienceItem {
     complianceFocus: string;
     skills: string[];
     photos?: GalleryItem[];
+    stories?: ExperienceStory[];
 }
 
 export interface CompetencyItem {
@@ -361,6 +372,27 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         caption: 'Pelaksanaan surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) bersama tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo.',
                     },
                 ],
+                stories: [
+                    {
+                        id: 'bkk-rodent',
+                        tag: 'Surveilans Vektor & Karantina',
+                        title: 'Surveilans Rodent dan Pengendalian Binatang Pembawa Penyakit',
+                        summary: 'Partisipasi aktif dalam pemasangan perangkap tikus (live trap) serta pemantauan keberadaan rodent di sekitar area pos pemeriksaan kesehatan perbatasan.',
+                        paragraphs: [
+                            'Selama menjalani kegiatan magang di Balai Kekarantinaan Kesehatan Kelas I Probolinggo, saya berpartisipasi langsung dalam kegiatan surveilans rodent sebagai bagian dari upaya pencegahan dan pengendalian penyakit.',
+                            'Kegiatan ini memberikan kesempatan untuk mengenal praktik pengendalian binatang pembawa penyakit melalui penggunaan perangkap tikus (live trap) serta memahami pentingnya pemantauan keberadaan rodent di lingkungan sekitar.',
+                            'Surveilans rodent merupakan aspek penting dalam kesehatan karantina karena keberadaan tikus berkaitan dengan risiko penularan penyakit tertentu, sehingga diperlukan pemantauan dan pengendalian yang tepat terhadap faktor risiko lingkungan.',
+                        ],
+                        takeaway: 'Mengenali risiko, melakukan pemantauan, dan mencegah sebelum penyakit menyebar melalui pengawasan faktor risiko lingkungan.',
+                        photos: [
+                            {
+                                src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
+                                title: 'Surveilans Rodent (Live Trap) — BKK Kelas I Probolinggo',
+                                caption: 'Pelaksanaan surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) bersama tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo.',
+                            },
+                        ],
+                    },
+                ],
             },
             {
                 id: 'rsbdh',
@@ -428,6 +460,118 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
                         title: 'Kunjungan & Monitoring Pembimbing Akademik — RSUD BDH',
                         caption: 'Dokumentasi kunjungan, diskusi evaluasi, dan monitoring magang bersama dosen pembimbing Poltekkes Kemenkes Surabaya (Ibu Fitri) dan tim sanitasi RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                ],
+                stories: [
+                    {
+                        id: 'rsbdh-b3',
+                        tag: 'Pengelolaan Limbah B3',
+                        title: 'Pengelolaan Limbah B3 & Sanitasi Lingkungan Rumah Sakit',
+                        summary: 'Keterlibatan langsung dalam pemantauan Tempat Penyimpanan Sementara (TPS) Limbah B3, inspeksi sanitasi, dan pengelolaan kondisi lingkungan rumah sakit.',
+                        paragraphs: [
+                            'Selama menjalani kegiatan magang di RSUD Bhakti Dharma Husada Surabaya, saya terlibat langsung dalam berbagai kegiatan kesehatan lingkungan di fasilitas pelayanan kesehatan, khususnya pengelolaan Limbah Bahan Berbahaya dan Beracun (B3).',
+                            'Kegiatan ini mencakup pemahaman alur pengelolaan limbah B3 yang tepat mulai dari pemilahan, penyimpanan sementara di TPS Limbah B3, hingga pemantauan kondisi lingkungan rumah sakit agar tetap aman bagi pasien, tenaga kesehatan, maupun masyarakat.',
+                        ],
+                        takeaway: 'Kesehatan lingkungan berperan penting dalam menciptakan lingkungan rumah sakit yang aman, sehat, dan patuh terhadap baku mutu.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
+                                title: 'TPS Limbah B3 — RSUD Bhakti Dharma Husada Surabaya',
+                                caption: 'Dokumentasi magang sanitarian di area Tempat Penyimpanan Sementara (TPS) Limbah B3 RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-lighting',
+                        tag: 'Kualitas Lingkungan Kerja',
+                        title: 'Pengukuran Intensitas Pencahayaan (Lux Meter) & Partikulat Ruangan',
+                        summary: 'Pengukuran intensitas pencahayaan menggunakan lux meter serta pemantauan partikulat udara pada area pelayanan dan dapur rumah sakit.',
+                        paragraphs: [
+                            'Salah satu kegiatan praktik yang dilakukan adalah pengukuran intensitas pencahayaan dan partikulat pada beberapa area rumah sakit untuk mengetahui tingkat pencahayaan di lingkungan kerja serta mengevaluasi kesesuaiannya dengan kebutuhan aktivitas di setiap ruangan.',
+                            'Dalam pelaksanaannya, pengukuran dilakukan menggunakan lux meter dengan memperhatikan titik dan kondisi pencahayaan pada area yang diperiksa seperti Nurse Station serta pemantauan kualitas udara di area instalasi gizi/dapur.',
+                        ],
+                        takeaway: 'Pencahayaan dan kualitas udara yang memadai mendukung kenyamanan, keselamatan, dan produktivitas tenaga kesehatan.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
+                                title: 'Pengukuran Intensitas Pencahayaan (Lux Meter) — RSUD Bhakti Dharma Husada',
+                                caption: 'Pengukuran intensitas pencahayaan menggunakan lux meter di area Nurse Station RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
+                                title: 'Pemantauan Partikulat & Kualitas Udara — Area Dapur RSUD Bhakti Dharma Husada',
+                                caption: 'Pengukuran partikulat dan pemantauan kualitas udara ruangan di area dapur/instalasi gizi RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-compost',
+                        tag: 'Keberlanjutan & 3R',
+                        title: 'Pemanfaatan Limbah Organik Menjadi Pupuk Kompos',
+                        summary: 'Pengolahan sisa bahan organik dan sayuran rumah sakit melalui pencacahan, drum komposter, hingga proses fermentasi menjadi pupuk kompos.',
+                        paragraphs: [
+                            'Saya juga berpartisipasi dalam pengelolaan sampah organik melalui proses pengomposan, mulai dari penanganan dan pencacahan sisa sayuran serta bahan organik rumah sakit untuk dimanfaatkan sebagai bahan baku pembuatan kompos.',
+                            'Melalui pengoperasian drum komposter dan pemantauan fermentasi, penerapan prinsip pengurangan dan pemanfaatan kembali sampah menjadi upaya nyata mendukung pengelolaan lingkungan rumah sakit yang lebih berkelanjutan.',
+                        ],
+                        takeaway: 'Dari limbah menjadi manfaat: mengoptimalkan sumber daya dan menerapkan prinsip keberlanjutan di fasilitas pelayanan kesehatan.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
+                                title: 'Pencacahan Limbah Organik — Pembuatan Kompos RSUD BDH',
+                                caption: 'Penanganan dan pencacahan sisa sayuran serta bahan organik rumah sakit sebagai bahan baku pembuatan pupuk kompos.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
+                                title: 'Pengolahan Kompos pada Drum Komposter — RSUD BDH',
+                                caption: 'Pemantauan dan pengoperasian drum komposter dalam proses pengomposan sampah organik secara berkelanjutan.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
+                                title: 'Fermentasi Limbah Organik — Pengomposan Berkelanjutan RSUD BDH',
+                                caption: 'Pemantauan proses fermentasi bahan organik menjadi pupuk/kompos di RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-ipal',
+                        tag: 'Pengolahan Air Limbah',
+                        title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL)',
+                        summary: 'Pengamatan kondisi unit IPAL, karakteristik fisik efluen, serta pengambilan sampel pemeriksaan kualitas air limbah rumah sakit.',
+                        paragraphs: [
+                            'Kegiatan praktik lainnya adalah melakukan pengamatan dan pemantauan langsung terhadap Instalasi Pengolahan Air Limbah (IPAL) yang mengolah air limbah hasil aktivitas fasilitas pelayanan kesehatan.',
+                            'Melalui kegiatan ini, saya mempelajari pentingnya pemantauan kondisi unit instalasi, pengamatan karakteristik fisik air limbah, serta pengambilan sampel untuk pemeriksaan kualitas efluen sebelum dilepaskan kembali ke lingkungan.',
+                        ],
+                        takeaway: 'Pengelolaan air limbah membutuhkan pemantauan berkelanjutan, ketelitian, dan kepatuhan terhadap baku mutu lingkungan.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
+                                title: 'Pengambilan Sampel & Pengamatan Air Limbah IPAL — RSUD BDH',
+                                caption: 'Pengamatan karakteristik fisik air limbah dan pengambilan sampel pemeriksaan kualitas efluen di IPAL RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
+                                title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL) — RSUD BDH',
+                                caption: 'Pemantauan kondisi unit tangki pengolahan dan bak kontrol Instalasi Pengolahan Air Limbah (IPAL) rumah sakit.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-monitoring',
+                        tag: 'Evaluasi & Pendampingan',
+                        title: 'Kunjungan dan Monitoring Pembimbing Akademik',
+                        summary: 'Sesi evaluasi perkembangan praktik lapangan bersama dosen pembimbing Poltekkes Kemenkes Surabaya (Ibu Fitri) dan pembimbing lahan RSUD BDH.',
+                        paragraphs: [
+                            'Momen berkesan lainnya adalah kunjungan dan monitoring dari dosen pembimbing Poltekkes Kemenkes Surabaya, Ibu Fitri, untuk berdiskusi, menyampaikan perkembangan kegiatan magang, serta melakukan evaluasi terhadap praktik lapangan.',
+                            'Melalui pendampingan ini, kami memperoleh arahan, masukan, dan penguatan pemahaman dalam menghubungkan teori Kesehatan Lingkungan dengan implementasi nyata dan komunikasi profesional di fasilitas pelayanan kesehatan.',
+                        ],
+                        takeaway: 'Magang menjembatani teori akademik dengan praktik lapangan serta membangun komunikasi profesional di dunia kerja.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
+                                title: 'Kunjungan & Monitoring Pembimbing Akademik — RSUD BDH',
+                                caption: 'Dokumentasi kunjungan, diskusi evaluasi, dan monitoring magang bersama dosen pembimbing Poltekkes Kemenkes Surabaya (Ibu Fitri).',
+                            },
+                        ],
                     },
                 ],
             },
@@ -795,6 +939,27 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         caption: 'Field rodent surveillance and disease-carrying vector control using live traps with the Health Quarantine Office (BKK) Class I Probolinggo team.',
                     },
                 ],
+                stories: [
+                    {
+                        id: 'bkk-rodent',
+                        tag: 'Vector & Quarantine Surveillance',
+                        title: 'Rodent Surveillance and Disease-Vector Control',
+                        summary: 'Active field participation in deploying live traps and monitoring rodent populations around border health quarantine checkpoints.',
+                        paragraphs: [
+                            'During my internship at Balai Kekarantinaan Kesehatan Kelas I Probolinggo, I participated directly in rodent surveillance as part of infectious disease prevention and control.',
+                            'This hands-on fieldwork introduced me to disease-carrying vector control practices using live traps and underscored the importance of monitoring rodent activity in port and border environments.',
+                            'Rodent surveillance is a critical pillar of health quarantine because rodent presence correlates with vector-borne transmission risks, requiring proactive environmental risk monitoring.',
+                        ],
+                        takeaway: 'Identifying risks, monitoring vectors, and preventing outbreaks before disease spreads through environmental surveillance.',
+                        photos: [
+                            {
+                                src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
+                                title: 'Rodent Surveillance (Live Trap) — BKK Class I Probolinggo',
+                                caption: 'Field rodent surveillance and disease-carrying vector control using live traps with the Health Quarantine Office (BKK) Class I Probolinggo team.',
+                            },
+                        ],
+                    },
+                ],
             },
             {
                 id: 'rsbdh',
@@ -862,6 +1027,118 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
                         title: 'Academic Supervisor Site Visit & Monitoring — RSUD BDH',
                         caption: 'Site visit, progress evaluation, and internship monitoring with Poltekkes Kemenkes Surabaya academic supervisor (Mrs. Fitri) and the RSUD Bhakti Dharma Husada Surabaya sanitation team.',
+                    },
+                ],
+                stories: [
+                    {
+                        id: 'rsbdh-b3',
+                        tag: 'Hazardous Waste (B3)',
+                        title: 'Hazardous Waste (B3) Management & Hospital Sanitation',
+                        summary: 'Hands-on monitoring of the Temporary Hazardous Waste Storage (TPS Limbah B3), sanitation inspections, and hospital environmental safety.',
+                        paragraphs: [
+                            'During my clinical sanitarian internship at RSUD Bhakti Dharma Husada Surabaya, I engaged directly in hospital environmental health operations, particularly Hazardous and Toxic Waste (B3) management.',
+                            'This covered proper waste segregation, temporary storage compliance at TPS Limbah B3, and routine environmental monitoring to maintain a safe healthcare setting for patients, staff, and visitors.',
+                        ],
+                        takeaway: 'Environmental health plays a vital role in keeping healthcare facilities safe, compliant, and healthy for everyone.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
+                                title: 'Hazardous Waste (B3) Storage — RSUD Bhakti Dharma Husada Surabaya',
+                                caption: 'Sanitarian internship documentation at the Temporary Hazardous Waste (TPS Limbah B3) facility of RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-lighting',
+                        tag: 'Workplace Environment',
+                        title: 'Lighting Intensity (Lux Meter) & Indoor Particulate Monitoring',
+                        summary: 'Evaluating workplace lighting compliance with a lux meter and monitoring indoor particulates across clinical and kitchen zones.',
+                        paragraphs: [
+                            'One of the key field practices was measuring lighting intensity and indoor particulates across hospital zones to evaluate whether workplace illumination matched clinical and operational task requirements.',
+                            'Using a calibrated lux meter, measurements were taken at designated points such as the Nurse Station, paired with indoor air quality and particulate checks in the hospital nutrition/kitchen facility.',
+                        ],
+                        takeaway: 'Adequate lighting and clean indoor air directly support healthcare worker comfort, safety, and productivity.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
+                                title: 'Lighting Intensity Measurement (Lux Meter) — RSUD Bhakti Dharma Husada',
+                                caption: 'Measuring workplace lighting intensity with a lux meter at the Nurse Station of RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
+                                title: 'Particulate & Indoor Air Quality Monitoring — Hospital Kitchen',
+                                caption: 'Measuring particulates and monitoring indoor air quality in the nutrition/kitchen area of RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-compost',
+                        tag: 'Sustainability & 3R',
+                        title: 'Converting Organic Hospital Waste into Compost Fertilizer',
+                        summary: 'Processing vegetable and organic hospital waste through shredding, composter drums, and fermentation into reusable compost.',
+                        paragraphs: [
+                            'I also participated in organic waste management through composting, handling and shredding leftover vegetable and organic materials as feedstock for compost production.',
+                            'By operating composter drums and monitoring organic fermentation, we applied waste reduction and reuse principles to advance sustainable environmental management inside the hospital.',
+                        ],
+                        takeaway: 'From waste to value: optimizing resources and embedding sustainability into healthcare facility operations.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
+                                title: 'Organic Waste Shredding — Hospital Composting Program',
+                                caption: 'Sorting and shredding vegetable and organic hospital waste as raw material for organic fertilizer composting.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
+                                title: 'Composter Drum Operation — RSUD Bhakti Dharma Husada',
+                                caption: 'Operating and monitoring composter drums to convert organic waste into compost sustainably.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
+                                title: 'Organic Waste Fermentation — Sustainable Composting',
+                                caption: 'Monitoring organic matter fermentation into fertilizer/compost at RSUD Bhakti Dharma Husada Surabaya.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-ipal',
+                        tag: 'Wastewater Treatment',
+                        title: 'Wastewater Treatment Plant (IPAL) Monitoring',
+                        summary: 'Inspecting IPAL treatment units, observing physical effluent characteristics, and collecting wastewater quality samples.',
+                        paragraphs: [
+                            'Another core practice involved observing and monitoring the hospital Wastewater Treatment Plant (IPAL) responsible for treating wastewater from healthcare activities.',
+                            'Through this activity, I learned the importance of routine unit inspection, physical wastewater observation, and effluent sampling prior to environmental discharge.',
+                        ],
+                        takeaway: 'Effective wastewater management requires continuous monitoring, precision, and strict regulatory compliance.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
+                                title: 'Wastewater Sampling & Physical Inspection (IPAL) — RSUD BDH',
+                                caption: 'Observing physical wastewater characteristics and collecting effluent water quality samples at the RSUD Bhakti Dharma Husada Surabaya IPAL.',
+                            },
+                            {
+                                src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
+                                title: 'Wastewater Treatment Plant (IPAL) Monitoring — RSUD BDH',
+                                caption: 'Inspecting biological treatment tank units and control basins at the hospital IPAL.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'rsbdh-monitoring',
+                        tag: 'Academic Supervision',
+                        title: 'Academic Supervisor Site Visit & Progress Evaluation',
+                        summary: 'Progress review and field evaluation with Poltekkes Kemenkes Surabaya supervisor (Mrs. Fitri) and hospital sanitation mentors.',
+                        paragraphs: [
+                            'A memorable milestone was the site visit and monitoring session with our Poltekkes Kemenkes Surabaya academic supervisor, Mrs. Fitri, to discuss internship progress and evaluate field practices.',
+                            'The mentoring session strengthened our ability to connect Environmental Health theory with real-world clinical sanitation workflows and professional workplace communication.',
+                        ],
+                        takeaway: 'Internships bridge academic theory with field execution and cultivate professional communication.',
+                        photos: [
+                            {
+                                src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
+                                title: 'Academic Supervisor Site Visit & Monitoring — RSUD BDH',
+                                caption: 'Site visit, progress evaluation, and internship monitoring with Poltekkes Kemenkes Surabaya academic supervisor (Mrs. Fitri).',
+                            },
+                        ],
                     },
                 ],
             },
