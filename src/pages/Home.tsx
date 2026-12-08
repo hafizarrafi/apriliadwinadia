@@ -454,8 +454,8 @@ export default function Home() {
                                         </p>
                                         <p className="mt-2.5 text-[12px] text-[#86868b]">{exp.skills.join(' · ')}</p>
                                         {exp.photos && exp.photos.length > 0 && (
-                                            <div className="no-print mt-3 flex flex-wrap gap-2">
-                                                {exp.photos.map((photo) => (
+                                            <div className="no-print mt-3 flex flex-wrap items-center gap-2">
+                                                {exp.photos.slice(0, 4).map((photo) => (
                                                     <button
                                                         key={photo.src}
                                                         type="button"
@@ -475,6 +475,19 @@ export default function Home() {
                                                         />
                                                     </button>
                                                 ))}
+                                                {exp.photos.length > 4 && (
+                                                    <button
+                                                        type="button"
+                                                        className="inline-flex h-14 items-center justify-center rounded-lg border border-black/[0.08] bg-[#f5f5f7] px-3 text-[12px] font-semibold text-[#0071e3] transition hover:border-[#0071e3]/60 hover:bg-[#ebebf0] dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#0a84ff] dark:hover:border-[#0a84ff]/60 dark:hover:bg-[#2c2c2e]"
+                                                        title={lang === 'id' ? 'Lihat semua dokumentasi' : 'View all documentation'}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setSelectedExperience(exp);
+                                                        }}
+                                                    >
+                                                        +{exp.photos.length - 4}
+                                                    </button>
+                                                )}
                                             </div>
                                         )}
                                     </div>

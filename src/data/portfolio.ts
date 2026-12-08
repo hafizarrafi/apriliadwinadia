@@ -368,7 +368,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Menjalankan peran sanitarian klinis secara langsung di fasilitas pelayanan kesehatan untuk menciptakan lingkungan rumah sakit yang aman dan sehat bagi pasien, tenaga kesehatan, maupun masyarakat — mencakup pengelolaan limbah B3, inspeksi sanitasi, air limbah, kualitas udara ruangan, dan pengendalian vektor.',
                 responsibilities: [
                     'Melakukan inspeksi sanitasi rumah sakit, pengukuran intensitas pencahayaan (lux meter), serta pemantauan partikulat dan kualitas udara dalam ruangan.',
-                    'Mendukung pengelolaan limbah B3 medis dan pengelolaan air limbah (IPAL).',
+                    'Mendukung pengelolaan limbah B3 medis serta pemantauan Instalasi Pengolahan Air Limbah (IPAL), pengamatan karakteristik fisik, dan pengambilan sampel kualitas air limbah.',
                     'Berpartisipasi dalam pengelolaan dan pemanfaatan limbah organik rumah sakit melalui proses pengomposan menjadi pupuk kompos untuk mendukung keberlanjutan lingkungan.',
                     'Melaksanakan kegiatan pengendalian vektor di area rumah sakit.',
                     'Berpartisipasi dalam program Pencegahan dan Pengendalian Infeksi (PPI) serta manajemen risiko lingkungan.',
@@ -405,6 +405,16 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
                         title: 'Fermentasi Limbah Organik — Pengomposan Berkelanjutan RSUD BDH',
                         caption: 'Pemantauan proses fermentasi bahan organik menjadi pupuk/kompos sebagai penerapan prinsip pengurangan dan pemanfaatan kembali limbah di RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
+                        title: 'Pengambilan Sampel & Pengamatan Air Limbah IPAL — RSUD BDH',
+                        caption: 'Pengamatan karakteristik fisik air limbah dan pengambilan sampel pemeriksaan kualitas efluen di Instalasi Pengolahan Air Limbah (IPAL) RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
+                        title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL) — RSUD BDH',
+                        caption: 'Pemantauan kondisi unit tangki pengolahan dan bak kontrol Instalasi Pengolahan Air Limbah (IPAL) untuk meminimalkan risiko pencemaran lingkungan rumah sakit.',
                     },
                 ],
             },
@@ -779,7 +789,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Performed hands-on clinical sanitarian duties at a public hospital to maintain a safe and healthy environment for patients, healthcare workers, and the community — spanning B3 hazardous waste management, hospital sanitation inspections, wastewater, indoor air quality, and vector control.',
                 responsibilities: [
                     'Conducted hospital sanitation inspections, lighting intensity measurements (lux meter), and indoor particulate & air quality monitoring.',
-                    'Supported medical hazardous waste (B3) management and wastewater treatment (WWTP) operations.',
+                    'Supported medical hazardous waste (B3) management and Wastewater Treatment Plant (WWTP/IPAL) monitoring, physical characteristic observation, and effluent water quality sampling.',
                     'Participated in hospital organic waste management and composting into organic fertilizer to advance sustainable waste-to-resource practices.',
                     'Executed vector control programs across hospital zones.',
                     'Participated in Infection Prevention and Control (IPC/PPI) and environmental risk management.',
@@ -816,6 +826,16 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
                         title: 'Organic Waste Fermentation — Sustainable Composting',
                         caption: 'Monitoring organic matter fermentation into fertilizer/compost, applying waste reduction and reuse principles at RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
+                        title: 'Wastewater Sampling & Physical Inspection (IPAL) — RSUD BDH',
+                        caption: 'Observing physical wastewater characteristics and collecting effluent water quality samples at the Wastewater Treatment Plant (IPAL) of RSUD Bhakti Dharma Husada Surabaya.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
+                        title: 'Wastewater Treatment Plant (IPAL) Monitoring — RSUD BDH',
+                        caption: 'Inspecting biological treatment tank units and control basins at the hospital IPAL to minimize environmental pollution risks.',
                     },
                 ],
             },
