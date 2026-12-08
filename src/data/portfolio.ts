@@ -337,12 +337,94 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Terlibat langsung dalam sistem manajemen keselamatan dan kesehatan kerja (SMK3) di fasilitas manufaktur pakan ternak berskala besar.',
                 responsibilities: [
                     'Mendukung administrasi Sistem Manajemen K3 (SMK3) dan penyiapan dokumentasi audit internal.',
-                    'Melakukan inspeksi keselamatan kerja dan inspeksi pengelolaan limbah industri.',
+                    'Melakukan inspeksi rutin TPS Limbah B3 industri (pelabelan, penyimpanan, penimbangan timbulan, dan pencatatan checklist/logbook limbah B3).',
+                    'Melaksanakan inspeksi kesiapan sarana keselamatan kerja (APAR dan Kotak P3K) serta berpartisipasi dalam simulasi tanggap darurat kebakaran (fire hydrant).',
                     'Melaksanakan program keselamatan dan kesehatan kerja (K3) harian bersama tim HSE.',
                     'Mendukung pelaksanaan audit internal K3 dan pemantauan kepatuhan prosedur keselamatan.',
                 ],
                 complianceFocus: 'SMK3 (PP No. 50 Tahun 2012), Audit Internal K3, Identifikasi Bahaya & Risiko, Pengawasan Limbah Industri.',
-                skills: ['K3 (HSE)', 'Dokumentasi SMK3', 'Audit Internal', 'Inspeksi Limbah Industri', 'Penilaian Risiko'],
+                skills: ['K3 (HSE)', 'Dokumentasi SMK3', 'Audit Internal', 'Inspeksi APAR & P3K', 'Tanggap Darurat & Limbah B3', 'Penilaian Risiko'],
+                photos: [
+                    {
+                        src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
+                        title: 'Inspeksi TPS Limbah B3 & Checklist Kepatuhan — PT Japfa Comfeed',
+                        caption: 'Pemeriksaan kondisi drum penyimpanan dan pengisian checklist inspeksi rutin di area TPS Limbah B3 PT Japfa Comfeed Indonesia Tbk.',
+                    },
+                    {
+                        src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
+                        title: 'Penimbangan Timbulan Limbah B3 — PT Japfa Comfeed',
+                        caption: 'Penimbangan limbah B3 (aki/baterai bekas, filter udara, limbah elektronik) menggunakan timbangan gantung digital untuk pencatatan neraca limbah B3.',
+                    },
+                    {
+                        src: '/images/experience/japfa-inspeksi-apar.jpg',
+                        title: 'Inspeksi APAR & Sarana Proteksi Kebakaran — PT Japfa Comfeed',
+                        caption: 'Pemeriksaan kelayakan tabung APAR, tekanan, segel, dan kelengkapan kartu inspeksi berkala di area operasional pabrik.',
+                    },
+                    {
+                        src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
+                        title: 'Simulasi Tanggap Darurat Kebakaran (Fire Hydrant) — PT Japfa Comfeed',
+                        caption: 'Latihan praktik pengoperasian selang fire hydrant bersama tim HSE dan regu tanggap darurat di area pabrik PT Japfa Comfeed Indonesia Tbk.',
+                    },
+                    {
+                        src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
+                        title: 'Inspeksi Kelengkapan Kotak P3K — PT Japfa Comfeed',
+                        caption: 'Pemeriksaan ketersediaan dan masa kedaluwarsa isi Kotak P3K serta pencatatan checklist kesiapsiagaan pertolongan pertama.',
+                    },
+                ],
+                stories: [
+                    {
+                        id: 'japfa-limbah-b3',
+                        tag: 'Pengelolaan Limbah B3 Industri',
+                        title: 'Inspeksi TPS Limbah B3 & Penimbangan Limbah Industri',
+                        summary: 'Inspeksi rutin TPS Limbah B3, verifikasi pelabelan dan penyimpanan, serta penimbangan timbulan limbah B3 dengan timbangan digital.',
+                        paragraphs: [
+                            'Selama magang K3 (HSE) di PT Japfa Comfeed Indonesia Tbk., saya terlibat langsung dalam pengawasan pengelolaan limbah Bahan Berbahaya dan Beracun (B3) industri di fasilitas manufaktur pakan ternak.',
+                            'Kegiatan mencakup inspeksi rutin Tempat Penyimpanan Sementara (TPS) Limbah B3 — memeriksa kondisi drum, simbol dan label limbah (seperti aki/baterai bekas, filter udara terkontaminasi, dan limbah elektronik), serta pengisian formulir checklist kepatuhan.',
+                            'Selain itu, dilakukan penimbangan timbulan limbah B3 secara akurat menggunakan timbangan gantung digital sebagai data dasar pencatatan logbook dan neraca limbah B3 sesuai ketentuan regulasi lingkungan.',
+                        ],
+                        takeaway: 'Pencatatan neraca limbah B3 yang akurat dan inspeksi TPS berkala menjamin kepatuhan lingkungan di fasilitas manufaktur.',
+                        photos: [
+                            {
+                                src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
+                                title: 'Inspeksi TPS Limbah B3 & Checklist Kepatuhan — PT Japfa Comfeed',
+                                caption: 'Pemeriksaan kondisi drum penyimpanan dan pengisian checklist inspeksi rutin di area TPS Limbah B3 PT Japfa Comfeed Indonesia Tbk.',
+                            },
+                            {
+                                src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
+                                title: 'Penimbangan Timbulan Limbah B3 — PT Japfa Comfeed',
+                                caption: 'Penimbangan limbah B3 menggunakan timbangan gantung digital untuk pencatatan neraca limbah B3.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'japfa-k3-darurat',
+                        tag: 'Kesiapsiagaan K3 & Tanggap Darurat',
+                        title: 'Inspeksi APAR, Kotak P3K & Simulasi Fire Hydrant',
+                        summary: 'Pemeriksaan berkala Alat Pemadam Api Ringan (APAR) dan Kotak P3K serta keterlibatan dalam simulasi tanggap darurat kebakaran.',
+                        paragraphs: [
+                            'Dalam mendukung implementasi Sistem Manajemen K3 (SMK3), saya melaksanakan inspeksi rutin sarana keselamatan kerja di area pabrik, meliputi pemeriksaan APAR (tekanan, pin pengaman, selang, dan kartu periksa) serta pengecekan kelengkapan isi dan kedaluwarsa Kotak P3K.',
+                            'Saya juga berpartisipasi dalam simulasi tanggap darurat kebakaran bersama tim HSE menggunakan selang fire hydrant untuk memastikan kesiapsiagaan personel dalam menghadapi kondisi darurat di lingkungan manufaktur.',
+                        ],
+                        takeaway: 'Kesiapan sarana P3K, APAR, dan latihan tanggap darurat yang teratur merupakan fondasi utama budaya K3 di industri.',
+                        photos: [
+                            {
+                                src: '/images/experience/japfa-inspeksi-apar.jpg',
+                                title: 'Inspeksi APAR & Sarana Proteksi Kebakaran — PT Japfa Comfeed',
+                                caption: 'Pemeriksaan kelayakan tabung APAR, tekanan, segel, dan kartu inspeksi berkala di area pabrik.',
+                            },
+                            {
+                                src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
+                                title: 'Inspeksi Kelengkapan Kotak P3K — PT Japfa Comfeed',
+                                caption: 'Pemeriksaan ketersediaan serta masa kedaluwarsa isi Kotak P3K dan pencatatan checklist kesiapsiagaan.',
+                            },
+                            {
+                                src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
+                                title: 'Simulasi Tanggap Darurat Kebakaran (Fire Hydrant) — PT Japfa Comfeed',
+                                caption: 'Latihan praktik pengoperasian selang fire hydrant bersama tim HSE dan regu tanggap darurat di area pabrik.',
+                            },
+                        ],
+                    },
+                ],
             },
             {
                 id: 'bkk',
@@ -991,12 +1073,94 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Embedded within the Health, Safety, and Environment (HSE) team at a large-scale industrial feed manufacturing facility.',
                 responsibilities: [
                     'Supported SMK3 (Occupational Safety & Health Management System) administration and internal audit documentation.',
-                    'Conducted workplace safety inspections and industrial waste management inspections.',
+                    'Conducted routine industrial Hazardous Waste (TPS Limbah B3) inspections, labeling verification, digital weighing, and logbook checklist recording.',
+                    'Performed workplace safety readiness inspections (fire extinguishers/APAR and First Aid boxes) and participated in fire hydrant emergency response drills.',
                     'Executed daily occupational safety and health (K3) programs alongside the HSE team.',
                     'Assisted in internal K3 audits and safety compliance verification.',
                 ],
                 complianceFocus: 'SMK3 (PP No. 50/2012), Internal K3 Audit, Hazard & Risk Identification, Industrial Waste Inspection.',
-                skills: ['HSE (K3)', 'SMK3 Documentation', 'Internal Audit', 'Industrial Waste Inspection', 'Risk Assessment'],
+                skills: ['HSE (K3)', 'SMK3 Documentation', 'Internal Audit', 'APAR & First Aid Inspection', 'Emergency Drill & B3 Waste', 'Risk Assessment'],
+                photos: [
+                    {
+                        src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
+                        title: 'Industrial B3 Waste Storage Inspection & Checklist — PT Japfa Comfeed',
+                        caption: 'Inspecting hazardous waste drums and completing routine compliance checklists at the TPS Limbah B3 facility of PT Japfa Comfeed Indonesia Tbk.',
+                    },
+                    {
+                        src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
+                        title: 'Hazardous (B3) Waste Weighing — PT Japfa Comfeed',
+                        caption: 'Weighing industrial B3 waste (used batteries, contaminated air filters, e-waste) using a digital crane scale for B3 waste balance logging.',
+                    },
+                    {
+                        src: '/images/experience/japfa-inspeksi-apar.jpg',
+                        title: 'Fire Extinguisher (APAR) Inspection — PT Japfa Comfeed',
+                        caption: 'Checking fire extinguisher pressure gauges, safety seals, and monthly inspection tags across manufacturing zones.',
+                    },
+                    {
+                        src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
+                        title: 'Fire Hydrant Emergency Response Drill — PT Japfa Comfeed',
+                        caption: 'Hands-on fire hydrant hose handling drill with the plant HSE and emergency response team at PT Japfa Comfeed Indonesia Tbk.',
+                    },
+                    {
+                        src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
+                        title: 'First Aid Box (P3K) Inspection — PT Japfa Comfeed',
+                        caption: 'Auditing first aid kit stock availability, expiration dates, and monthly readiness checklists.',
+                    },
+                ],
+                stories: [
+                    {
+                        id: 'japfa-limbah-b3',
+                        tag: 'Industrial B3 Waste Management',
+                        title: 'TPS Limbah B3 Inspection & Hazardous Waste Weighing',
+                        summary: 'Routine industrial B3 waste storage inspections, hazard labeling verification, and digital crane-scale weighing for waste balance logging.',
+                        paragraphs: [
+                            'During my HSE (K3) internship at PT Japfa Comfeed Indonesia Tbk., I was directly involved in industrial Hazardous and Toxic Waste (B3) oversight at a large-scale feed manufacturing plant.',
+                            'Daily duties included inspecting the Temporary Hazardous Waste Storage (TPS Limbah B3) — checking drum integrity, hazard symbols and labels (used batteries, contaminated air filters, e-waste), and completing compliance checklists.',
+                            'I also performed accurate digital weighing of generated B3 waste to maintain regulatory waste balance records and environmental audit readiness.',
+                        ],
+                        takeaway: 'Accurate B3 waste balance logging and routine TPS inspections ensure continuous environmental compliance in manufacturing.',
+                        photos: [
+                            {
+                                src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
+                                title: 'Industrial B3 Waste Storage Inspection & Checklist — PT Japfa Comfeed',
+                                caption: 'Inspecting hazardous waste drums and completing routine compliance checklists at the TPS Limbah B3 facility.',
+                            },
+                            {
+                                src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
+                                title: 'Hazardous (B3) Waste Weighing — PT Japfa Comfeed',
+                                caption: 'Weighing industrial B3 waste using a digital crane scale for B3 waste balance logging.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'japfa-k3-darurat',
+                        tag: 'HSE Readiness & Emergency Drill',
+                        title: 'Fire Extinguisher (APAR), First Aid Box Inspection & Fire Hydrant Drill',
+                        summary: 'Periodic safety equipment audits (APAR & First Aid kits) paired with hands-on fire hydrant emergency response drills.',
+                        paragraphs: [
+                            'To support SMK3 implementation, I conducted routine workplace safety equipment inspections across plant areas, verifying fire extinguisher (APAR) pressure, pins, hoses, and tags, as well as First Aid (P3K) box contents and expiration dates.',
+                            'I also joined the plant HSE team in fire hydrant emergency response drills to reinforce rapid coordination and industrial fire readiness.',
+                        ],
+                        takeaway: 'Reliable safety equipment inspections and regular emergency drills form the backbone of industrial HSE culture.',
+                        photos: [
+                            {
+                                src: '/images/experience/japfa-inspeksi-apar.jpg',
+                                title: 'Fire Extinguisher (APAR) Inspection — PT Japfa Comfeed',
+                                caption: 'Checking fire extinguisher pressure gauges, safety seals, and monthly inspection tags across manufacturing zones.',
+                            },
+                            {
+                                src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
+                                title: 'First Aid Box (P3K) Inspection — PT Japfa Comfeed',
+                                caption: 'Auditing first aid kit stock availability, expiration dates, and monthly readiness checklists.',
+                            },
+                            {
+                                src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
+                                title: 'Fire Hydrant Emergency Response Drill — PT Japfa Comfeed',
+                                caption: 'Hands-on fire hydrant hose handling drill with the plant HSE and emergency response team.',
+                            },
+                        ],
+                    },
+                ],
             },
             {
                 id: 'bkk',
