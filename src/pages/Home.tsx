@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+    Award,
     Briefcase,
     Check,
     Copy,
@@ -11,7 +12,6 @@ import {
     MapPin,
     MessageCircle,
     Moon,
-    ShieldCheck,
     Sun,
     User,
     X,
@@ -139,7 +139,7 @@ export default function Home() {
                             </a>
                         </div>
 
-                        <nav className="hidden items-center gap-6 lg:flex" aria-label="Portfolio sections">
+                        <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Portfolio sections">
                             {navItems.map((item) => (
                                 <button
                                     key={item.id}
@@ -670,13 +670,16 @@ export default function Home() {
                                 </div>
                             </div>
                         </div>
+                    </section>
 
-                        {/* Official Credentials & Certifications */}
-                        <div className="mt-12 border-t border-black/[0.08] pt-8 dark:border-white/[0.1]">
-                            <h3 data-reveal className="reveal mb-5 text-[16px] font-semibold tracking-tight">
+                    {/* 6. OFFICIAL CREDENTIALS & CERTIFICATIONS */}
+                    <section id="certifications" className="scroll-mt-20">
+                        <div data-reveal className="reveal mb-7">
+                            <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                                 {t.educationSection.credentialsTitle}
-                            </h3>
-                            <div className="grid gap-5 sm:grid-cols-2">
+                            </h2>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
                                 {t.educationSection.credentials.map((cred, idx) => (
                                     <article
                                         key={cred.id}
@@ -768,10 +771,9 @@ export default function Home() {
                                     </article>
                                 ))}
                             </div>
-                        </div>
                     </section>
 
-                    {/* 6. LEADERSHIP & AWARDS */}
+                    {/* 7. LEADERSHIP & AWARDS */}
                     <section id="leadership" className="scroll-mt-20">
                         <div data-reveal className="reveal mb-7">
                             <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
@@ -797,7 +799,7 @@ export default function Home() {
                         </div>
                     </section>
 
-                    {/* 7. CONTACT */}
+                    {/* 8. CONTACT */}
                     <section
                         id="contact"
                         data-reveal
@@ -910,9 +912,9 @@ export default function Home() {
                     {(
                         [
                             { id: 'overview', label: lang === 'id' ? 'Profil' : 'Profile', Icon: User },
-                            { id: 'competencies', label: lang === 'id' ? 'Keahlian' : 'Skills', Icon: ShieldCheck },
-                            { id: 'experience', label: lang === 'id' ? 'Karir' : 'Career', Icon: Briefcase },
+                            { id: 'experience', label: lang === 'id' ? 'Pengalaman' : 'Experience', Icon: Briefcase },
                             { id: 'research', label: lang === 'id' ? 'Skripsi' : 'Thesis', Icon: FlaskConical },
+                            { id: 'certifications', label: lang === 'id' ? 'Sertifikasi' : 'Certs', Icon: Award },
                             { id: 'contact', label: lang === 'id' ? 'Kontak' : 'Contact', Icon: Mail },
                         ] as const
                     ).map(({ id, label, Icon }) => {
