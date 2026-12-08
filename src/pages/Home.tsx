@@ -655,7 +655,7 @@ export default function Home() {
                             <h3 data-reveal className="reveal mb-5 text-[16px] font-semibold tracking-tight">
                                 {t.educationSection.credentialsTitle}
                             </h3>
-                            <div className="grid gap-5 sm:grid-cols-3">
+                            <div className="grid gap-5 sm:grid-cols-2">
                                 {t.educationSection.credentials.map((cred, idx) => (
                                     <article
                                         key={cred.id}
