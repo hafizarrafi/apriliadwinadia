@@ -2,7 +2,6 @@ import {
     ArrowLeft,
     Briefcase,
     Camera,
-    Check,
     ChevronLeft,
     ChevronRight,
     ClipboardCheck,
@@ -58,7 +57,7 @@ export default function ExperienceDetail() {
 
     useEffect(() => {
         if (!exp) return;
-        document.title = `${exp.role} · ${exp.org} — Aprilia Dwi Nadiana, S.Tr.Kes`;
+        document.title = `${exp.role} · ${exp.org} | Aprilia Dwi Nadiana, S.Tr.Kes`;
         requestAnimationFrame(() => window.LiquidGlassRefraction?.refresh());
     }, [exp, resolvedAppearance]);
 
@@ -131,18 +130,12 @@ export default function ExperienceDetail() {
                       },
                   ],
                   contextTitle: 'Konteks Operasional',
-                  storiesEyebrow: 'CERITA & KEGIATAN LAPANGAN',
-                  storiesTitle: 'Dokumentasi Kegiatan Satu per Satu',
-                  storiesDesc:
-                      'Rangkuman praktik lapangan, pembelajaran, dan dokumentasi visual selama menjalankan peran ini.',
+                  storiesTitle: 'Dokumentasi Kegiatan',
                   takeawayLabel: 'Pembelajaran Utama',
-                  respEyebrow: 'PERAN & KEPATUHAN',
                   respTitle: 'Tanggung Jawab Utama & Fokus Standar',
                   complianceTitle: 'Fokus Kepatuhan & Regulasi',
                   skillsTitle: 'Kompetensi Terkait',
-                  galleryEyebrow: 'ARSIP VISUAL',
                   galleryTitle: 'Galeri Dokumentasi Lapangan',
-                  galleryDesc: 'Klik foto untuk membuka tampilan Quick Look dan menelusuri dokumentasi.',
                   prevLabel: 'Pengalaman Sebelumnya',
                   nextLabel: 'Pengalaman Berikutnya',
               }
@@ -174,18 +167,12 @@ export default function ExperienceDetail() {
                       },
                   ],
                   contextTitle: 'Operational Context',
-                  storiesEyebrow: 'FIELD STORIES & ACTIVITIES',
-                  storiesTitle: 'Field Documentation Step by Step',
-                  storiesDesc:
-                      'Detailed breakdown of field practices, key takeaways, and visual documentation during this role.',
+                  storiesTitle: 'Field Activities',
                   takeawayLabel: 'Key Takeaway',
-                  respEyebrow: 'ROLE & COMPLIANCE',
                   respTitle: 'Key Responsibilities & Standards Focus',
                   complianceTitle: 'Compliance & Regulatory Focus',
                   skillsTitle: 'Related Competencies',
-                  galleryEyebrow: 'VISUAL ARCHIVE',
                   galleryTitle: 'Field Documentation Gallery',
-                  galleryDesc: 'Click any photo to open Quick Look and browse the documentation.',
                   prevLabel: 'Previous Experience',
                   nextLabel: 'Next Experience',
               };
@@ -319,34 +306,22 @@ export default function ExperienceDetail() {
                 {exp.stories && exp.stories.length > 0 && (
                     <section id="stories" className="scroll-mt-24">
                         <div data-reveal className="reveal mb-8 max-w-2xl">
-                            <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                                {labels.storiesEyebrow}
-                            </div>
-                            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
+                            <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                                 {labels.storiesTitle}
                             </h2>
-                            <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                                {labels.storiesDesc}
-                            </p>
                         </div>
 
                         <div className="space-y-8">
-                            {exp.stories.map((story, idx) => (
+                            {exp.stories.map((story) => (
                                 <article
                                     key={story.id}
                                     id={story.id}
                                     data-reveal
                                     className="reveal-pop lg-card scroll-mt-24 rounded-xl p-6 sm:p-8"
                                 >
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <span className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                                            {story.tag}
-                                        </span>
-                                        <span className="tabular-nums text-[12px] font-bold text-[#86868b]">
-                                            {String(idx + 1).padStart(2, '0')} /{' '}
-                                            {String(exp.stories!.length).padStart(2, '0')}
-                                        </span>
-                                    </div>
+                                    <span className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
+                                        {story.tag}
+                                    </span>
 
                                     <h3 className="mt-2 text-[20px] font-bold tracking-tight sm:text-[24px]">
                                         {story.title}
@@ -414,25 +389,16 @@ export default function ExperienceDetail() {
                 {/* 3. RESPONSIBILITIES & COMPLIANCE */}
                 <section id="responsibilities" className="scroll-mt-24">
                     <div data-reveal className="reveal mb-6">
-                        <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                            {labels.respEyebrow}
-                        </div>
-                        <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.02em] sm:text-[30px]">
+                        <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[30px]">
                             {labels.respTitle}
                         </h2>
                     </div>
 
                     <div className="grid gap-8 border-t border-black/[0.08] pt-7 md:grid-cols-[1.25fr_0.9fr] dark:border-white/[0.1]">
                         <div data-reveal className="reveal">
-                            <ul className="space-y-3">
+                            <ul className="list-disc space-y-3 pl-5 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:text-[#f5f5f7]">
                                 {exp.responsibilities.map((resp) => (
-                                    <li
-                                        key={resp}
-                                        className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:text-[#f5f5f7]"
-                                    >
-                                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#0a84ff]" />
-                                        <span>{resp}</span>
-                                    </li>
+                                    <li key={resp}>{resp}</li>
                                 ))}
                             </ul>
                         </div>
@@ -463,15 +429,9 @@ export default function ExperienceDetail() {
                 {allPhotos.length > 0 && (
                     <section id="gallery" className="scroll-mt-24">
                         <div data-reveal className="reveal mb-6">
-                            <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                                {labels.galleryEyebrow}
-                            </div>
-                            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.02em] sm:text-[30px]">
+                            <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[30px]">
                                 {labels.galleryTitle}
                             </h2>
-                            <p className="mt-1.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                                {labels.galleryDesc}
-                            </p>
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -514,9 +474,8 @@ export default function ExperienceDetail() {
                                     className="lg-card group flex items-center justify-between gap-3 rounded-xl p-4 transition hover:border-[#0071e3]/50 dark:hover:border-[#0a84ff]/50"
                                 >
                                     <div className="min-w-0">
-                                        <div className="flex items-center gap-1 text-[11.5px] font-semibold text-[#6e6e73] dark:text-[#98989d]">
-                                            <ChevronLeft className="h-3.5 w-3.5" />
-                                            <span>{labels.prevLabel}</span>
+                                        <div className="text-[11.5px] font-semibold text-[#6e6e73] dark:text-[#98989d]">
+                                            {labels.prevLabel}
                                         </div>
                                         <div className="mt-1 truncate text-[14.5px] font-semibold group-hover:text-[#0071e3] dark:group-hover:text-[#0a84ff]">
                                             {prevExp.role}
@@ -536,9 +495,8 @@ export default function ExperienceDetail() {
                                     className="lg-card group flex items-center justify-end gap-3 rounded-xl p-4 text-right transition hover:border-[#0071e3]/50 dark:hover:border-[#0a84ff]/50"
                                 >
                                     <div className="min-w-0">
-                                        <div className="flex items-center justify-end gap-1 text-[11.5px] font-semibold text-[#6e6e73] dark:text-[#98989d]">
-                                            <span>{labels.nextLabel}</span>
-                                            <ChevronRight className="h-3.5 w-3.5" />
+                                        <div className="text-[11.5px] font-semibold text-[#6e6e73] dark:text-[#98989d]">
+                                            {labels.nextLabel}
                                         </div>
                                         <div className="mt-1 truncate text-[14.5px] font-semibold group-hover:text-[#0071e3] dark:group-hover:text-[#0a84ff]">
                                             {nextExp.role}

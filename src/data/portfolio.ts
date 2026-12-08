@@ -169,7 +169,7 @@ export const PORTFOLIO_META = {
 
 export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
     id: {
-        pageTitle: 'Aprilia Dwi Nadiana, S.Tr.Kes — Portofolio K3 (HSE) & Quality Assurance',
+        pageTitle: 'Aprilia Dwi Nadiana, S.Tr.Kes, Portofolio K3 (HSE) & Quality Assurance',
         topbar: {
             breadcrumb: 'Portofolio Aprilia',
             print: 'PDF',
@@ -347,27 +347,27 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
-                        title: 'Inspeksi TPS Limbah B3 & Checklist Kepatuhan — PT Japfa Comfeed',
+                        title: 'Inspeksi TPS Limbah B3 & Checklist Kepatuhan, PT Japfa Comfeed',
                         caption: 'Pemeriksaan kondisi drum penyimpanan dan pengisian checklist inspeksi rutin di area TPS Limbah B3 PT Japfa Comfeed Indonesia Tbk.',
                     },
                     {
                         src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
-                        title: 'Penimbangan Timbulan Limbah B3 — PT Japfa Comfeed',
+                        title: 'Penimbangan Timbulan Limbah B3, PT Japfa Comfeed',
                         caption: 'Penimbangan limbah B3 (aki/baterai bekas, filter udara, limbah elektronik) menggunakan timbangan gantung digital untuk pencatatan neraca limbah B3.',
                     },
                     {
                         src: '/images/experience/japfa-inspeksi-apar.jpg',
-                        title: 'Inspeksi APAR & Sarana Proteksi Kebakaran — PT Japfa Comfeed',
+                        title: 'Inspeksi APAR & Sarana Proteksi Kebakaran, PT Japfa Comfeed',
                         caption: 'Pemeriksaan kelayakan tabung APAR, tekanan, segel, dan kelengkapan kartu inspeksi berkala di area operasional pabrik.',
                     },
                     {
                         src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
-                        title: 'Simulasi Tanggap Darurat Kebakaran (Fire Hydrant) — PT Japfa Comfeed',
+                        title: 'Simulasi Tanggap Darurat Kebakaran (Fire Hydrant), PT Japfa Comfeed',
                         caption: 'Latihan praktik pengoperasian selang fire hydrant bersama tim HSE dan regu tanggap darurat di area pabrik PT Japfa Comfeed Indonesia Tbk.',
                     },
                     {
                         src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
-                        title: 'Inspeksi Kelengkapan Kotak P3K — PT Japfa Comfeed',
+                        title: 'Inspeksi Kelengkapan Kotak P3K, PT Japfa Comfeed',
                         caption: 'Pemeriksaan ketersediaan dan masa kedaluwarsa isi Kotak P3K serta pencatatan checklist kesiapsiagaan pertolongan pertama.',
                     },
                 ],
@@ -379,19 +379,19 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         summary: 'Inspeksi rutin TPS Limbah B3, verifikasi pelabelan dan penyimpanan, serta penimbangan timbulan limbah B3 dengan timbangan digital.',
                         paragraphs: [
                             'Selama magang K3 (HSE) di PT Japfa Comfeed Indonesia Tbk., saya terlibat langsung dalam pengawasan pengelolaan limbah Bahan Berbahaya dan Beracun (B3) industri di fasilitas manufaktur pakan ternak.',
-                            'Kegiatan mencakup inspeksi rutin Tempat Penyimpanan Sementara (TPS) Limbah B3 — memeriksa kondisi drum, simbol dan label limbah (seperti aki/baterai bekas, filter udara terkontaminasi, dan limbah elektronik), serta pengisian formulir checklist kepatuhan.',
+                            'Kegiatan mencakup inspeksi rutin Tempat Penyimpanan Sementara (TPS) Limbah B3, meliputi pemeriksaan kondisi drum, simbol dan label limbah (seperti aki/baterai bekas, filter udara terkontaminasi, dan limbah elektronik), serta pengisian formulir checklist kepatuhan.',
                             'Selain itu, dilakukan penimbangan timbulan limbah B3 secara akurat menggunakan timbangan gantung digital sebagai data dasar pencatatan logbook dan neraca limbah B3 sesuai ketentuan regulasi lingkungan.',
                         ],
                         takeaway: 'Pencatatan neraca limbah B3 yang akurat dan inspeksi TPS berkala menjamin kepatuhan lingkungan di fasilitas manufaktur.',
                         photos: [
                             {
                                 src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
-                                title: 'Inspeksi TPS Limbah B3 & Checklist Kepatuhan — PT Japfa Comfeed',
+                                title: 'Inspeksi TPS Limbah B3 & Checklist Kepatuhan, PT Japfa Comfeed',
                                 caption: 'Pemeriksaan kondisi drum penyimpanan dan pengisian checklist inspeksi rutin di area TPS Limbah B3 PT Japfa Comfeed Indonesia Tbk.',
                             },
                             {
                                 src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
-                                title: 'Penimbangan Timbulan Limbah B3 — PT Japfa Comfeed',
+                                title: 'Penimbangan Timbulan Limbah B3, PT Japfa Comfeed',
                                 caption: 'Penimbangan limbah B3 menggunakan timbangan gantung digital untuk pencatatan neraca limbah B3.',
                             },
                         ],
@@ -405,21 +405,21 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                             'Dalam mendukung implementasi Sistem Manajemen K3 (SMK3), saya melaksanakan inspeksi rutin sarana keselamatan kerja di area pabrik, meliputi pemeriksaan APAR (tekanan, pin pengaman, selang, dan kartu periksa) serta pengecekan kelengkapan isi dan kedaluwarsa Kotak P3K.',
                             'Saya juga berpartisipasi dalam simulasi tanggap darurat kebakaran bersama tim HSE menggunakan selang fire hydrant untuk memastikan kesiapsiagaan personel dalam menghadapi kondisi darurat di lingkungan manufaktur.',
                         ],
-                        takeaway: 'Kesiapan sarana P3K, APAR, dan latihan tanggap darurat yang teratur merupakan fondasi utama budaya K3 di industri.',
+                        takeaway: 'Kesiapan sarana P3K, APAR, dan latihan tanggap darurat secara teratur mendukung budaya K3 di fasilitas manufaktur.',
                         photos: [
                             {
                                 src: '/images/experience/japfa-inspeksi-apar.jpg',
-                                title: 'Inspeksi APAR & Sarana Proteksi Kebakaran — PT Japfa Comfeed',
+                                title: 'Inspeksi APAR & Sarana Proteksi Kebakaran, PT Japfa Comfeed',
                                 caption: 'Pemeriksaan kelayakan tabung APAR, tekanan, segel, dan kartu inspeksi berkala di area pabrik.',
                             },
                             {
                                 src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
-                                title: 'Inspeksi Kelengkapan Kotak P3K — PT Japfa Comfeed',
+                                title: 'Inspeksi Kelengkapan Kotak P3K, PT Japfa Comfeed',
                                 caption: 'Pemeriksaan ketersediaan serta masa kedaluwarsa isi Kotak P3K dan pencatatan checklist kesiapsiagaan.',
                             },
                             {
                                 src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
-                                title: 'Simulasi Tanggap Darurat Kebakaran (Fire Hydrant) — PT Japfa Comfeed',
+                                title: 'Simulasi Tanggap Darurat Kebakaran (Fire Hydrant), PT Japfa Comfeed',
                                 caption: 'Latihan praktik pengoperasian selang fire hydrant bersama tim HSE dan regu tanggap darurat di area pabrik.',
                             },
                         ],
@@ -450,7 +450,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
-                        title: 'Boarding & Pemeriksaan Sanitasi Kapal — Wilker PLTU Paiton',
+                        title: 'Boarding & Pemeriksaan Sanitasi Kapal, Wilker PLTU Paiton',
                         caption: 'Proses naik tangga kapal (boarding) dengan APD lengkap (helm keselamatan & life jacket) untuk melaksanakan pemeriksaan sanitasi kapal bersama tim BKK Kelas I Probolinggo.',
                     },
                     {
@@ -460,27 +460,27 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     },
                     {
                         src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
-                        title: 'Surveilans Rodent (Live Trap) — BKK Kelas I Probolinggo',
+                        title: 'Surveilans Rodent (Live Trap), BKK Kelas I Probolinggo',
                         caption: 'Pelaksanaan surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) bersama tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo.',
                     },
                     {
                         src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
-                        title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP) — Pelabuhan Probolinggo',
+                        title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP), Pelabuhan Probolinggo',
                         caption: 'Wawancara dan pemeriksaan higiene sanitasi penjamah makanan serta peralatan di Tempat Pengelolaan Pangan (TPP) wilayah kerja pelabuhan.',
                     },
                     {
                         src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
-                        title: 'Pemasangan Perangkap Kecoa (Cockroach Trap) — Area Penyimpanan TPP',
+                        title: 'Pemasangan Perangkap Kecoa (Cockroach Trap), Area Penyimpanan TPP',
                         caption: 'Pemasangan perangkap vektor kecoa pada titik celah lemari pendingin dan area penyimpanan bahan pangan di sekitar pelabuhan.',
                     },
                     {
                         src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
-                        title: 'Surveilans Vektor Kecoa — Area Dapur & Meja Persiapan TPP',
+                        title: 'Surveilans Vektor Kecoa, Area Dapur & Meja Persiapan TPP',
                         caption: 'Pemantauan keberadaan vektor kecoa di area meja persiapan dapur TPP guna mencegah kontaminasi silang pangan.',
                     },
                     {
                         src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
-                        title: 'Koordinasi Kekarantinaan — PLN Nusantara Power UP Paiton',
+                        title: 'Koordinasi Kekarantinaan, PLN Nusantara Power UP Paiton',
                         caption: 'Foto bersama tim BKK Kelas I Probolinggo di depan gedung PLN Nusantara Power Unit Pembangkitan Paiton usai kegiatan pengawasan wilayah kerja.',
                     },
                 ],
@@ -493,13 +493,13 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         paragraphs: [
                             'Selama magang di Balai Kekarantinaan Kesehatan Kelas I Probolinggo, saya berkesempatan terjun langsung ke wilayah kerja Pelabuhan Khusus PLTU Paiton (PLN Nusantara Power) untuk mendampingi kegiatan pengawasan kekarantinaan kesehatan pelabuhan.',
                             'Kegiatan meliputi proses boarding naik tangga kapal dengan penerapan Alat Pelindung Diri (APD) lengkap seperti helm keselamatan dan life jacket, diikuti pemeriksaan sanitasi kapal serta faktor risiko kesehatan lingkungan di area dermaga.',
-                            'Pengalaman ini memperluas wawasan saya mengenai penerapan K3 maritim sekaligus peran krusial kekarantinaan kesehatan di pintu masuk pelabuhan industri berskala besar.',
+                            'Pengalaman ini memperluas wawasan saya mengenai penerapan K3 maritim sekaligus peran penting kekarantinaan kesehatan di pintu masuk pelabuhan industri berskala besar.',
                         ],
                         takeaway: 'Kepatuhan APD dan inspeksi sanitasi kapal yang cermat menjadi kunci keselamatan petugas serta pencegahan risiko kesehatan di pelabuhan.',
                         photos: [
                             {
                                 src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
-                                title: 'Boarding & Pemeriksaan Sanitasi Kapal — Wilker PLTU Paiton',
+                                title: 'Boarding & Pemeriksaan Sanitasi Kapal, Wilker PLTU Paiton',
                                 caption: 'Proses naik tangga kapal (boarding) dengan APD lengkap (helm keselamatan & life jacket) untuk melaksanakan pemeriksaan sanitasi kapal.',
                             },
                             {
@@ -509,7 +509,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                             },
                             {
                                 src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
-                                title: 'Koordinasi Kekarantinaan — PLN Nusantara Power UP Paiton',
+                                title: 'Koordinasi Kekarantinaan, PLN Nusantara Power UP Paiton',
                                 caption: 'Tim BKK Kelas I Probolinggo di gedung PLN Nusantara Power Unit Pembangkitan Paiton usai kegiatan pengawasan wilayah kerja.',
                             },
                         ],
@@ -527,17 +527,17 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
-                                title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP) — Pelabuhan Probolinggo',
+                                title: 'Inspeksi Sanitasi Tempat Pengelolaan Pangan (TPP), Pelabuhan Probolinggo',
                                 caption: 'Wawancara dan pemeriksaan higiene sanitasi penjamah makanan serta peralatan di TPP wilayah kerja pelabuhan.',
                             },
                             {
                                 src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
-                                title: 'Pemasangan Perangkap Kecoa — Area Penyimpanan TPP',
+                                title: 'Pemasangan Perangkap Kecoa, Area Penyimpanan TPP',
                                 caption: 'Pemasangan perangkap vektor kecoa pada titik celah lemari pendingin dan area penyimpanan bahan pangan.',
                             },
                             {
                                 src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
-                                title: 'Surveilans Vektor Kecoa — Area Dapur & Meja Persiapan TPP',
+                                title: 'Surveilans Vektor Kecoa, Area Dapur & Meja Persiapan TPP',
                                 caption: 'Pemantauan keberadaan vektor kecoa di area meja persiapan dapur TPP guna mencegah kontaminasi silang pangan.',
                             },
                         ],
@@ -556,7 +556,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
-                                title: 'Surveilans Rodent (Live Trap) — BKK Kelas I Probolinggo',
+                                title: 'Surveilans Rodent (Live Trap), BKK Kelas I Probolinggo',
                                 caption: 'Pelaksanaan surveilans rodent dan pengendalian binatang pembawa penyakit menggunakan perangkap tikus (live trap) bersama tim Balai Kekarantinaan Kesehatan Kelas I Probolinggo.',
                             },
                         ],
@@ -574,7 +574,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 summary:
                     'Inspeksi sanitasi rumah sakit, pemantauan kualitas udara dalam ruangan, pengelolaan limbah B3 & air limbah, serta program PPI.',
                 context:
-                    'Menjalankan peran sanitarian klinis secara langsung di fasilitas pelayanan kesehatan untuk menciptakan lingkungan rumah sakit yang aman dan sehat bagi pasien, tenaga kesehatan, maupun masyarakat — mencakup pengelolaan limbah B3, inspeksi sanitasi, air limbah, kualitas udara ruangan, dan pengendalian vektor.',
+                    'Menjalankan peran sanitarian klinis secara langsung di fasilitas pelayanan kesehatan untuk menjaga lingkungan rumah sakit yang aman bagi pasien, tenaga kesehatan, dan masyarakat, mencakup pengelolaan limbah B3, inspeksi sanitasi, air limbah, kualitas udara ruangan, dan pengendalian vektor.',
                 responsibilities: [
                     'Melakukan inspeksi sanitasi rumah sakit, pengukuran intensitas pencahayaan (lux meter), serta pemantauan partikulat dan kualitas udara dalam ruangan.',
                     'Mendukung pengelolaan limbah B3 medis serta pemantauan Instalasi Pengolahan Air Limbah (IPAL), pengamatan karakteristik fisik, dan pengambilan sampel kualitas air limbah.',
@@ -587,47 +587,47 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
-                        title: 'TPS Limbah B3 — RSUD Bhakti Dharma Husada Surabaya',
-                        caption: 'Dokumentasi magang sanitarian di area Tempat Penyimpanan Sementara (TPS) Limbah B3 RSUD Bhakti Dharma Husada Surabaya — pengelolaan limbah B3, inspeksi sanitasi, IPAL, pemantauan kualitas udara ruangan, dan pengendalian vektor.',
+                        title: 'TPS Limbah B3, RSUD Bhakti Dharma Husada Surabaya',
+                        caption: 'Dokumentasi magang sanitarian di area Tempat Penyimpanan Sementara (TPS) Limbah B3 RSUD Bhakti Dharma Husada Surabaya, mencakup pengelolaan limbah B3, inspeksi sanitasi, IPAL, pemantauan kualitas udara ruangan, dan pengendalian vektor.',
                     },
                     {
                         src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
-                        title: 'Pengukuran Intensitas Pencahayaan (Lux Meter) — RSUD Bhakti Dharma Husada',
+                        title: 'Pengukuran Intensitas Pencahayaan (Lux Meter), RSUD Bhakti Dharma Husada',
                         caption: 'Pengukuran intensitas pencahayaan menggunakan lux meter di area Nurse Station RSUD Bhakti Dharma Husada Surabaya untuk mengevaluasi kesesuaian pencahayaan lingkungan kerja.',
                     },
                     {
                         src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
-                        title: 'Pemantauan Partikulat & Kualitas Udara — Area Dapur RSUD Bhakti Dharma Husada',
+                        title: 'Pemantauan Partikulat & Kualitas Udara, Area Dapur RSUD Bhakti Dharma Husada',
                         caption: 'Pengukuran partikulat dan pemantauan kualitas udara ruangan di area dapur/instalasi gizi RSUD Bhakti Dharma Husada Surabaya sebagai bagian dari inspeksi kesehatan lingkungan rumah sakit.',
                     },
                     {
                         src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
-                        title: 'Pencacahan Limbah Organik — Pembuatan Kompos RSUD BDH',
+                        title: 'Pencacahan Limbah Organik, Pembuatan Kompos RSUD BDH',
                         caption: 'Penanganan dan pencacahan sisa sayuran serta bahan organik rumah sakit sebagai bahan baku pembuatan pupuk kompos di RSUD Bhakti Dharma Husada Surabaya.',
                     },
                     {
                         src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
-                        title: 'Pengolahan Kompos pada Drum Komposter — RSUD BDH',
+                        title: 'Pengolahan Kompos pada Drum Komposter, RSUD BDH',
                         caption: 'Pemantauan dan pengoperasian drum komposter dalam proses pengomposan sampah organik untuk mengurangi timbulan limbah rumah sakit secara berkelanjutan.',
                     },
                     {
                         src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
-                        title: 'Fermentasi Limbah Organik — Pengomposan Berkelanjutan RSUD BDH',
+                        title: 'Fermentasi Limbah Organik, Pengomposan Berkelanjutan RSUD BDH',
                         caption: 'Pemantauan proses fermentasi bahan organik menjadi pupuk/kompos sebagai penerapan prinsip pengurangan dan pemanfaatan kembali limbah di RSUD Bhakti Dharma Husada Surabaya.',
                     },
                     {
                         src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
-                        title: 'Pengambilan Sampel & Pengamatan Air Limbah IPAL — RSUD BDH',
+                        title: 'Pengambilan Sampel & Pengamatan Air Limbah IPAL, RSUD BDH',
                         caption: 'Pengamatan karakteristik fisik air limbah dan pengambilan sampel pemeriksaan kualitas efluen di Instalasi Pengolahan Air Limbah (IPAL) RSUD Bhakti Dharma Husada Surabaya.',
                     },
                     {
                         src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
-                        title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL) — RSUD BDH',
+                        title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL), RSUD BDH',
                         caption: 'Pemantauan kondisi unit tangki pengolahan dan bak kontrol Instalasi Pengolahan Air Limbah (IPAL) untuk meminimalkan risiko pencemaran lingkungan rumah sakit.',
                     },
                     {
                         src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
-                        title: 'Kunjungan & Monitoring Pembimbing Akademik — RSUD BDH',
+                        title: 'Kunjungan & Monitoring Pembimbing Akademik, RSUD BDH',
                         caption: 'Dokumentasi kunjungan, diskusi evaluasi, dan monitoring magang bersama dosen pembimbing Poltekkes Kemenkes Surabaya (Ibu Fitri) dan tim sanitasi RSUD Bhakti Dharma Husada Surabaya.',
                     },
                 ],
@@ -645,7 +645,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
-                                title: 'TPS Limbah B3 — RSUD Bhakti Dharma Husada Surabaya',
+                                title: 'TPS Limbah B3, RSUD Bhakti Dharma Husada Surabaya',
                                 caption: 'Dokumentasi magang sanitarian di area Tempat Penyimpanan Sementara (TPS) Limbah B3 RSUD Bhakti Dharma Husada Surabaya.',
                             },
                         ],
@@ -663,12 +663,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
-                                title: 'Pengukuran Intensitas Pencahayaan (Lux Meter) — RSUD Bhakti Dharma Husada',
+                                title: 'Pengukuran Intensitas Pencahayaan (Lux Meter), RSUD Bhakti Dharma Husada',
                                 caption: 'Pengukuran intensitas pencahayaan menggunakan lux meter di area Nurse Station RSUD Bhakti Dharma Husada Surabaya.',
                             },
                             {
                                 src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
-                                title: 'Pemantauan Partikulat & Kualitas Udara — Area Dapur RSUD Bhakti Dharma Husada',
+                                title: 'Pemantauan Partikulat & Kualitas Udara, Area Dapur RSUD Bhakti Dharma Husada',
                                 caption: 'Pengukuran partikulat dan pemantauan kualitas udara ruangan di area dapur/instalasi gizi RSUD Bhakti Dharma Husada Surabaya.',
                             },
                         ],
@@ -682,21 +682,21 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                             'Saya juga berpartisipasi dalam pengelolaan sampah organik melalui proses pengomposan, mulai dari penanganan dan pencacahan sisa sayuran serta bahan organik rumah sakit untuk dimanfaatkan sebagai bahan baku pembuatan kompos.',
                             'Melalui pengoperasian drum komposter dan pemantauan fermentasi, penerapan prinsip pengurangan dan pemanfaatan kembali sampah menjadi upaya nyata mendukung pengelolaan lingkungan rumah sakit yang lebih berkelanjutan.',
                         ],
-                        takeaway: 'Dari limbah menjadi manfaat: mengoptimalkan sumber daya dan menerapkan prinsip keberlanjutan di fasilitas pelayanan kesehatan.',
+                        takeaway: 'Pengolahan sampah organik menjadi kompos mengurangi timbulan limbah harian rumah sakit.',
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
-                                title: 'Pencacahan Limbah Organik — Pembuatan Kompos RSUD BDH',
+                                title: 'Pencacahan Limbah Organik, Pembuatan Kompos RSUD BDH',
                                 caption: 'Penanganan dan pencacahan sisa sayuran serta bahan organik rumah sakit sebagai bahan baku pembuatan pupuk kompos.',
                             },
                             {
                                 src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
-                                title: 'Pengolahan Kompos pada Drum Komposter — RSUD BDH',
+                                title: 'Pengolahan Kompos pada Drum Komposter, RSUD BDH',
                                 caption: 'Pemantauan dan pengoperasian drum komposter dalam proses pengomposan sampah organik secara berkelanjutan.',
                             },
                             {
                                 src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
-                                title: 'Fermentasi Limbah Organik — Pengomposan Berkelanjutan RSUD BDH',
+                                title: 'Fermentasi Limbah Organik, Pengomposan Berkelanjutan RSUD BDH',
                                 caption: 'Pemantauan proses fermentasi bahan organik menjadi pupuk/kompos di RSUD Bhakti Dharma Husada Surabaya.',
                             },
                         ],
@@ -714,12 +714,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
-                                title: 'Pengambilan Sampel & Pengamatan Air Limbah IPAL — RSUD BDH',
+                                title: 'Pengambilan Sampel & Pengamatan Air Limbah IPAL, RSUD BDH',
                                 caption: 'Pengamatan karakteristik fisik air limbah dan pengambilan sampel pemeriksaan kualitas efluen di IPAL RSUD Bhakti Dharma Husada Surabaya.',
                             },
                             {
                                 src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
-                                title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL) — RSUD BDH',
+                                title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL), RSUD BDH',
                                 caption: 'Pemantauan kondisi unit tangki pengolahan dan bak kontrol Instalasi Pengolahan Air Limbah (IPAL) rumah sakit.',
                             },
                         ],
@@ -737,7 +737,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
-                                title: 'Kunjungan & Monitoring Pembimbing Akademik — RSUD BDH',
+                                title: 'Kunjungan & Monitoring Pembimbing Akademik, RSUD BDH',
                                 caption: 'Dokumentasi kunjungan, diskusi evaluasi, dan monitoring magang bersama dosen pembimbing Poltekkes Kemenkes Surabaya (Ibu Fitri).',
                             },
                         ],
@@ -768,12 +768,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
-                        title: 'Pengukuran Kepadatan Lalat (Fly Grill) & IKL Pasar — Puskesmas Benowo',
+                        title: 'Pengukuran Kepadatan Lalat (Fly Grill) & IKL Pasar, Puskesmas Benowo',
                         caption: 'Pengukuran indeks kepadatan lalat menggunakan fly grill dan inspeksi kesehatan lingkungan di area pasar tradisional wilayah kerja Puskesmas Benowo.',
                     },
                     {
                         src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
-                        title: 'Wawancara Sanitasi & Edukasi Kesehatan Lingkungan Warga — Benowo',
+                        title: 'Wawancara Sanitasi & Edukasi Kesehatan Lingkungan Warga, Benowo',
                         caption: 'Kegiatan wawancara penilaian sanitasi permukiman dan edukasi perilaku hidup bersih serta sehat bersama warga dan kader di wilayah Benowo.',
                     },
                 ],
@@ -791,7 +791,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
-                                title: 'Pengukuran Kepadatan Lalat (Fly Grill) & IKL Pasar — Puskesmas Benowo',
+                                title: 'Pengukuran Kepadatan Lalat (Fly Grill) & IKL Pasar, Puskesmas Benowo',
                                 caption: 'Pengukuran indeks kepadatan lalat menggunakan fly grill dan inspeksi kesehatan lingkungan di area pasar tradisional wilayah kerja Puskesmas Benowo.',
                             },
                         ],
@@ -809,7 +809,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
-                                title: 'Wawancara Sanitasi & Edukasi Kesehatan Lingkungan Warga — Benowo',
+                                title: 'Wawancara Sanitasi & Edukasi Kesehatan Lingkungan Warga, Benowo',
                                 caption: 'Kegiatan wawancara penilaian sanitasi permukiman dan edukasi perilaku hidup bersih serta sehat bersama warga dan kader di wilayah Benowo.',
                             },
                         ],
@@ -833,7 +833,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
         educationSection: {
             eyebrow: 'LATAR BELAKANG AKADEMIK',
             title: 'Pendidikan & Mata Kuliah Unggulan',
-            degree: 'Sarjana Terapan Kesehatan (S.Tr.Kes) — Sanitasi Lingkungan',
+            degree: 'Sarjana Terapan Kesehatan (S.Tr.Kes), Sanitasi Lingkungan',
             school: 'Politeknik Kesehatan Kementerian Kesehatan Surabaya',
             period: '2022 – 2026 · Lulus 14 September 2026',
             gpa: 'IPK 3,59 / 4,00 · Predikat: Dengan Pujian (Cum Laude) · 144 SKS',
@@ -855,7 +855,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 { name: 'Bahasa Inggris', level: 'EPT / TOEFL Prediction 540' },
             ],
             softSkills: ['Kepemimpinan', 'Komunikasi', 'Public Speaking', 'Pemecahan Masalah', 'Berpikir Kritis', 'Kerja Sama Tim', 'Manajemen Waktu', 'Adaptabilitas', 'Ketelitian'],
-            galleryTitle: 'Momen Wisuda — Class of 2026',
+            galleryTitle: 'Momen Wisuda, Class of 2026',
             gallerySubtitle: 'Klik foto untuk membuka tampilan Quick Look.',
             gallery: [
                 { src: '/images/grad-portrait.jpg', title: 'Aprilia Dwi Nadiana, S.Tr.Kes', caption: 'Wisuda Sarjana Terapan Kesehatan Lingkungan · Poltekkes Kemenkes Surabaya 2026' },
@@ -956,7 +956,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
     },
 
     en: {
-        pageTitle: 'Aprilia Dwi Nadiana, S.Tr.Kes — HSE & Quality Assurance Portfolio',
+        pageTitle: 'Aprilia Dwi Nadiana, S.Tr.Kes, HSE & Quality Assurance Portfolio',
         topbar: {
             breadcrumb: 'Aprilia Portfolio',
             print: 'PDF',
@@ -1134,27 +1134,27 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
-                        title: 'Industrial B3 Waste Storage Inspection & Checklist — PT Japfa Comfeed',
+                        title: 'Industrial B3 Waste Storage Inspection & Checklist, PT Japfa Comfeed',
                         caption: 'Inspecting hazardous waste drums and completing routine compliance checklists at the TPS Limbah B3 facility of PT Japfa Comfeed Indonesia Tbk.',
                     },
                     {
                         src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
-                        title: 'Hazardous (B3) Waste Weighing — PT Japfa Comfeed',
+                        title: 'Hazardous (B3) Waste Weighing, PT Japfa Comfeed',
                         caption: 'Weighing industrial B3 waste (used batteries, contaminated air filters, e-waste) using a digital crane scale for B3 waste balance logging.',
                     },
                     {
                         src: '/images/experience/japfa-inspeksi-apar.jpg',
-                        title: 'Fire Extinguisher (APAR) Inspection — PT Japfa Comfeed',
+                        title: 'Fire Extinguisher (APAR) Inspection, PT Japfa Comfeed',
                         caption: 'Checking fire extinguisher pressure gauges, safety seals, and monthly inspection tags across manufacturing zones.',
                     },
                     {
                         src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
-                        title: 'Fire Hydrant Emergency Response Drill — PT Japfa Comfeed',
+                        title: 'Fire Hydrant Emergency Response Drill, PT Japfa Comfeed',
                         caption: 'Hands-on fire hydrant hose handling drill with the plant HSE and emergency response team at PT Japfa Comfeed Indonesia Tbk.',
                     },
                     {
                         src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
-                        title: 'First Aid Box (P3K) Inspection — PT Japfa Comfeed',
+                        title: 'First Aid Box (P3K) Inspection, PT Japfa Comfeed',
                         caption: 'Auditing first aid kit stock availability, expiration dates, and monthly readiness checklists.',
                     },
                 ],
@@ -1166,19 +1166,19 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         summary: 'Routine industrial B3 waste storage inspections, hazard labeling verification, and digital crane-scale weighing for waste balance logging.',
                         paragraphs: [
                             'During my HSE (K3) internship at PT Japfa Comfeed Indonesia Tbk., I was directly involved in industrial Hazardous and Toxic Waste (B3) oversight at a large-scale feed manufacturing plant.',
-                            'Daily duties included inspecting the Temporary Hazardous Waste Storage (TPS Limbah B3) — checking drum integrity, hazard symbols and labels (used batteries, contaminated air filters, e-waste), and completing compliance checklists.',
+                            'Daily duties included inspecting the Temporary Hazardous Waste Storage (TPS Limbah B3), checking drum integrity, hazard symbols and labels (used batteries, contaminated air filters, e-waste), and completing compliance checklists.',
                             'I also performed accurate digital weighing of generated B3 waste to maintain regulatory waste balance records and environmental audit readiness.',
                         ],
                         takeaway: 'Accurate B3 waste balance logging and routine TPS inspections ensure continuous environmental compliance in manufacturing.',
                         photos: [
                             {
                                 src: '/images/experience/japfa-inspeksi-tps-limbah-b3.jpg',
-                                title: 'Industrial B3 Waste Storage Inspection & Checklist — PT Japfa Comfeed',
+                                title: 'Industrial B3 Waste Storage Inspection & Checklist, PT Japfa Comfeed',
                                 caption: 'Inspecting hazardous waste drums and completing routine compliance checklists at the TPS Limbah B3 facility.',
                             },
                             {
                                 src: '/images/experience/japfa-penimbangan-limbah-b3.jpg',
-                                title: 'Hazardous (B3) Waste Weighing — PT Japfa Comfeed',
+                                title: 'Hazardous (B3) Waste Weighing, PT Japfa Comfeed',
                                 caption: 'Weighing industrial B3 waste using a digital crane scale for B3 waste balance logging.',
                             },
                         ],
@@ -1192,21 +1192,21 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                             'To support SMK3 implementation, I conducted routine workplace safety equipment inspections across plant areas, verifying fire extinguisher (APAR) pressure, pins, hoses, and tags, as well as First Aid (P3K) box contents and expiration dates.',
                             'I also joined the plant HSE team in fire hydrant emergency response drills to reinforce rapid coordination and industrial fire readiness.',
                         ],
-                        takeaway: 'Reliable safety equipment inspections and regular emergency drills form the backbone of industrial HSE culture.',
+                        takeaway: 'Reliable safety equipment inspections and regular emergency drills support industrial HSE readiness.',
                         photos: [
                             {
                                 src: '/images/experience/japfa-inspeksi-apar.jpg',
-                                title: 'Fire Extinguisher (APAR) Inspection — PT Japfa Comfeed',
+                                title: 'Fire Extinguisher (APAR) Inspection, PT Japfa Comfeed',
                                 caption: 'Checking fire extinguisher pressure gauges, safety seals, and monthly inspection tags across manufacturing zones.',
                             },
                             {
                                 src: '/images/experience/japfa-inspeksi-kotak-p3k.jpg',
-                                title: 'First Aid Box (P3K) Inspection — PT Japfa Comfeed',
+                                title: 'First Aid Box (P3K) Inspection, PT Japfa Comfeed',
                                 caption: 'Auditing first aid kit stock availability, expiration dates, and monthly readiness checklists.',
                             },
                             {
                                 src: '/images/experience/japfa-simulasi-fire-hydrant.jpg',
-                                title: 'Fire Hydrant Emergency Response Drill — PT Japfa Comfeed',
+                                title: 'Fire Hydrant Emergency Response Drill, PT Japfa Comfeed',
                                 caption: 'Hands-on fire hydrant hose handling drill with the plant HSE and emergency response team.',
                             },
                         ],
@@ -1237,7 +1237,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
-                        title: 'Ship Boarding & Sanitation Inspection — PLTU Paiton Port',
+                        title: 'Ship Boarding & Sanitation Inspection, PLTU Paiton Port',
                         caption: 'Boarding a vessel via gangway ladder with full PPE (safety helmet & life jacket) to conduct ship sanitation inspection with BKK Class I Probolinggo.',
                     },
                     {
@@ -1247,27 +1247,27 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     },
                     {
                         src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
-                        title: 'Rodent Surveillance (Live Trap) — BKK Class I Probolinggo',
+                        title: 'Rodent Surveillance (Live Trap), BKK Class I Probolinggo',
                         caption: 'Field rodent surveillance and disease-carrying vector control using live traps with the Health Quarantine Office (BKK) Class I Probolinggo team.',
                     },
                     {
                         src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
-                        title: 'Food Establishment (TPP) Sanitation Inspection — Probolinggo Port',
+                        title: 'Food Establishment (TPP) Sanitation Inspection, Probolinggo Port',
                         caption: 'Interviewing food handlers and inspecting food hygiene, utensils, and sanitation compliance at a port-area Food Establishment (TPP).',
                     },
                     {
                         src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
-                        title: 'Cockroach Trap Placement — TPP Cold Storage Area',
+                        title: 'Cockroach Trap Placement, TPP Cold Storage Area',
                         caption: 'Setting cockroach vector traps near refrigerator gaps and food storage zones at a port food establishment.',
                     },
                     {
                         src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
-                        title: 'Cockroach Vector Surveillance — Kitchen & Prep Counter',
+                        title: 'Cockroach Vector Surveillance, Kitchen & Prep Counter',
                         caption: 'Monitoring cockroach vector activity around kitchen preparation counters to prevent food cross-contamination.',
                     },
                     {
                         src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
-                        title: 'Port Quarantine Coordination — PLN Nusantara Power UP Paiton',
+                        title: 'Port Quarantine Coordination, PLN Nusantara Power UP Paiton',
                         caption: 'Group photo with the BKK Class I Probolinggo team in front of PLN Nusantara Power Paiton Power Generation Unit after port inspection duties.',
                     },
                 ],
@@ -1280,13 +1280,13 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         paragraphs: [
                             'During my internship at BKK Class I Probolinggo, I joined field operations at the PLTU Paiton Special Port (PLN Nusantara Power) to support port health quarantine oversight.',
                             'Activities included boarding vessels via gangway ladders wearing full marine PPE (safety helmet and life jacket), followed by ship sanitation inspections and environmental health risk checks along the jetty.',
-                            'This experience broadened my understanding of maritime occupational safety (HSE) and the vital role of health quarantine at major industrial port entry points.',
+                            'This experience broadened my understanding of maritime occupational safety (HSE) and the role of health quarantine at major industrial port entry points.',
                         ],
                         takeaway: 'Strict PPE compliance and thorough ship sanitation inspections safeguard both inspectors and port public health.',
                         photos: [
                             {
                                 src: '/images/experience/bkk-boarding-pemeriksaan-kapal.jpg',
-                                title: 'Ship Boarding & Sanitation Inspection — PLTU Paiton Port',
+                                title: 'Ship Boarding & Sanitation Inspection, PLTU Paiton Port',
                                 caption: 'Boarding a vessel via gangway ladder with full PPE (safety helmet & life jacket) to conduct ship sanitation inspection.',
                             },
                             {
@@ -1296,7 +1296,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                             },
                             {
                                 src: '/images/experience/bkk-pln-nusantara-power-paiton.jpg',
-                                title: 'Port Quarantine Coordination — PLN Nusantara Power UP Paiton',
+                                title: 'Port Quarantine Coordination, PLN Nusantara Power UP Paiton',
                                 caption: 'BKK Class I Probolinggo team at PLN Nusantara Power Paiton Power Generation Unit after port inspection duties.',
                             },
                         ],
@@ -1314,17 +1314,17 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/bkk-inspeksi-tpp-pangan.jpg',
-                                title: 'Food Establishment (TPP) Sanitation Inspection — Probolinggo Port',
+                                title: 'Food Establishment (TPP) Sanitation Inspection, Probolinggo Port',
                                 caption: 'Interviewing food handlers and inspecting food hygiene and sanitation compliance at a port-area TPP.',
                             },
                             {
                                 src: '/images/experience/bkk-surveilans-kecoa-1.jpg',
-                                title: 'Cockroach Trap Placement — TPP Cold Storage Area',
+                                title: 'Cockroach Trap Placement, TPP Cold Storage Area',
                                 caption: 'Setting cockroach vector traps near refrigerator gaps and food storage zones.',
                             },
                             {
                                 src: '/images/experience/bkk-surveilans-kecoa-2.jpg',
-                                title: 'Cockroach Vector Surveillance — Kitchen & Prep Counter',
+                                title: 'Cockroach Vector Surveillance, Kitchen & Prep Counter',
                                 caption: 'Monitoring cockroach vector activity around kitchen preparation counters to prevent food cross-contamination.',
                             },
                         ],
@@ -1343,7 +1343,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/bkk-surveilans-rodent-livetrap.jpg',
-                                title: 'Rodent Surveillance (Live Trap) — BKK Class I Probolinggo',
+                                title: 'Rodent Surveillance (Live Trap), BKK Class I Probolinggo',
                                 caption: 'Field rodent surveillance and disease-carrying vector control using live traps with the Health Quarantine Office (BKK) Class I Probolinggo team.',
                             },
                         ],
@@ -1361,7 +1361,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 summary:
                     'Hospital sanitation inspections, indoor air quality monitoring, B3 & wastewater management, and Infection Prevention & Control (IPC).',
                 context:
-                    'Performed hands-on clinical sanitarian duties at a public hospital to maintain a safe and healthy environment for patients, healthcare workers, and the community — spanning B3 hazardous waste management, hospital sanitation inspections, wastewater, indoor air quality, and vector control.',
+                    'Performed hands-on clinical sanitarian duties at a public hospital to maintain a safe environment for patients, healthcare workers, and the community, spanning B3 hazardous waste management, hospital sanitation inspections, wastewater, indoor air quality, and vector control.',
                 responsibilities: [
                     'Conducted hospital sanitation inspections, lighting intensity measurements (lux meter), and indoor particulate & air quality monitoring.',
                     'Supported medical hazardous waste (B3) management and Wastewater Treatment Plant (WWTP/IPAL) monitoring, physical characteristic observation, and effluent water quality sampling.',
@@ -1374,47 +1374,47 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
-                        title: 'Hazardous Waste (B3) Storage — RSUD Bhakti Dharma Husada Surabaya',
-                        caption: 'Sanitarian internship documentation at the Temporary Hazardous Waste (TPS Limbah B3) facility of RSUD Bhakti Dharma Husada Surabaya — B3 waste management, hospital sanitation inspections, WWTP, indoor air quality, and vector control.',
+                        title: 'Hazardous Waste (B3) Storage, RSUD Bhakti Dharma Husada Surabaya',
+                        caption: 'Sanitarian internship documentation at the Temporary Hazardous Waste (TPS Limbah B3) facility of RSUD Bhakti Dharma Husada Surabaya, covering B3 waste management, hospital sanitation inspections, WWTP, indoor air quality, and vector control.',
                     },
                     {
                         src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
-                        title: 'Lighting Intensity Measurement (Lux Meter) — RSUD Bhakti Dharma Husada',
+                        title: 'Lighting Intensity Measurement (Lux Meter), RSUD Bhakti Dharma Husada',
                         caption: 'Measuring workplace lighting intensity with a lux meter at the Nurse Station of RSUD Bhakti Dharma Husada Surabaya to evaluate compliance with clinical task lighting standards.',
                     },
                     {
                         src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
-                        title: 'Particulate & Indoor Air Quality Monitoring — Hospital Kitchen',
+                        title: 'Particulate & Indoor Air Quality Monitoring, Hospital Kitchen',
                         caption: 'Measuring particulates and monitoring indoor air quality in the nutrition/kitchen area of RSUD Bhakti Dharma Husada Surabaya as part of hospital environmental health inspections.',
                     },
                     {
                         src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
-                        title: 'Organic Waste Shredding — Hospital Composting Program',
+                        title: 'Organic Waste Shredding, Hospital Composting Program',
                         caption: 'Sorting and shredding vegetable and organic hospital waste as raw material for organic fertilizer composting at RSUD Bhakti Dharma Husada Surabaya.',
                     },
                     {
                         src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
-                        title: 'Composter Drum Operation — RSUD Bhakti Dharma Husada',
+                        title: 'Composter Drum Operation, RSUD Bhakti Dharma Husada',
                         caption: 'Operating and monitoring composter drums to convert organic waste into compost and reduce hospital waste volume sustainably.',
                     },
                     {
                         src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
-                        title: 'Organic Waste Fermentation — Sustainable Composting',
+                        title: 'Organic Waste Fermentation, Sustainable Composting',
                         caption: 'Monitoring organic matter fermentation into fertilizer/compost, applying waste reduction and reuse principles at RSUD Bhakti Dharma Husada Surabaya.',
                     },
                     {
                         src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
-                        title: 'Wastewater Sampling & Physical Inspection (IPAL) — RSUD BDH',
+                        title: 'Wastewater Sampling & Physical Inspection (IPAL), RSUD BDH',
                         caption: 'Observing physical wastewater characteristics and collecting effluent water quality samples at the Wastewater Treatment Plant (IPAL) of RSUD Bhakti Dharma Husada Surabaya.',
                     },
                     {
                         src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
-                        title: 'Wastewater Treatment Plant (IPAL) Monitoring — RSUD BDH',
+                        title: 'Wastewater Treatment Plant (IPAL) Monitoring, RSUD BDH',
                         caption: 'Inspecting biological treatment tank units and control basins at the hospital IPAL to minimize environmental pollution risks.',
                     },
                     {
                         src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
-                        title: 'Academic Supervisor Site Visit & Monitoring — RSUD BDH',
+                        title: 'Academic Supervisor Site Visit & Monitoring, RSUD BDH',
                         caption: 'Site visit, progress evaluation, and internship monitoring with Poltekkes Kemenkes Surabaya academic supervisor (Mrs. Fitri) and the RSUD Bhakti Dharma Husada Surabaya sanitation team.',
                     },
                 ],
@@ -1432,7 +1432,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
-                                title: 'Hazardous Waste (B3) Storage — RSUD Bhakti Dharma Husada Surabaya',
+                                title: 'Hazardous Waste (B3) Storage, RSUD Bhakti Dharma Husada Surabaya',
                                 caption: 'Sanitarian internship documentation at the Temporary Hazardous Waste (TPS Limbah B3) facility of RSUD Bhakti Dharma Husada Surabaya.',
                             },
                         ],
@@ -1450,12 +1450,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
-                                title: 'Lighting Intensity Measurement (Lux Meter) — RSUD Bhakti Dharma Husada',
+                                title: 'Lighting Intensity Measurement (Lux Meter), RSUD Bhakti Dharma Husada',
                                 caption: 'Measuring workplace lighting intensity with a lux meter at the Nurse Station of RSUD Bhakti Dharma Husada Surabaya.',
                             },
                             {
                                 src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
-                                title: 'Particulate & Indoor Air Quality Monitoring — Hospital Kitchen',
+                                title: 'Particulate & Indoor Air Quality Monitoring, Hospital Kitchen',
                                 caption: 'Measuring particulates and monitoring indoor air quality in the nutrition/kitchen area of RSUD Bhakti Dharma Husada Surabaya.',
                             },
                         ],
@@ -1469,21 +1469,21 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                             'I also participated in organic waste management through composting, handling and shredding leftover vegetable and organic materials as feedstock for compost production.',
                             'By operating composter drums and monitoring organic fermentation, we applied waste reduction and reuse principles to advance sustainable environmental management inside the hospital.',
                         ],
-                        takeaway: 'From waste to value: optimizing resources and embedding sustainability into healthcare facility operations.',
+                        takeaway: 'Composting leftover kitchen waste reduces daily organic waste volume at the hospital.',
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-kompos-pencacahan-organik.jpg',
-                                title: 'Organic Waste Shredding — Hospital Composting Program',
+                                title: 'Organic Waste Shredding, Hospital Composting Program',
                                 caption: 'Sorting and shredding vegetable and organic hospital waste as raw material for organic fertilizer composting.',
                             },
                             {
                                 src: '/images/experience/rsbdh-kompos-drum-komposter.jpg',
-                                title: 'Composter Drum Operation — RSUD Bhakti Dharma Husada',
+                                title: 'Composter Drum Operation, RSUD Bhakti Dharma Husada',
                                 caption: 'Operating and monitoring composter drums to convert organic waste into compost sustainably.',
                             },
                             {
                                 src: '/images/experience/rsbdh-kompos-fermentasi-organik.jpg',
-                                title: 'Organic Waste Fermentation — Sustainable Composting',
+                                title: 'Organic Waste Fermentation, Sustainable Composting',
                                 caption: 'Monitoring organic matter fermentation into fertilizer/compost at RSUD Bhakti Dharma Husada Surabaya.',
                             },
                         ],
@@ -1501,12 +1501,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-ipal-pengambilan-sampel.jpg',
-                                title: 'Wastewater Sampling & Physical Inspection (IPAL) — RSUD BDH',
+                                title: 'Wastewater Sampling & Physical Inspection (IPAL), RSUD BDH',
                                 caption: 'Observing physical wastewater characteristics and collecting effluent water quality samples at the RSUD Bhakti Dharma Husada Surabaya IPAL.',
                             },
                             {
                                 src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
-                                title: 'Wastewater Treatment Plant (IPAL) Monitoring — RSUD BDH',
+                                title: 'Wastewater Treatment Plant (IPAL) Monitoring, RSUD BDH',
                                 caption: 'Inspecting biological treatment tank units and control basins at the hospital IPAL.',
                             },
                         ],
@@ -1517,14 +1517,14 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         title: 'Academic Supervisor Site Visit & Progress Evaluation',
                         summary: 'Progress review and field evaluation with Poltekkes Kemenkes Surabaya supervisor (Mrs. Fitri) and hospital sanitation mentors.',
                         paragraphs: [
-                            'A memorable milestone was the site visit and monitoring session with our Poltekkes Kemenkes Surabaya academic supervisor, Mrs. Fitri, to discuss internship progress and evaluate field practices.',
+                            'The site visit and monitoring session with our Poltekkes Kemenkes Surabaya academic supervisor, Mrs. Fitri, reviewed internship progress and evaluated field practices.',
                             'The mentoring session strengthened our ability to connect Environmental Health theory with real-world clinical sanitation workflows and professional workplace communication.',
                         ],
                         takeaway: 'Internships bridge academic theory with field execution and cultivate professional communication.',
                         photos: [
                             {
                                 src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
-                                title: 'Academic Supervisor Site Visit & Monitoring — RSUD BDH',
+                                title: 'Academic Supervisor Site Visit & Monitoring, RSUD BDH',
                                 caption: 'Site visit, progress evaluation, and internship monitoring with Poltekkes Kemenkes Surabaya academic supervisor (Mrs. Fitri).',
                             },
                         ],
@@ -1555,12 +1555,12 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 photos: [
                     {
                         src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
-                        title: 'Fly Density Measurement (Fly Grill) & Market Inspection — Puskesmas Benowo',
+                        title: 'Fly Density Measurement (Fly Grill) & Market Inspection, Puskesmas Benowo',
                         caption: 'Measuring fly density index using a fly grill and inspecting environmental sanitation at a traditional market in the Puskesmas Benowo service area.',
                     },
                     {
                         src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
-                        title: 'Residential Sanitation Interview & Community Education — Benowo',
+                        title: 'Residential Sanitation Interview & Community Education, Benowo',
                         caption: 'Conducting household sanitation assessments and delivering environmental health education to residents and community health cadres in Benowo.',
                     },
                 ],
@@ -1578,7 +1578,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
-                                title: 'Fly Density Measurement (Fly Grill) & Market Inspection — Puskesmas Benowo',
+                                title: 'Fly Density Measurement (Fly Grill) & Market Inspection, Puskesmas Benowo',
                                 caption: 'Measuring fly density index using a fly grill and inspecting environmental sanitation at a traditional market in Benowo.',
                             },
                         ],
@@ -1596,7 +1596,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         photos: [
                             {
                                 src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
-                                title: 'Residential Sanitation Interview & Community Education — Benowo',
+                                title: 'Residential Sanitation Interview & Community Education, Benowo',
                                 caption: 'Conducting household sanitation assessments and delivering environmental health education to residents and cadres in Benowo.',
                             },
                         ],
@@ -1620,7 +1620,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
         educationSection: {
             eyebrow: 'ACADEMIC BACKGROUND',
             title: 'Education & Key Coursework',
-            degree: 'Bachelor of Applied Science (S.Tr.Kes) — Environmental Sanitation',
+            degree: 'Bachelor of Applied Science (S.Tr.Kes), Environmental Sanitation',
             school: 'Politeknik Kesehatan Kementerian Kesehatan Surabaya',
             period: '2022 – 2026 · Graduated September 14, 2026',
             gpa: 'GPA 3.59 / 4.00 · Cum Laude (Dengan Pujian) · 144 Credits',
@@ -1642,7 +1642,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 { name: 'English', level: 'EPT / TOEFL Prediction 540' },
             ],
             softSkills: ['Leadership', 'Communication', 'Public Speaking', 'Problem Solving', 'Critical Thinking', 'Teamwork', 'Time Management', 'Adaptability', 'Attention to Detail'],
-            galleryTitle: 'Graduation Moments — Class of 2026',
+            galleryTitle: 'Graduation Moments, Class of 2026',
             gallerySubtitle: 'Click any photo to open Quick Look.',
             gallery: [
                 { src: '/images/grad-portrait.jpg', title: 'Aprilia Dwi Nadiana, S.Tr.Kes', caption: 'Bachelor of Environmental Health Graduation · Poltekkes Kemenkes Surabaya 2026' },
@@ -1655,7 +1655,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 {
                     id: 'serkom',
                     badge: 'KKNI Level 6 · BSrE-BSSN',
-                    title: 'Competency Certificate — Environmental Sanitation (Level 6)',
+                    title: 'Competency Certificate, Environmental Sanitation (Level 6)',
                     issuer: 'Indonesian College of Environmental Health & Poltekkes Kemenkes Surabaya',
                     date: '07 Sep 2026',
                     detail: 'Competency Exam Passed · No. 002265/K065/B05/07/09/2026',
@@ -1676,7 +1676,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 {
                     id: 'ijazah',
                     badge: 'Applied Bachelor',
-                    title: 'Degree Certificate — Applied Bachelor of Health (S.Tr.Kes)',
+                    title: 'Degree Certificate, Applied Bachelor of Health (S.Tr.Kes)',
                     issuer: 'Poltekkes Kemenkes Surabaya',
                     date: '24 Sep 2026',
                     detail: 'Environmental Sanitation Program · Graduated 14 Sep 2026',
@@ -1701,26 +1701,26 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
             items: [
                 {
                     year: '2023 – 2025',
-                    title: '1st Place & Chair — Environmental Health Ambassador',
+                    title: '1st Place & Chair, Environmental Health Ambassador',
                     org: 'Poltekkes Kemenkes Surabaya',
                     desc: 'Led organizational planning, environmental health promotion campaigns, and external partnerships with faculty and stakeholders.',
                     highlight: true,
                 },
                 {
                     year: '2023 – 2024',
-                    title: 'Favorite Winner & Treasurer — Putra Putri Poltekkes',
+                    title: 'Favorite Winner & Treasurer, Putra Putri Poltekkes',
                     org: 'Poltekkes Kemenkes Surabaya',
                     desc: 'Represented the institution in public engagements and managed organizational budgets and financial accountability reports.',
                 },
                 {
                     year: '2022 – 2023',
-                    title: 'Chair — Women’s Volleyball Organization',
+                    title: 'Chair, Women’s Volleyball Organization',
                     org: 'Student Activity Unit',
                     desc: 'Led team members, coordinated annual sports events, and structured team development programs.',
                 },
                 {
                     year: '2023 – 2024',
-                    title: 'Treasurer — Campus Class Meeting Committee',
+                    title: 'Treasurer, Campus Class Meeting Committee',
                     org: 'Poltekkes Student Affairs',
                     desc: 'Managed committee budgets and prepared transparent financial accountability reports.',
                 },

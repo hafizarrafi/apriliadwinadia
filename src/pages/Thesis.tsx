@@ -1,7 +1,6 @@
 import {
     ArrowLeft,
     BarChart3,
-    Check,
     ChevronLeft,
     ChevronRight,
     Download,
@@ -31,7 +30,7 @@ export default function Thesis() {
         lightboxIndex !== null ? (lightboxItems[lightboxIndex] ?? null) : null;
 
     useEffect(() => {
-        document.title = `${t.nav.overview} — Aprilia Dwi Nadiana, S.Tr.Kes`;
+        document.title = `${t.nav.overview} | Aprilia Dwi Nadiana, S.Tr.Kes`;
         requestAnimationFrame(() => window.LiquidGlassRefraction?.refresh());
     }, [t.nav.overview, resolvedAppearance]);
 
@@ -154,10 +153,7 @@ export default function Thesis() {
                 {/* 1. HERO & EXECUTIVE OUTLINE */}
                 <section id="overview" className="scroll-mt-24">
                     <div data-reveal className="reveal">
-                        <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                            {t.eyebrow}
-                        </div>
-                        <h1 className="mt-2.5 max-w-4xl text-[24px] leading-[1.2] font-bold tracking-[-0.025em] break-words sm:text-[40px] sm:leading-[1.12]">
+                        <h1 className="max-w-4xl text-[24px] leading-[1.2] font-bold tracking-[-0.025em] break-words sm:text-[40px] sm:leading-[1.12]">
                             {t.title}
                         </h1>
                         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-[#6e6e73] dark:text-[#a1a1a6]">
@@ -203,10 +199,7 @@ export default function Thesis() {
                         className="reveal-pop lg-card mt-12 rounded-xl p-6 sm:p-7"
                     >
                         <h2 className="text-[16px] font-bold tracking-tight">{t.methodTitle}</h2>
-                        <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                            {t.methodDesc}
-                        </p>
-                        <div className="mt-6 grid gap-5 border-t border-black/[0.08] pt-5 sm:grid-cols-2 lg:grid-cols-5 dark:border-white/[0.1]">
+                        <div className="mt-5 grid gap-5 border-t border-black/[0.08] pt-5 sm:grid-cols-2 lg:grid-cols-5 dark:border-white/[0.1]">
                             {t.methods.map((step) => (
                                 <div key={step.num}>
                                     <div className="tabular-nums text-[12px] font-bold text-[#0071e3] dark:text-[#0a84ff]">
@@ -247,28 +240,7 @@ export default function Thesis() {
                                 </span>
                             </div>
 
-                            <div className="mt-5 space-y-3.5">
-                                {t.abundanceRows.map((row) => (
-                                    <div key={row.landUse}>
-                                        <div className="flex items-baseline justify-between text-[13px]">
-                                            <span className="font-medium">{row.landUse}</span>
-                                            <span className="tabular-nums font-semibold">
-                                                {row.mean.toFixed(2)} ± {row.sd.toFixed(2)}
-                                            </span>
-                                        </div>
-                                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.1]">
-                                            <div
-                                                className="h-full rounded-full bg-[#0071e3] transition-all duration-700 dark:bg-[#0a84ff]"
-                                                style={{
-                                                    width: `${Math.round((row.mean / 140) * 100)}%`,
-                                                }}
-                                            />
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="mt-6 overflow-x-auto border-t border-black/[0.08] pt-4 dark:border-white/[0.1]">
+                            <div className="mt-5 overflow-x-auto border-t border-black/[0.08] pt-4 dark:border-white/[0.1]">
                                 <table className="w-full text-left text-[12.5px]">
                                     <thead>
                                         <tr className="text-[#6e6e73] dark:text-[#98989d]">
@@ -297,7 +269,7 @@ export default function Thesis() {
                                                     {row.n}
                                                 </td>
                                                 <td className="py-2 text-right font-semibold">
-                                                    {row.mean.toFixed(2)}
+                                                    {row.mean.toFixed(2)} ± {row.sd.toFixed(2)}
                                                 </td>
                                                 <td className="py-2 text-right text-[#6e6e73] dark:text-[#98989d]">
                                                     {row.min} – {row.max}
@@ -547,30 +519,18 @@ export default function Thesis() {
                     <div className="grid gap-8 border-t border-black/[0.08] pt-8 sm:grid-cols-2 dark:border-white/[0.1]">
                         <div data-reveal className="reveal">
                             <h3 className="text-[16px] font-semibold">{t.conclusionsTitle}</h3>
-                            <ul className="mt-4 space-y-3">
+                            <ul className="mt-4 list-disc space-y-3 pl-5 text-[14px] leading-relaxed text-[#424245] dark:text-[#d2d2d7]">
                                 {t.conclusions.map((item) => (
-                                    <li
-                                        key={item}
-                                        className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#424245] dark:text-[#d2d2d7]"
-                                    >
-                                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#0a84ff]" />
-                                        <span>{item}</span>
-                                    </li>
+                                    <li key={item}>{item}</li>
                                 ))}
                             </ul>
                         </div>
 
                         <div data-reveal className="reveal reveal-delay-1">
                             <h3 className="text-[16px] font-semibold">{t.recommendationsTitle}</h3>
-                            <ul className="mt-4 space-y-3">
+                            <ul className="mt-4 list-disc space-y-3 pl-5 text-[14px] leading-relaxed text-[#424245] dark:text-[#d2d2d7]">
                                 {t.recommendations.map((item) => (
-                                    <li
-                                        key={item}
-                                        className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#424245] dark:text-[#d2d2d7]"
-                                    >
-                                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#0a84ff]" />
-                                        <span>{item}</span>
-                                    </li>
+                                    <li key={item}>{item}</li>
                                 ))}
                             </ul>
                         </div>

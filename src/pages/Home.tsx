@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
     Briefcase,
     Check,
-    ChevronRight,
     Copy,
     Download,
     ExternalLink,
@@ -213,11 +212,7 @@ export default function Home() {
                     <section id="overview" className="scroll-mt-20">
                         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
                             <div data-reveal className="reveal min-w-0">
-                                <p className="text-[13px] font-semibold tracking-tight text-[#0071e3] dark:text-[#0a84ff]">
-                                    {t.hero.eyebrow}
-                                </p>
-
-                                <h1 className="mt-3 text-[28px] leading-[1.15] font-bold tracking-[-0.025em] break-words text-[#1d1d1f] sm:text-[48px] sm:leading-[1.08] dark:text-white">
+                                <h1 className="text-[28px] leading-[1.15] font-bold tracking-[-0.025em] break-words text-[#1d1d1f] sm:text-[48px] sm:leading-[1.08] dark:text-white">
                                     {t.hero.headline}
                                 </h1>
 
@@ -227,14 +222,13 @@ export default function Home() {
 
                                 <div className="no-print mt-7 flex flex-wrap items-center gap-4">
                                     <a
-                                        href="#contact"
-                                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#0077ed] sm:min-h-0 sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                        href="#experience"
+                                        className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#0077ed] sm:min-h-0 sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
                                     >
-                                        <span>{t.hero.ctaPrimary}</span>
-                                        <ChevronRight className="h-4 w-4" />
+                                        {t.hero.ctaPrimary}
                                     </a>
                                     <a
-                                        href="#experience"
+                                        href="#contact"
                                         className="text-[14px] font-medium text-[#1d1d1f] underline-offset-4 hover:underline dark:text-[#f5f5f7]"
                                     >
                                         {t.hero.ctaSecondary}
@@ -321,9 +315,6 @@ export default function Home() {
                             <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                                 {t.competenciesSection.title}
                             </h2>
-                            <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                                {t.competenciesSection.desc}
-                            </p>
                         </div>
 
                         <div className="grid gap-5 sm:grid-cols-2">
@@ -340,15 +331,9 @@ export default function Home() {
                                     <p className="mt-1.5 text-[14px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
                                         {comp.desc}
                                     </p>
-                                    <ul className="mt-4 space-y-1.5">
+                                    <ul className="mt-4 space-y-1.5 text-[13.5px] text-[#1d1d1f]/90 dark:text-[#f5f5f7]/90">
                                         {comp.items.map((item) => (
-                                            <li
-                                                key={item}
-                                                className="flex items-start gap-2 text-[13.5px] text-[#1d1d1f]/90 dark:text-[#f5f5f7]/90"
-                                            >
-                                                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0071e3] dark:text-[#0a84ff]" />
-                                                <span>{item}</span>
-                                            </li>
+                                            <li key={item}>· {item}</li>
                                         ))}
                                     </ul>
                                 </article>
@@ -389,9 +374,6 @@ export default function Home() {
                                 <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                                     {t.experienceSection.title}
                                 </h2>
-                                <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                                    {t.experienceSection.desc}
-                                </p>
                             </div>
 
                             <div
@@ -493,17 +475,15 @@ export default function Home() {
                                     </div>
 
                                     <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-end md:gap-1.5 md:pt-1">
-                                        <div className="flex items-center gap-1 text-[13px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                                            <span>{t.experienceSection.viewDetail}</span>
-                                            <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                                        </div>
+                                        <span className="text-[13px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
+                                            {t.experienceSection.viewDetail}
+                                        </span>
                                         <Link
                                             to={`/experience/${exp.id}`}
                                             onClick={(e) => e.stopPropagation()}
-                                            className="no-print inline-flex items-center gap-1 text-[12px] font-medium text-[#6e6e73] underline-offset-4 hover:text-[#0071e3] hover:underline dark:text-[#98989d] dark:hover:text-[#0a84ff]"
+                                            className="no-print text-[12px] font-medium text-[#6e6e73] underline-offset-4 hover:text-[#0071e3] hover:underline dark:text-[#98989d] dark:hover:text-[#0a84ff]"
                                         >
-                                            <span>{lang === 'id' ? 'Halaman Penuh' : 'Full Page'}</span>
-                                            <ExternalLink className="h-3 w-3" />
+                                            {lang === 'id' ? 'Halaman Penuh' : 'Full Page'}
                                         </Link>
                                     </div>
                                 </article>
@@ -519,10 +499,7 @@ export default function Home() {
                         >
                             <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.9fr]">
                                 <div>
-                                    <div className="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                                        {t.researchSection.eyebrow}
-                                    </div>
-                                    <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
+                                    <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
                                         {t.researchSection.title}
                                     </h2>
                                     <p className="mt-3 text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
@@ -557,14 +534,11 @@ export default function Home() {
                                     <div className="no-print mt-6">
                                         <Link
                                             to="/research"
-                                            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] sm:min-h-0 sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] sm:min-h-0 sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
                                         >
-                                            <span>
-                                                {lang === 'id'
-                                                    ? 'Lihat Ringkasan & Hasil Skripsi'
-                                                    : 'Explore Full Thesis & Results'}
-                                            </span>
-                                            <ChevronRight className="h-4 w-4" />
+                                            {lang === 'id'
+                                                ? 'Lihat Ringkasan & Hasil Skripsi'
+                                                : 'Explore Full Thesis & Results'}
                                         </Link>
                                     </div>
                                 </div>
@@ -578,7 +552,7 @@ export default function Home() {
                                         alt={
                                             lang === 'id'
                                                 ? 'Peta Distribusi Kelimpahan Mikroplastik Kec. Pakal'
-                                                : 'Microplastic Abundance Distribution Map — Pakal District'
+                                                : 'Microplastic Abundance Distribution Map, Pakal District'
                                         }
                                         loading="lazy"
                                         decoding="async"
@@ -586,8 +560,8 @@ export default function Home() {
                                     />
                                     <div className="border-t border-black/[0.08] bg-white px-4 py-2.5 text-[12px] font-medium text-[#424245] dark:border-white/[0.1] dark:bg-[#2c2c2e] dark:text-[#d2d2d7]">
                                         {lang === 'id'
-                                            ? 'Peta Distribusi Kelimpahan Mikroplastik — Kec. Pakal'
-                                            : 'Microplastic Abundance Map — Pakal District'}
+                                            ? 'Peta Distribusi Kelimpahan Mikroplastik, Kec. Pakal'
+                                            : 'Microplastic Abundance Map, Pakal District'}
                                     </div>
                                 </Link>
                             </div>
@@ -654,7 +628,7 @@ export default function Home() {
                                                 <strong>{language.name}</strong>
                                                 <span className="text-[#6e6e73] dark:text-[#98989d]">
                                                     {' '}
-                                                    — {language.level}
+                                                    ({language.level})
                                                 </span>
                                             </div>
                                         ))}
@@ -694,9 +668,6 @@ export default function Home() {
                                         </button>
                                     ))}
                                 </div>
-                                <p className="mt-2 text-[12px] text-[#86868b]">
-                                    {t.educationSection.gallerySubtitle}
-                                </p>
                             </div>
                         </div>
 
@@ -721,7 +692,7 @@ export default function Home() {
                                                         setSelectedPhoto({
                                                             src: cred.imageSrc!,
                                                             title: cred.title,
-                                                            caption: `${cred.issuer} · ${cred.date} — ${cred.detail}`,
+                                                            caption: `${cred.issuer} · ${cred.date}. ${cred.detail}`,
                                                         })
                                                     }
                                                 >
@@ -786,12 +757,11 @@ export default function Home() {
                                                         setSelectedPhoto({
                                                             src: cred.imageSrc!,
                                                             title: cred.title,
-                                                            caption: `${cred.issuer} · ${cred.date} — ${cred.detail}`,
+                                                            caption: `${cred.issuer} · ${cred.date}. ${cred.detail}`,
                                                         })
                                                     }
                                                 >
-                                                    <span>{cred.actionLabel}</span>
-                                                    <ChevronRight className="h-3.5 w-3.5" />
+                                                    {cred.actionLabel}
                                                 </button>
                                             )}
                                         </div>
@@ -1009,15 +979,9 @@ export default function Home() {
                                 <h4 className="text-[12px] font-semibold text-[#86868b]">
                                     {t.experienceSection.modalLabels.responsibilities}
                                 </h4>
-                                <ul className="mt-2 space-y-2">
+                                <ul className="mt-2 list-disc space-y-2 pl-5 text-[14px] text-[#1d1d1f] dark:text-[#f5f5f7]">
                                     {selectedExperience.responsibilities.map((resp) => (
-                                        <li
-                                            key={resp}
-                                            className="flex items-start gap-2 text-[14px] text-[#1d1d1f] dark:text-[#f5f5f7]"
-                                        >
-                                            <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#0a84ff]" />
-                                            <span>{resp}</span>
-                                        </li>
+                                        <li key={resp}>{resp}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -1044,20 +1008,14 @@ export default function Home() {
                                         {lang === 'id' ? 'Cerita & Kegiatan Lapangan' : 'Field Stories & Activities'}
                                     </h4>
                                     <div className="mt-2 space-y-1.5">
-                                        {selectedExperience.stories.map((story, sIdx) => (
+                                        {selectedExperience.stories.map((story) => (
                                             <Link
                                                 key={story.id}
                                                 to={`/experience/${selectedExperience.id}#${story.id}`}
                                                 onClick={() => setSelectedExperience(null)}
-                                                className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] bg-[#f5f5f7]/70 px-3 py-2 text-[13px] font-medium text-[#1d1d1f] transition hover:border-[#0071e3]/50 hover:text-[#0071e3] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#f5f5f7] dark:hover:border-[#0a84ff]/50 dark:hover:text-[#0a84ff]"
+                                                className="block truncate rounded-lg border border-black/[0.08] bg-[#f5f5f7]/70 px-3 py-2 text-[13px] font-medium text-[#1d1d1f] transition hover:border-[#0071e3]/50 hover:text-[#0071e3] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#f5f5f7] dark:hover:border-[#0a84ff]/50 dark:hover:text-[#0a84ff]"
                                             >
-                                                <span className="truncate">
-                                                    <span className="mr-2 tabular-nums text-[11.5px] font-bold text-[#0071e3] dark:text-[#0a84ff]">
-                                                        {String(sIdx + 1).padStart(2, '0')}
-                                                    </span>
-                                                    {story.title}
-                                                </span>
-                                                <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
+                                                {story.title}
                                             </Link>
                                         ))}
                                     </div>
@@ -1106,14 +1064,11 @@ export default function Home() {
                                 <Link
                                     to={`/experience/${selectedExperience.id}`}
                                     onClick={() => setSelectedExperience(null)}
-                                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98] sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98] sm:w-auto dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
                                 >
-                                    <span>
-                                        {lang === 'id'
-                                            ? 'Baca Cerita & Detail Lengkap'
-                                            : 'Read Full Story & Documentation'}
-                                    </span>
-                                    <ChevronRight className="h-4 w-4" />
+                                    {lang === 'id'
+                                        ? 'Baca Cerita & Detail Lengkap'
+                                        : 'Read Full Story & Documentation'}
                                 </Link>
 
                                 <button
