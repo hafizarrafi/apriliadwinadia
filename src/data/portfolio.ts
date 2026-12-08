@@ -197,7 +197,6 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     items: [
                         { id: 'research', label: 'Riset' },
                         { id: 'education', label: 'Pendidikan' },
-                        { id: 'graduation', label: 'Wisuda' },
                     ],
                 },
                 {
@@ -764,7 +763,6 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     items: [
                         { id: 'research', label: 'Research' },
                         { id: 'education', label: 'Education' },
-                        { id: 'graduation', label: 'Graduation' },
                     ],
                 },
                 {
