@@ -56,21 +56,21 @@
 
   /* --- Liquid Glass, regular variant --------------------------------------
      Close to opaque. If a picture reads through it, it is not "regular". */
-  --glass:         rgba(252, 252, 254, 0.54);
+  --glass:         rgba(252, 252, 254, 0.34);
   --glass-thick:   rgba(252, 252, 254, 0.92);   /* reduced-transparency swap */
   --glass-rim:     rgba(255, 255, 255, 0.85);   /* the refraction highlight */
   --glass-rim-2:   rgba(255, 255, 255, 0.35);
   --glass-edge:    rgba(0, 0, 0, 0.06);
   --glass-shadow:  0 8px 26px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.06);
-  --glass-blur:    saturate(180%) blur(28px);
-  --glass-sheen:   0.34;
+  --glass-blur:    saturate(180%) blur(20px);
+  --glass-sheen:   0.24;
   /* Rim light: brightest on the upper-left, as light catching a bevel. */
   --rim-1:         rgba(255, 255, 255, 0.90);
   --rim-2:         rgba(255, 255, 255, 0.16);
   --rim-3:         rgba(255, 255, 255, 0.55);
   /* Tint used while refraction.js bends the backdrop. Lower than --glass so
      the bent picture shows; the blur inside the filter keeps text legible. */
-  --glass-refract: rgba(252, 252, 254, 0.30);
+  --glass-refract: rgba(252, 252, 254, 0.18);
 
   /* --- content-layer elevation: shadows, never glass ---------------------- */
   --card-shadow:   0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.045);
@@ -157,17 +157,17 @@
     --sys-purple:    #DB34F2;
     --sys-pink:      #FF375F;
 
-    --glass:         rgba(38, 38, 43, 0.54);
+    --glass:         rgba(38, 38, 43, 0.36);
     --glass-thick:   rgba(32, 32, 36, 0.94);
     --glass-rim:     rgba(255, 255, 255, 0.22);
     --glass-rim-2:   rgba(255, 255, 255, 0.08);
     --glass-edge:    rgba(0, 0, 0, 0.5);
     --glass-shadow:  0 10px 34px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
-    --glass-sheen:   0.18;
+    --glass-sheen:   0.14;
     --rim-1:         rgba(255, 255, 255, 0.42);
     --rim-2:         rgba(255, 255, 255, 0.06);
     --rim-3:         rgba(255, 255, 255, 0.20);
-    --glass-refract: rgba(30, 30, 34, 0.34);
+    --glass-refract: rgba(30, 30, 34, 0.22);
 
     --card-shadow:   0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
     --card-shadow-h: 0 2px 4px rgba(0, 0, 0, 0.45), 0 14px 34px rgba(0, 0, 0, 0.4);
@@ -193,17 +193,17 @@
   --sys-teal: #00D2E0;    --sys-blue: #0091FF;
   --sys-indigo: #6D7CFF;  --sys-purple: #DB34F2;
   --sys-pink: #FF375F;
-  --glass: rgba(38, 38, 43, 0.54);
+  --glass: rgba(38, 38, 43, 0.36);
   --glass-thick: rgba(32, 32, 36, 0.94);
   --glass-rim: rgba(255, 255, 255, 0.22);
   --glass-rim-2: rgba(255, 255, 255, 0.08);
   --glass-edge: rgba(0, 0, 0, 0.5);
   --glass-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
-  --glass-sheen: 0.18;
+  --glass-sheen: 0.14;
   --rim-1: rgba(255, 255, 255, 0.42);
   --rim-2: rgba(255, 255, 255, 0.06);
   --rim-3: rgba(255, 255, 255, 0.20);
-  --glass-refract: rgba(30, 30, 34, 0.34);
+  --glass-refract: rgba(30, 30, 34, 0.22);
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
   --card-shadow-h: 0 2px 4px rgba(0, 0, 0, 0.45), 0 14px 34px rgba(0, 0, 0, 0.4);
 }
