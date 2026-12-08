@@ -758,12 +758,63 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Mengimplementasikan program kesehatan lingkungan promotif dan preventif di tingkat layanan kesehatan primer.',
                 responsibilities: [
                     'Melakukan penilaian sanitasi lingkungan permukiman warga.',
+                    'Melaksanakan pengukuran kepadatan lalat menggunakan fly grill serta inspeksi kesehatan lingkungan (IKL) pasar tradisional.',
                     'Mendukung program pengendalian vektor penyakit berbasis masyarakat.',
                     'Melaksanakan kegiatan epidemiologi lingkungan.',
                     'Memberikan edukasi kesehatan lingkungan kepada masyarakat.',
                 ],
                 complianceFocus: 'Sanitasi Total Berbasis Masyarakat (STBM), Pengendalian Vektor, Promosi Kesehatan Lingkungan.',
-                skills: ['Sanitasi Lingkungan', 'Epidemiologi Lingkungan', 'Pengendalian Vektor', 'Edukasi Masyarakat'],
+                skills: ['Sanitasi Lingkungan', 'Pengukuran Fly Grill & IKL Pasar', 'Epidemiologi Lingkungan', 'Pengendalian Vektor', 'Edukasi Masyarakat'],
+                photos: [
+                    {
+                        src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
+                        title: 'Pengukuran Kepadatan Lalat (Fly Grill) & IKL Pasar — Puskesmas Benowo',
+                        caption: 'Pengukuran indeks kepadatan lalat menggunakan fly grill dan inspeksi kesehatan lingkungan di area pasar tradisional wilayah kerja Puskesmas Benowo.',
+                    },
+                    {
+                        src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
+                        title: 'Wawancara Sanitasi & Edukasi Kesehatan Lingkungan Warga — Benowo',
+                        caption: 'Kegiatan wawancara penilaian sanitasi permukiman dan edukasi perilaku hidup bersih serta sehat bersama warga dan kader di wilayah Benowo.',
+                    },
+                ],
+                stories: [
+                    {
+                        id: 'benowo-flygrill',
+                        tag: 'Pengendalian Vektor & IKL Pasar',
+                        title: 'Pengukuran Kepadatan Lalat (Fly Grill) & Inspeksi Sanitasi Pasar',
+                        summary: 'Pengukuran tingkat kepadatan vektor lalat menggunakan metode fly grill serta inspeksi kesehatan lingkungan fasilitas pasar tradisional.',
+                        paragraphs: [
+                            'Selama magang sanitarian di Puskesmas Benowo, Surabaya Barat, saya terlibat dalam kegiatan inspeksi kesehatan lingkungan (IKL) tempat-tempat umum, termasuk pasar tradisional di wilayah kerja puskesmas.',
+                            'Salah satu metode pemeriksaan lapangan yang dilakukan adalah pengukuran kepadatan lalat menggunakan alat fly grill pada area penjualan bahan pangan untuk menilai tingkat risiko vektor dan kebersihan lingkungan pasar.',
+                        ],
+                        takeaway: 'Pemantauan kepadatan vektor lalat secara berkala membantu mencegah penyebaran penyakit berbasis lingkungan di fasilitas umum.',
+                        photos: [
+                            {
+                                src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
+                                title: 'Pengukuran Kepadatan Lalat (Fly Grill) & IKL Pasar — Puskesmas Benowo',
+                                caption: 'Pengukuran indeks kepadatan lalat menggunakan fly grill dan inspeksi kesehatan lingkungan di area pasar tradisional wilayah kerja Puskesmas Benowo.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'benowo-edukasi',
+                        tag: 'Sanitasi Permukiman & Edukasi',
+                        title: 'Wawancara Sanitasi Permukiman & Edukasi Kesehatan Lingkungan Warga',
+                        summary: 'Pendataan kondisi sanitasi rumah tangga dan penyuluhan langsung kepada warga serta kader kesehatan di wilayah kerja Puskesmas Benowo.',
+                        paragraphs: [
+                            'Selain inspeksi fasilitas umum, saya melaksanakan penilaian sanitasi lingkungan permukiman warga melalui wawancara terstruktur dan observasi lapangan.',
+                            'Kegiatan ini dipadukan dengan edukasi kesehatan lingkungan mengenai Sanitasi Total Berbasis Masyarakat (STBM), pengelolaan sampah rumah tangga, serta pencegahan faktor risiko penyakit di tingkat komunitas.',
+                        ],
+                        takeaway: 'Pendekatan promotif dan edukasi langsung kepada warga memperkuat kemandirian masyarakat dalam menjaga kesehatan lingkungan.',
+                        photos: [
+                            {
+                                src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
+                                title: 'Wawancara Sanitasi & Edukasi Kesehatan Lingkungan Warga — Benowo',
+                                caption: 'Kegiatan wawancara penilaian sanitasi permukiman dan edukasi perilaku hidup bersih serta sehat bersama warga dan kader di wilayah Benowo.',
+                            },
+                        ],
+                    },
+                ],
             },
         ],
         researchSection: {
@@ -1494,12 +1545,63 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                     'Delivered promotive and preventive environmental health programs at the primary healthcare level.',
                 responsibilities: [
                     'Conducted residential environmental sanitation assessments.',
+                    'Performed fly density measurements using a fly grill and environmental health inspections (IKL) at local traditional markets.',
                     'Supported community-based disease vector control initiatives.',
                     'Executed environmental epidemiology field activities.',
                     'Delivered environmental health education to local communities.',
                 ],
                 complianceFocus: 'Community-Led Total Sanitation (STBM), Vector Control, Environmental Health Promotion.',
-                skills: ['Environmental Sanitation', 'Environmental Epidemiology', 'Vector Control', 'Public Education'],
+                skills: ['Environmental Sanitation', 'Fly Grill & Market Sanitation', 'Environmental Epidemiology', 'Vector Control', 'Public Education'],
+                photos: [
+                    {
+                        src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
+                        title: 'Fly Density Measurement (Fly Grill) & Market Inspection — Puskesmas Benowo',
+                        caption: 'Measuring fly density index using a fly grill and inspecting environmental sanitation at a traditional market in the Puskesmas Benowo service area.',
+                    },
+                    {
+                        src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
+                        title: 'Residential Sanitation Interview & Community Education — Benowo',
+                        caption: 'Conducting household sanitation assessments and delivering environmental health education to residents and community health cadres in Benowo.',
+                    },
+                ],
+                stories: [
+                    {
+                        id: 'benowo-flygrill',
+                        tag: 'Vector Control & Market IKL',
+                        title: 'Fly Density Measurement (Fly Grill) & Market Sanitation Inspection',
+                        summary: 'Measuring fly vector density with a fly grill and conducting environmental health inspections at traditional markets.',
+                        paragraphs: [
+                            'During my community sanitarian internship at Puskesmas Benowo, West Surabaya, I participated in environmental health inspections (IKL) of public facilities, including local traditional markets.',
+                            'A key field practice was measuring fly vector density using a fly grill around fresh produce and food stalls to evaluate sanitation hygiene and vector-borne disease risks.',
+                        ],
+                        takeaway: 'Routine fly density monitoring helps prevent vector-borne disease transmission in shared public food markets.',
+                        photos: [
+                            {
+                                src: '/images/experience/benowo-pengukuran-kepadatan-lalat-flygrill.jpg',
+                                title: 'Fly Density Measurement (Fly Grill) & Market Inspection — Puskesmas Benowo',
+                                caption: 'Measuring fly density index using a fly grill and inspecting environmental sanitation at a traditional market in Benowo.',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'benowo-edukasi',
+                        tag: 'Residential Sanitation & Education',
+                        title: 'Household Sanitation Assessment & Community Health Education',
+                        summary: 'Structured household sanitation interviews and community health outreach with residents and local cadres in Benowo.',
+                        paragraphs: [
+                            'Beyond public facility inspections, I conducted residential environmental sanitation assessments through structured household interviews and field observations.',
+                            'These visits were paired with community health education on Community-Led Total Sanitation (STBM), household waste practices, and environmental disease prevention.',
+                        ],
+                        takeaway: 'Direct community outreach empowers residents to sustain clean and healthy neighborhood environments.',
+                        photos: [
+                            {
+                                src: '/images/experience/benowo-edukasi-wawancara-warga.jpg',
+                                title: 'Residential Sanitation Interview & Community Education — Benowo',
+                                caption: 'Conducting household sanitation assessments and delivering environmental health education to residents and cadres in Benowo.',
+                            },
+                        ],
+                    },
+                ],
             },
         ],
         researchSection: {
