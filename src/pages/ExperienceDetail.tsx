@@ -181,8 +181,8 @@ export default function ExperienceDetail() {
         <div className="font-apple min-h-screen overflow-x-clip text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:text-[#f5f5f7] dark:selection:bg-[#0a84ff]/25">
             {/* Floating 52px Apple Liquid Glass Topbar */}
             <div className="no-print sticky top-3 z-40 mx-auto max-w-[980px] px-4 sm:px-6">
-                <header data-refract="" className="glass glass-text rounded-2xl">
-                    <div className="flex h-[52px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
+                <header data-refract="" className="glass glass-text rounded-full">
+                    <div className="flex h-[52px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-5">
                         <Link
                             to="/"
                             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-[#0071e3] transition hover:opacity-80 dark:text-[#0a84ff]"
@@ -231,7 +231,7 @@ export default function ExperienceDetail() {
 
                             <button
                                 type="button"
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e8e8ed] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] transition hover:bg-[#e8e8ed] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
                                 aria-label="Toggle theme"
                                 onClick={toggleTheme}
                             >
@@ -245,7 +245,7 @@ export default function ExperienceDetail() {
                             <a
                                 href="/docs/CV_Aprilia_Dwi_Nadiana.pdf"
                                 download="CV_Aprilia_Dwi_Nadiana.pdf"
-                                className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#1d1d1f] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#333336] active:scale-95 dark:bg-[#f5f5f7] dark:text-[#1d1d1f] dark:hover:bg-white"
+                                className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#1d1d1f] px-3 text-[11px] font-semibold text-white transition hover:bg-[#333336] active:scale-95 dark:bg-[#f5f5f7] dark:text-[#1d1d1f] dark:hover:bg-white"
                                 title="Download CV (PDF)"
                             >
                                 <Download className="h-3 w-3" />

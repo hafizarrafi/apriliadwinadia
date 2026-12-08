@@ -123,8 +123,8 @@ export default function Home() {
         <div className="font-apple min-h-screen overflow-x-clip text-[#1d1d1f] selection:bg-[#0071e3]/20 dark:text-[#f5f5f7]">
             {/* Floating 52px Apple Liquid Glass Topbar */}
             <div className="no-print sticky top-3 z-40 mx-auto max-w-[1040px] px-4 sm:px-6">
-                <header data-refract="" className="glass glass-text rounded-2xl">
-                    <div className="flex h-[52px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
+                <header data-refract="" className="glass glass-text rounded-full">
+                    <div className="flex h-[52px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-5">
                         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                             <a href="#overview" className="flex min-w-0 items-center gap-2">
                                 <img
@@ -180,7 +180,7 @@ export default function Home() {
 
                             <button
                                 type="button"
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-white text-[#1d1d1f] transition hover:bg-[#f5f5f7] dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#1d1d1f] transition hover:bg-[#f5f5f7] dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
                                 title={resolvedAppearance === 'dark' ? t.topbar.lightMode : t.topbar.darkMode}
                                 onClick={toggleTheme}
                             >
@@ -194,7 +194,7 @@ export default function Home() {
                             <a
                                 href="/docs/CV_Aprilia_Dwi_Nadiana.pdf"
                                 download="CV_Aprilia_Dwi_Nadiana.pdf"
-                                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-[12px] font-semibold whitespace-nowrap text-[#1d1d1f] transition hover:bg-[#f5f5f7] active:scale-95 dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
+                                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 text-[12px] font-semibold whitespace-nowrap text-[#1d1d1f] transition hover:bg-[#f5f5f7] active:scale-95 dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:hover:bg-[#2c2c2e]"
                                 title="Download CV (PDF)"
                             >
                                 <Download className="h-3.5 w-3.5 shrink-0" />
