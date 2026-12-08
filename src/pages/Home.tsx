@@ -1043,7 +1043,10 @@ export default function Home() {
                                                 key={photo.src}
                                                 type="button"
                                                 className={`group overflow-hidden rounded-xl border border-black/[0.08] bg-[#f5f5f7] text-left transition hover:border-[#0071e3]/60 dark:border-white/[0.12] dark:bg-white/[0.04] dark:hover:border-[#0a84ff]/60 ${
-                                                    idx === 0 && arr.length === 3 ? 'sm:col-span-2' : ''
+                                                    (idx === 0 && arr.length === 3) ||
+                                                    (idx === arr.length - 1 && arr.length > 3 && arr.length % 2 === 1)
+                                                        ? 'sm:col-span-2'
+                                                        : ''
                                                 }`}
                                                 onClick={() => setSelectedPhoto(photo)}
                                             >

@@ -416,6 +416,11 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         title: 'Pemantauan Instalasi Pengolahan Air Limbah (IPAL) — RSUD BDH',
                         caption: 'Pemantauan kondisi unit tangki pengolahan dan bak kontrol Instalasi Pengolahan Air Limbah (IPAL) untuk meminimalkan risiko pencemaran lingkungan rumah sakit.',
                     },
+                    {
+                        src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
+                        title: 'Kunjungan & Monitoring Pembimbing Akademik — RSUD BDH',
+                        caption: 'Dokumentasi kunjungan, diskusi evaluasi, dan monitoring magang bersama dosen pembimbing Poltekkes Kemenkes Surabaya (Ibu Fitri) dan tim sanitasi RSUD Bhakti Dharma Husada Surabaya.',
+                    },
                 ],
             },
             {
@@ -836,6 +841,11 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                         src: '/images/experience/rsbdh-ipal-pemantauan-instalasi.jpg',
                         title: 'Wastewater Treatment Plant (IPAL) Monitoring — RSUD BDH',
                         caption: 'Inspecting biological treatment tank units and control basins at the hospital IPAL to minimize environmental pollution risks.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-monitoring-pembimbing-akademik.jpg',
+                        title: 'Academic Supervisor Site Visit & Monitoring — RSUD BDH',
+                        caption: 'Site visit, progress evaluation, and internship monitoring with Poltekkes Kemenkes Surabaya academic supervisor (Mrs. Fitri) and the RSUD Bhakti Dharma Husada Surabaya sanitation team.',
                     },
                 ],
             },
