@@ -43,6 +43,27 @@ export default function Home() {
 
     const mobileNavRef = useRef<HTMLDivElement | null>(null);
     const mobileTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+    const isProgrammaticScrollRef = useRef(false);
+    const scrollLockTimerRef = useRef<number | null>(null);
+
+    const lockScrollSpy = () => {
+        isProgrammaticScrollRef.current = true;
+        if (scrollLockTimerRef.current !== null) {
+            window.clearTimeout(scrollLockTimerRef.current);
+        }
+        const unlock = () => {
+            isProgrammaticScrollRef.current = false;
+            if (scrollLockTimerRef.current !== null) {
+                window.clearTimeout(scrollLockTimerRef.current);
+                scrollLockTimerRef.current = null;
+            }
+        };
+        window.addEventListener('scrollend', unlock, { once: true });
+        scrollLockTimerRef.current = window.setTimeout(() => {
+            window.removeEventListener('scrollend', unlock);
+            unlock();
+        }, 850);
+    };
 
     const centerMobileTab = (id: string) => {
         const container = mobileNavRef.current;
@@ -99,6 +120,7 @@ export default function Home() {
         if (!sections.length) return;
         const observer = new IntersectionObserver(
             (entries) => {
+                if (isProgrammaticScrollRef.current) return;
                 for (const entry of entries) {
                     if (entry.isIntersecting) setActiveSection(entry.target.id);
                 }
@@ -106,7 +128,12 @@ export default function Home() {
             { rootMargin: '-28% 0px -60% 0px', threshold: 0.01 },
         );
         sections.forEach((s) => observer.observe(s));
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            if (scrollLockTimerRef.current !== null) {
+                window.clearTimeout(scrollLockTimerRef.current);
+            }
+        };
     }, []);
 
     useEffect(() => {
@@ -124,6 +151,7 @@ export default function Home() {
     }, [selectedPhoto]);
 
     const navigateTo = (id: string) => {
+        lockScrollSpy();
         setActiveSection(id);
         centerMobileTab(id);
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -29,6 +29,27 @@ export default function Thesis() {
 
     const mobileNavRef = useRef<HTMLDivElement | null>(null);
     const mobileTabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+    const isProgrammaticScrollRef = useRef(false);
+    const scrollLockTimerRef = useRef<number | null>(null);
+
+    const lockScrollSpy = useCallback(() => {
+        isProgrammaticScrollRef.current = true;
+        if (scrollLockTimerRef.current !== null) {
+            window.clearTimeout(scrollLockTimerRef.current);
+        }
+        const unlock = () => {
+            isProgrammaticScrollRef.current = false;
+            if (scrollLockTimerRef.current !== null) {
+                window.clearTimeout(scrollLockTimerRef.current);
+                scrollLockTimerRef.current = null;
+            }
+        };
+        window.addEventListener('scrollend', unlock, { once: true });
+        scrollLockTimerRef.current = window.setTimeout(() => {
+            window.removeEventListener('scrollend', unlock);
+            unlock();
+        }, 850);
+    }, []);
 
     const centerMobileTab = useCallback((id: string) => {
         const container = mobileNavRef.current;
@@ -47,6 +68,7 @@ export default function Thesis() {
         if (!sections.length) return;
         const observer = new IntersectionObserver(
             (entries) => {
+                if (isProgrammaticScrollRef.current) return;
                 for (const entry of entries) {
                     if (entry.isIntersecting) setActiveSection(entry.target.id);
                 }
@@ -54,7 +76,12 @@ export default function Thesis() {
             { rootMargin: '-28% 0px -60% 0px', threshold: 0.01 },
         );
         sections.forEach((s) => observer.observe(s));
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            if (scrollLockTimerRef.current !== null) {
+                window.clearTimeout(scrollLockTimerRef.current);
+            }
+        };
     }, []);
 
     const t = thesisData[lang];
@@ -120,6 +147,11 @@ export default function Thesis() {
                                 <a
                                     key={key}
                                     href={`#${key}`}
+                                    onClick={() => {
+                                        lockScrollSpy();
+                                        setActiveSection(key);
+                                        centerMobileTab(key);
+                                    }}
                                     className="whitespace-nowrap text-[12px] font-medium text-[#6e6e73] transition hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-white"
                                 >
                                     {label}
@@ -616,6 +648,7 @@ export default function Thesis() {
                                     }}
                                     href={`#${id}`}
                                     onClick={() => {
+                                        lockScrollSpy();
                                         setActiveSection(id);
                                         centerMobileTab(id);
                                     }}

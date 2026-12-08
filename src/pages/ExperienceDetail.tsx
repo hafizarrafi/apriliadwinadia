@@ -29,6 +29,27 @@ export default function ExperienceDetail() {
 
     const mobileNavRef = useRef<HTMLDivElement | null>(null);
     const mobileTabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+    const isProgrammaticScrollRef = useRef(false);
+    const scrollLockTimerRef = useRef<number | null>(null);
+
+    const lockScrollSpy = useCallback(() => {
+        isProgrammaticScrollRef.current = true;
+        if (scrollLockTimerRef.current !== null) {
+            window.clearTimeout(scrollLockTimerRef.current);
+        }
+        const unlock = () => {
+            isProgrammaticScrollRef.current = false;
+            if (scrollLockTimerRef.current !== null) {
+                window.clearTimeout(scrollLockTimerRef.current);
+                scrollLockTimerRef.current = null;
+            }
+        };
+        window.addEventListener('scrollend', unlock, { once: true });
+        scrollLockTimerRef.current = window.setTimeout(() => {
+            window.removeEventListener('scrollend', unlock);
+            unlock();
+        }, 850);
+    }, []);
 
     const centerMobileTab = useCallback((sectionId: string) => {
         const container = mobileNavRef.current;
@@ -48,6 +69,7 @@ export default function ExperienceDetail() {
         if (!sections.length) return;
         const observer = new IntersectionObserver(
             (entries) => {
+                if (isProgrammaticScrollRef.current) return;
                 for (const entry of entries) {
                     if (entry.isIntersecting) setActiveSection(entry.target.id);
                 }
@@ -55,7 +77,12 @@ export default function ExperienceDetail() {
             { rootMargin: '-28% 0px -60% 0px', threshold: 0.01 },
         );
         sections.forEach((s) => observer.observe(s));
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            if (scrollLockTimerRef.current !== null) {
+                window.clearTimeout(scrollLockTimerRef.current);
+            }
+        };
     }, [id]);
 
     const locale = PORTFOLIO_CONTENT[lang];
@@ -228,6 +255,11 @@ export default function ExperienceDetail() {
                                 <a
                                     key={item.id}
                                     href={`#${item.id}`}
+                                    onClick={() => {
+                                        lockScrollSpy();
+                                        setActiveSection(item.id);
+                                        centerMobileTab(item.id);
+                                    }}
                                     className="whitespace-nowrap text-[12px] font-medium text-[#6e6e73] transition hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-white"
                                 >
                                     {item.label}
@@ -580,6 +612,7 @@ export default function ExperienceDetail() {
                                     }}
                                     href={`#${sectionId}`}
                                     onClick={() => {
+                                        lockScrollSpy();
                                         setActiveSection(sectionId);
                                         centerMobileTab(sectionId);
                                     }}
