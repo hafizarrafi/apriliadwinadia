@@ -14,6 +14,7 @@ export interface ExperienceItem {
     responsibilities: string[];
     complianceFocus: string;
     skills: string[];
+    photos?: GalleryItem[];
 }
 
 export interface CompetencyItem {
@@ -87,6 +88,7 @@ export interface PortfolioLocale {
             responsibilities: string;
             compliance: string;
             skills: string;
+            documentation: string;
         };
     };
     experiences: ExperienceItem[];
@@ -286,6 +288,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 responsibilities: 'Tanggung Jawab Utama',
                 compliance: 'Fokus Kepatuhan & Standar',
                 skills: 'Kompetensi Terkait',
+                documentation: 'Dokumentasi Lapangan',
             },
         },
         experiences: [
@@ -362,15 +365,32 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 summary:
                     'Inspeksi sanitasi rumah sakit, pemantauan kualitas udara dalam ruangan, pengelolaan limbah B3 & air limbah, serta program PPI.',
                 context:
-                    'Menjalankan peran sanitarian klinis untuk menjaga baku mutu lingkungan rumah sakit dan mencegah infeksi nosokomial.',
+                    'Menjalankan peran sanitarian klinis secara langsung di fasilitas pelayanan kesehatan untuk menciptakan lingkungan rumah sakit yang aman dan sehat bagi pasien, tenaga kesehatan, maupun masyarakat — mencakup pengelolaan limbah B3, inspeksi sanitasi, air limbah, kualitas udara ruangan, dan pengendalian vektor.',
                 responsibilities: [
-                    'Melakukan inspeksi sanitasi rumah sakit dan pemantauan kualitas udara dalam ruangan.',
+                    'Melakukan inspeksi sanitasi rumah sakit, pengukuran intensitas pencahayaan (lux meter), serta pemantauan partikulat dan kualitas udara dalam ruangan.',
                     'Mendukung pengelolaan limbah B3 medis dan pengelolaan air limbah (IPAL).',
                     'Melaksanakan kegiatan pengendalian vektor di area rumah sakit.',
                     'Berpartisipasi dalam program Pencegahan dan Pengendalian Infeksi (PPI) serta manajemen risiko lingkungan.',
                 ],
                 complianceFocus: 'Baku Mutu Kesehatan Lingkungan RS, Pengelolaan Limbah B3 & IPAL, PPI Nosokomial.',
-                skills: ['Sanitasi Rumah Sakit', 'Pengelolaan Limbah B3', 'Pengelolaan Air Limbah', 'PPI', 'Manajemen Risiko'],
+                skills: ['Sanitasi Rumah Sakit', 'Pengelolaan Limbah B3', 'Pengelolaan Air Limbah', 'Pengukuran Pencahayaan & Partikulat', 'PPI', 'Manajemen Risiko'],
+                photos: [
+                    {
+                        src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
+                        title: 'TPS Limbah B3 — RSUD Bhakti Dharma Husada Surabaya',
+                        caption: 'Dokumentasi magang sanitarian di area Tempat Penyimpanan Sementara (TPS) Limbah B3 RSUD Bhakti Dharma Husada Surabaya — pengelolaan limbah B3, inspeksi sanitasi, IPAL, pemantauan kualitas udara ruangan, dan pengendalian vektor.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
+                        title: 'Pengukuran Intensitas Pencahayaan (Lux Meter) — RSUD Bhakti Dharma Husada',
+                        caption: 'Pengukuran intensitas pencahayaan menggunakan lux meter di area Nurse Station RSUD Bhakti Dharma Husada Surabaya untuk mengevaluasi kesesuaian pencahayaan lingkungan kerja.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
+                        title: 'Pemantauan Partikulat & Kualitas Udara — Area Dapur RSUD Bhakti Dharma Husada',
+                        caption: 'Pengukuran partikulat dan pemantauan kualitas udara ruangan di area dapur/instalasi gizi RSUD Bhakti Dharma Husada Surabaya sebagai bagian dari inspeksi kesehatan lingkungan rumah sakit.',
+                    },
+                ],
             },
             {
                 id: 'benowo',
@@ -663,6 +683,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 responsibilities: 'Key Responsibilities',
                 compliance: 'Compliance & Standards Focus',
                 skills: 'Related Competencies',
+                documentation: 'Field Documentation',
             },
         },
         experiences: [
@@ -739,15 +760,32 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
                 summary:
                     'Hospital sanitation inspections, indoor air quality monitoring, B3 & wastewater management, and Infection Prevention & Control (IPC).',
                 context:
-                    'Performed clinical sanitarian duties to maintain hospital environmental quality standards and prevent healthcare-associated infections.',
+                    'Performed hands-on clinical sanitarian duties at a public hospital to maintain a safe and healthy environment for patients, healthcare workers, and the community — spanning B3 hazardous waste management, hospital sanitation inspections, wastewater, indoor air quality, and vector control.',
                 responsibilities: [
-                    'Conducted hospital sanitation inspections and indoor air quality monitoring.',
+                    'Conducted hospital sanitation inspections, lighting intensity measurements (lux meter), and indoor particulate & air quality monitoring.',
                     'Supported medical hazardous waste (B3) management and wastewater treatment (WWTP) operations.',
                     'Executed vector control programs across hospital zones.',
                     'Participated in Infection Prevention and Control (IPC/PPI) and environmental risk management.',
                 ],
                 complianceFocus: 'Hospital Environmental Health Standards, B3 Waste & WWTP Management, Nosocomial IPC.',
-                skills: ['Hospital Sanitation', 'B3 Waste Management', 'Wastewater Management', 'IPC / PPI', 'Risk Management'],
+                skills: ['Hospital Sanitation', 'B3 Waste Management', 'Wastewater Management', 'Lighting & Particulate Monitoring', 'IPC / PPI', 'Risk Management'],
+                photos: [
+                    {
+                        src: '/images/experience/rsbdh-tps-limbah-b3.jpg',
+                        title: 'Hazardous Waste (B3) Storage — RSUD Bhakti Dharma Husada Surabaya',
+                        caption: 'Sanitarian internship documentation at the Temporary Hazardous Waste (TPS Limbah B3) facility of RSUD Bhakti Dharma Husada Surabaya — B3 waste management, hospital sanitation inspections, WWTP, indoor air quality, and vector control.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-pengukuran-pencahayaan-luxmeter.jpg',
+                        title: 'Lighting Intensity Measurement (Lux Meter) — RSUD Bhakti Dharma Husada',
+                        caption: 'Measuring workplace lighting intensity with a lux meter at the Nurse Station of RSUD Bhakti Dharma Husada Surabaya to evaluate compliance with clinical task lighting standards.',
+                    },
+                    {
+                        src: '/images/experience/rsbdh-pengukuran-partikulat-dapur.jpg',
+                        title: 'Particulate & Indoor Air Quality Monitoring — Hospital Kitchen',
+                        caption: 'Measuring particulates and monitoring indoor air quality in the nutrition/kitchen area of RSUD Bhakti Dharma Husada Surabaya as part of hospital environmental health inspections.',
+                    },
+                ],
             },
             {
                 id: 'benowo',

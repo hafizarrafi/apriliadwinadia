@@ -95,13 +95,16 @@ export default function Home() {
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
-                setSelectedExperience(null);
-                setSelectedPhoto(null);
+                if (selectedPhoto) {
+                    setSelectedPhoto(null);
+                } else {
+                    setSelectedExperience(null);
+                }
             }
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, []);
+    }, [selectedPhoto]);
 
     const navigateTo = (id: string) => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -450,6 +453,30 @@ export default function Home() {
                                             {exp.summary}
                                         </p>
                                         <p className="mt-2.5 text-[12px] text-[#86868b]">{exp.skills.join(' · ')}</p>
+                                        {exp.photos && exp.photos.length > 0 && (
+                                            <div className="no-print mt-3 flex flex-wrap gap-2">
+                                                {exp.photos.map((photo) => (
+                                                    <button
+                                                        key={photo.src}
+                                                        type="button"
+                                                        className="group overflow-hidden rounded-lg border border-black/[0.08] bg-[#f5f5f7] transition hover:border-[#0071e3]/60 focus:ring-2 focus:ring-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#1c1c1e] dark:hover:border-[#0a84ff]/60"
+                                                        title={photo.title}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setSelectedPhoto(photo);
+                                                        }}
+                                                    >
+                                                        <img
+                                                            src={photo.src}
+                                                            alt={photo.title}
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                            className="h-14 w-24 object-cover object-center transition duration-300 group-hover:scale-105"
+                                                        />
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
 
                                     <div className="flex items-center gap-1 text-[13px] font-semibold text-[#0071e3] md:pt-1 dark:text-[#0a84ff]">
@@ -988,6 +1015,41 @@ export default function Home() {
                                 {selectedExperience.skills.join(' · ')}
                             </div>
 
+                            {selectedExperience.photos && selectedExperience.photos.length > 0 && (
+                                <div>
+                                    <h4 className="text-[12px] font-semibold text-[#86868b]">
+                                        {t.experienceSection.modalLabels.documentation}
+                                    </h4>
+                                    <div
+                                        className={`mt-2 grid gap-3 ${
+                                            selectedExperience.photos.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2'
+                                        }`}
+                                    >
+                                        {selectedExperience.photos.map((photo, idx, arr) => (
+                                            <button
+                                                key={photo.src}
+                                                type="button"
+                                                className={`group overflow-hidden rounded-xl border border-black/[0.08] bg-[#f5f5f7] text-left transition hover:border-[#0071e3]/60 dark:border-white/[0.12] dark:bg-white/[0.04] dark:hover:border-[#0a84ff]/60 ${
+                                                    idx === 0 && arr.length === 3 ? 'sm:col-span-2' : ''
+                                                }`}
+                                                onClick={() => setSelectedPhoto(photo)}
+                                            >
+                                                <img
+                                                    src={photo.src}
+                                                    alt={photo.title}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className="aspect-[16/10] w-full object-cover object-center transition duration-500 group-hover:scale-[1.02]"
+                                                />
+                                                <div className="border-t border-black/[0.06] px-3 py-2 text-[12px] font-medium text-[#424245] dark:border-white/[0.08] dark:text-[#d2d2d7]">
+                                                    {photo.title}
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
                             <button
                                 type="button"
                                 className="mt-4 min-h-[46px] w-full rounded-full bg-[#0071e3] text-[14px] font-semibold text-white active:scale-[0.98] sm:hidden"
@@ -1000,10 +1062,10 @@ export default function Home() {
                 </div>
             )}
 
-            {/* Quick Look Lightbox for Graduation Photos (Bottom Sheet on Mobile) */}
+            {/* Quick Look Lightbox for Photos (Bottom Sheet on Mobile) */}
             {selectedPhoto && (
                 <div
-                    className="no-print fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+                    className="no-print fixed inset-0 z-[60] flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
                     role="dialog"
                     aria-modal="true"
                     onClick={(e) => {
